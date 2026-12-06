@@ -1,0 +1,400 @@
+Báo cáo deck Ôn Anki — tạo bởi tools/anki-report.js
+
+==================================================================
+Sách đỏ · Kotoba (shokyu-kotoba) — trạng thái ok
+  Thẻ: 1786  (jp2vi 893, vi2jp 893)
+  Bất biến: mục nguồn 915 = thẻ gốc 893 + mục đã gộp 22 → ĐÚNG
+  Cặp thẻ vi2jp trùng mặt trước (chỉ báo, không xử lý): 3
+    "Thế à!" — そうですか, そっか
+    "Cái gì" — 何, 何
+    "Sớm" — 早い, 早く
+
+  Gộp (22):
+    V|どちら|どちら ← shokyu-6 "どちら" (Bên nào, phương nào) — gộp nghĩa theo anki-senses.js
+    V|すみません|すみません ← shokyu-6 "すみません" (Xin lỗi) — gộp nghĩa theo anki-senses.js
+    V|料理|りょうり ← shokyu-2 "料理" (Món ăn / Nấu ăn) — gộp nghĩa theo anki-senses.js
+    V|どれ|どれ ← shokyu-7 "どれ" (Cái nào) — trùng khóa, nghĩa giống hệt
+    V|どの~|どの~ ← shokyu-7 "どの～" (～ nào) — gộp nghĩa theo anki-senses.js
+    V|~分|~ふん ← shokyu-4 "～分" (～ phút) — trùng khóa, nghĩa giống hệt
+    V|飲みます[飲む]|のみます ← shokyu-10 "飲みます［飲む］" (Uống) — trùng khóa, nghĩa giống hệt
+    V|いいですね|いいですね ← shokyu-6 "いいですね" (Hay đấy, được đấy) — gộp nghĩa theo anki-senses.js
+    V|聞きます[聞く]|ききます ← shokyu-7 "聞きます［聞く］" (Nghe, hỏi) — gộp nghĩa theo anki-senses.js
+    V|あります[ある]|あります[ある] ← shokyu-6 "あります［ある］" (Có (sự việc, số lượng)) — gộp nghĩa theo anki-senses.js
+    V|高い|たかい ← shokyu-5 "高い" (Cao, đắt) — trùng khóa, nghĩa giống hệt
+    V|あまり|あまり ← shokyu-9 "あまり" (Không ～ lắm) — trùng khóa, nghĩa giống hệt
+    V|入ります[入る]|はいります ← shokyu-9 "入ります［入る］" (Vào, đi vào; gia nhập, tham gia) — gộp nghĩa theo anki-senses.js
+    V|入ります[入る]|はいります ← shokyu-10 "入ります［入る］" (Vào) — gộp nghĩa theo anki-senses.js
+    V|ああ|ああ ← shokyu-7 "ああ" (A, à) — gộp nghĩa theo anki-senses.js
+    V|います[いる]|います[いる] ← shokyu-8 "います［いる］" (Có (người, động vật)) — gộp nghĩa theo anki-senses.js
+    V|出します[出す]|だします ← shokyu-12 "出します［出す］" (Lấy ra, đưa ra; nói (声を出します)) — gộp nghĩa theo anki-senses.js
+    V|出します[出す]|だします ← shokyu-12 "出します［出す］" (Xuất trình, nộp) — gộp nghĩa theo anki-senses.js
+    V|カード|カード ← shokyu-9 "カード" (Card (Thẻ)) — gộp nghĩa theo anki-senses.js
+    V|よく|よく ← shokyu-10 "よく" (Rõ) — gộp nghĩa theo anki-senses.js
+    V|座ります[座る]|すわります ← shokyu-14 "座ります［座る］" (Ngồi) — trùng khóa, nghĩa giống hệt
+    V|休みます[休む]|やすみます ← shokyu-11 "休みます［休む］" (Nghỉ) — trùng khóa, nghĩa giống hệt
+
+  Senses (17):
+    どちら [V|どちら|どちら]
+      - shokyu-1: Ở đâu / Phía nào (cách hỏi lịch sự)
+      - shokyu-6: Bên nào, phương nào
+      → gộp → Bên nào, phía nào; ở đâu (cách hỏi lịch sự) · cùng là từ hỏi lịch sự về phía/nơi
+    すみません [V|すみません|すみません]
+      - shokyu-1: Xin lỗi… cho tôi hỏi…
+      - shokyu-6: Xin lỗi
+      → gộp → Xin lỗi; xin lỗi, cho tôi hỏi… · cùng một câu xin lỗi, bài 1 dùng để gọi người
+    料理 [V|料理|りょうり]
+      - shokyu-1: Nấu ăn / Món ăn
+      - shokyu-2: Món ăn / Nấu ăn
+      → gộp → Món ăn; nấu ăn · hai nghĩa giống nhau, chỉ đảo thứ tự
+    どの～ [V|どの~|どの~]
+      - shokyu-2: Cái ～ nào
+      - shokyu-7: ～ nào
+      → gộp → ～ nào · cùng nghĩa, chỉ khác cách viết
+    します［する］ [V|します|します]
+      - shokyu-3: Làm, chơi
+      - shokyu-13: Đeo, mặc (phụ kiện): ネクタイをします
+      → tách · "làm" và "đeo (phụ kiện)" là hai cách dùng khác hẳn nhau
+    いいですね [V|いいですね|いいですね]
+      - shokyu-3: Hay quá nhỉ!
+      - shokyu-6: Hay đấy, được đấy
+      → gộp → Hay quá nhỉ; được đấy · cùng là câu tán thành
+    聞きます［聞く］ [V|聞きます[聞く]|ききます]
+      - shokyu-3: Nghe
+      - shokyu-7: Nghe, hỏi
+      → gộp → Nghe; hỏi · bài 7 chỉ thêm nghĩa "hỏi" cho cùng động từ
+    あります［ある］ [V|あります[ある]|あります[ある]]
+      - shokyu-4: Có (đồ vật, địa danh)
+      - shokyu-6: Có (sự việc, số lượng)
+      → gộp → Có (đồ vật, địa điểm; sự việc, số lượng) · cùng nghĩa "có", khác đối tượng
+    入ります［入る］ [V|入ります[入る]|はいります]
+      - shokyu-5: Vào, bước vào; tắm (suối nước nóng)
+      - shokyu-9: Vào, đi vào; gia nhập, tham gia
+      - shokyu-10: Vào
+      → gộp → Vào, đi vào; tắm (suối nước nóng); gia nhập, tham gia · đều mở rộng từ nghĩa "vào"
+    ああ [V|ああ|ああ]
+      - shokyu-6: A (thán từ)
+      - shokyu-7: A, à
+      → gộp → A, à (thán từ) · cùng thán từ
+    います［いる］ [V|います[いる]|います[いる]]
+      - shokyu-7: Có mặt ở (sự tồn tại của người, động vật)
+      - shokyu-8: Có (người, động vật)
+      → gộp → Có, có mặt (người, động vật) · cùng nghĩa tồn tại của người/động vật
+    出します［出す］ [V|出します[出す]|だします]
+      - shokyu-7: Nộp, lấy ra
+      - shokyu-12: Lấy ra, đưa ra; nói (声を出します)
+      - shokyu-12: Xuất trình, nộp
+      → gộp → Lấy ra, đưa ra; nộp, xuất trình; phát ra (声を出します) · đều mở rộng từ nghĩa "đưa ra"
+    かけます［かける］ [V|かけます[かける]|かけます[かける]]
+      - shokyu-7: Gọi (điện thoại)
+      - shokyu-13: Đeo, treo (眼鏡をかけます)
+      → tách · "gọi điện" và "đeo, treo (kính)" là hai nghĩa khác nhau
+    カード [V|カード|カード]
+      - shokyu-8: Card (Thẻ / Thiệp)
+      - shokyu-9: Card (Thẻ)
+      → gộp → Card (Thẻ; thiệp) · cùng từ mượn card
+    釣り [V|釣り|つり]
+      - shokyu-9: Câu cá
+      - shokyu-14: Tiền thừa, tiền trả lại
+      → tách · "câu cá" và "(お)釣り tiền thừa" không liên quan
+    よく [V|よく|よく]
+      - shokyu-9: Thường, hay, rất
+      - shokyu-10: Rõ
+      → gộp → Thường, hay; rõ, kỹ; rất · các nghĩa phó từ của cùng từ よく
+    できます［できる］ [V|できます[できる]|できます[できる]]
+      - shokyu-9: Có thể
+      - shokyu-15: Được hoàn thành, xong; xuất hiện
+      → tách · "có thể" và "hoàn thành, xuất hiện" là hai nghĩa khác nhau
+
+==================================================================
+Sách đỏ · Kanji (shokyu-kanji) — trạng thái ok
+  Thẻ: 1208  (k2m 402, jp2vi 403, vi2jp 403)
+  Kanji đơn: 402 · từ ghép/読める (thẻ gốc): 403
+  Bất biến: mục nguồn 905 = thẻ gốc 805 + mục đã gộp 100 → ĐÚNG
+  Cặp thẻ vi2jp trùng mặt trước (chỉ báo, không xử lý): 1
+    "ban đêm" — 夜, 夜間
+
+  Gộp (100):
+    C|名前|なまえ ← shokyu-1 "（お）名前" (tên (của bạn)) — trùng khóa, nghĩa giống hệt
+    C|韓国|かんこく ← shokyu-1 "韓国" (Hàn Quốc) — trùng khóa, nghĩa giống hệt
+    C|中国|ちゅうごく ← shokyu-1 "中国" (Trung Quốc) — trùng khóa, nghĩa giống hệt
+    C|日本|にほん ← shokyu-1 "日本" (Nhật Bản) — trùng khóa, nghĩa giống hệt
+    C|日本語学校|にほんごがっこう ← shokyu-1 "日本語学校" (Trường tiếng Nhật) — trùng khóa, nghĩa giống hệt
+    C|日本語学校|にほんごがっこう ← shokyu-1 "日本語学校" (Trường tiếng Nhật) — trùng khóa, nghĩa giống hệt
+    C|日本語学校|にほんごがっこう ← shokyu-1 "日本語学校" (Trường tiếng Nhật) — trùng khóa, nghĩa giống hệt
+    C|日本語学校|にほんごがっこう ← shokyu-1 "日本語学校" (Trường tiếng Nhật) — trùng khóa, nghĩa giống hệt
+    C|誕生日|たんじょうび ← shokyu-1 "誕生日" (Ngày sinh / Sinh nhật) — trùng khóa, nghĩa giống hệt
+    C|誕生日|たんじょうび ← shokyu-1 "誕生日" (Ngày sinh / Sinh nhật) — trùng khóa, nghĩa giống hệt
+    C|高校|こうこう ← shokyu-8 "高校" (trường cấp ba) — gộp nghĩa theo anki-senses.js
+    C|大学|だいがく ← shokyu-1 "大学" (trường đại học) — trùng khóa, nghĩa giống hệt
+    C|学生|がくせい ← shokyu-1 "学生" (học sinh, sinh viên) — trùng khóa, nghĩa giống hệt
+    C|仕事|しごと ← shokyu-1 "（お）仕事" (công việc (của bạn)) — trùng khóa, nghĩa giống hệt
+    C|先生|せんせい ← shokyu-1 "先生" (Thầy/Cô giáo) — trùng khóa, nghĩa giống hệt
+    C|教師|きょうし ← shokyu-1 "教師" (giáo viên) — trùng khóa, nghĩa giống hệt
+    C|会社員|かいしゃいん ← shokyu-1 "会社員" (nhân viên văn phòng) — trùng khóa, nghĩa giống hệt
+    C|会社員|かいしゃいん ← shokyu-1 "会社員" (nhân viên văn phòng) — trùng khóa, nghĩa giống hệt
+    C|社員|しゃいん ← shokyu-1 "社員" (nhân viên (của công ty nào đó)) — trùng khóa, nghĩa giống hệt
+    C|趣味|しゅみ ← shokyu-1 "趣味" (sở thích) — trùng khóa, nghĩa giống hệt
+    C|水泳|すいえい ← shokyu-1 "水泳" (bơi lội) — trùng khóa, nghĩa giống hệt
+    C|読書|どくしょ ← shokyu-1 "読書" (đọc sách) — trùng khóa, nghĩa giống hệt
+    C|旅行|りょこう ← shokyu-9 "旅行" (du lịch) — trùng khóa, nghĩa giống hệt
+    C|料理|りょうり ← shokyu-1 "料理" (Nấu ăn / Món ăn) — trùng khóa, nghĩa giống hệt
+    C|携帯電話|けいたいでんわ ← shokyu-2 "携帯電話" (điện thoại di động) — trùng khóa, nghĩa giống hệt
+    C|携帯電話|けいたいでんわ ← shokyu-2 "携帯電話" (điện thoại di động) — trùng khóa, nghĩa giống hệt
+    C|携帯電話|けいたいでんわ ← shokyu-2 "携帯電話" (điện thoại di động) — trùng khóa, nghĩa giống hệt
+    C|電子辞書|でんしじしょ ← shokyu-2 "電子辞書" (kim từ điển) — trùng khóa, nghĩa giống hệt
+    C|電子辞書|でんしじしょ ← shokyu-2 "電子辞書" (kim từ điển) — trùng khóa, nghĩa giống hệt
+    C|時計|とけい ← shokyu-2 "時計" (đồng hồ) — trùng khóa, nghĩa giống hệt
+    C|牛肉|ぎゅうにく ← shokyu-2 "牛肉" (thịt bò) — trùng khóa, nghĩa giống hệt
+    C|豚肉|ぶたにく ← shokyu-2 "豚肉" (thịt lợn) — trùng khóa, nghĩa giống hệt
+    C|野菜|やさい ← shokyu-2 "野菜" (rau) — trùng khóa, nghĩa giống hệt
+    C|紅茶|こうちゃ ← shokyu-2 "紅茶" (trà đen) — trùng khóa, nghĩa giống hệt
+    C|財布|さいふ ← shokyu-2 "財布" (ví tiền) — trùng khóa, nghĩa giống hệt
+    C|注文をお願いします|ちゅうもんをおねがいします ← shokyu-2 "注文をお願いします" (cho tôi gọi đồ) — trùng khóa, nghĩa giống hệt
+    C|午後|ごご ← shokyu-3 "午後" (Buổi chiều / PM) — trùng khóa, nghĩa giống hệt
+    C|体育館|たいいくかん ← shokyu-3 "体育館" (Nhà thi đấu, Nhà tập thể dục) — trùng khóa, nghĩa giống hệt
+    C|病院|びょういん ← shokyu-3 "病院" (bệnh viện) — trùng khóa, nghĩa giống hệt
+    C|郵便局|ゆうびんきょく ← shokyu-3 "郵便局" (bưu điện) — trùng khóa, nghĩa giống hệt
+    C|郵便局|ゆうびんきょく ← shokyu-3 "郵便局" (bưu điện) — trùng khóa, nghĩa giống hệt
+    C|授業|じゅぎょう ← shokyu-3 "授業" (giờ học) — trùng khóa, nghĩa giống hệt
+    C|花火|はなび ← shokyu-3 "花火" (pháo hoa) — trùng khóa, nghĩa giống hệt
+    C|花見|はなみ ← shokyu-3 "（お）花見" (ngắm hoa (anh đào)) — trùng khóa, nghĩa giống hệt
+    C|公園|こうえん ← shokyu-3 "公園" (công viên) — trùng khóa, nghĩa giống hệt
+    C|弁当|べんとう ← shokyu-3 "（お）弁当" (cơm hộp) — trùng khóa, nghĩa giống hệt
+    C|毎朝|まいあさ ← shokyu-11 "毎朝" (mỗi sáng) — gộp nghĩa theo anki-senses.js
+    C|毎晩|まいばん ← shokyu-3 "毎晩" (mỗi tối) — trùng khóa, nghĩa giống hệt
+    C|果物|くだもの ← shokyu-3 "果物" (hoa quả, trái cây) — trùng khóa, nghĩa giống hệt
+    C|新聞|しんぶん ← shokyu-3 "新聞" (báo, tờ báo) — trùng khóa, nghĩa giống hệt
+    C|新幹線|しんかんせん ← shokyu-4 "新幹線" (Tàu cao tốc Shinkansen) — trùng khóa, nghĩa giống hệt
+    C|飛行機|ひこうき ← shokyu-4 "飛行機" (máy bay) — trùng khóa, nghĩa giống hệt
+    C|温泉|おんせん ← shokyu-4 "温泉" (suối nước nóng) — trùng khóa, nghĩa giống hệt
+    C|天気がいい|てんきがいい ← shokyu-4 "天気がいい" (thời tiết đẹp) — trùng khóa, nghĩa giống hệt
+    C|天気がわるい|てんきがわるい ← shokyu-4 "天気がわるい" (thời tiết xấu) — trùng khóa, nghĩa giống hệt
+    C|週末|しゅうまつ ← shokyu-5 "週末" (cuối tuần) — trùng khóa, nghĩa giống hệt
+    C|美術館|びじゅつかん ← shokyu-5 "美術館" (bảo tàng mỹ thuật) — trùng khóa, nghĩa giống hệt
+    C|友達|ともだち ← shokyu-5 "友達" (bạn bè) — trùng khóa, nghĩa giống hệt
+    C|洗濯します|せんたくします ← shokyu-5 "洗濯します" (giặt giũ) — trùng khóa, nghĩa giống hệt
+    C|掃除します|そうじします ← shokyu-5 "掃除します" (hút bụi, lau dọn nhà cửa) — trùng khóa, nghĩa giống hệt
+    C|風邪|かぜ ← shokyu-5 "風邪" (cảm cúm) — trùng khóa, nghĩa giống hệt
+    C|簡単(な)|かんたん(な) ← shokyu-5 "簡単（な）" (dễ, đơn giản) — trùng khóa, nghĩa giống hệt
+    C|景色|けしき ← shokyu-5 "景色" (phong cảnh) — trùng khóa, nghĩa giống hệt
+    C|自転車|じてんしゃ ← shokyu-5 "自転車" (xe đạp) — trùng khóa, nghĩa giống hệt
+    C|試合|しあい ← shokyu-6 "試合" (trận đấu) — trùng khóa, nghĩa giống hệt
+    C|約束|やくそく ← shokyu-6 "約束" (hứa, hẹn) — trùng khóa, nghĩa giống hệt
+    C|残念(な)|ざんねん(な) ← shokyu-6 "残念（な）" (tiếc) — trùng khóa, nghĩa giống hệt
+    C|食べ放題|たべほうだい ← shokyu-6 "食べ放題" (ăn buffet) — trùng khóa, nghĩa giống hệt
+    C|季節|きせつ ← shokyu-6 "季節" (mùa) — trùng khóa, nghĩa giống hệt
+    C|改札|かいさつ ← shokyu-7 "改札" (soát vé (cửa soát vé ga tàu)) — trùng khóa, nghĩa giống hệt
+    C|交番|こうばん ← shokyu-7 "交番" (đồn cảnh sát) — trùng khóa, nghĩa giống hệt
+    C|自動販売機|じどうはんばいき ← shokyu-7 "自動販売機" (máy bán hàng tự động) — trùng khóa, nghĩa giống hệt
+    C|自動販売機|じどうはんばいき ← shokyu-7 "自動販売機" (máy bán hàng tự động) — trùng khóa, nghĩa giống hệt
+    C|冷蔵庫|れいぞうこ ← shokyu-7 "冷蔵庫" (tủ lạnh) — trùng khóa, nghĩa giống hệt
+    C|砂糖|さとう ← shokyu-7 "砂糖" (đường (ăn)) — trùng khóa, nghĩa giống hệt
+    C|漢字|かんじ ← shokyu-7 "漢字" (Chữ Hán) — trùng khóa, nghĩa giống hệt
+    C|台所|だいどころ ← shokyu-7 "台所" (nhà bếp) — trùng khóa, nghĩa giống hệt
+    C|映画|えいが ← shokyu-9 "映画" (phim) — trùng khóa, nghĩa giống hệt
+    C|勉強|べんきょう ← shokyu-11 "勉強" (học tập) — trùng khóa, nghĩa giống hệt
+    C|歯医者|はいしゃ ← shokyu-12 "歯医者" (nha sĩ) — trùng khóa, nghĩa giống hệt
+    C|歯医者|はいしゃ ← shokyu-12 "歯医者" (nha sĩ) — trùng khóa, nghĩa giống hệt
+    C|大丈夫(な)|だいじょうぶ(な) ← shokyu-12 "大丈夫（な）" (ổn, không sao) — trùng khóa, nghĩa giống hệt
+    C|睡眠|すいみん ← shokyu-12 "睡眠" (giấc ngủ, việc ngủ) — trùng khóa, nghĩa giống hệt
+    C|薬剤師|やくざいし ← shokyu-12 "薬剤師" (dược sĩ) — trùng khóa, nghĩa giống hệt
+    C|保険証|ほけんしょう ← shokyu-12 "保険証" (thẻ bảo hiểm) — trùng khóa, nghĩa giống hệt
+    C|保険証|ほけんしょう ← shokyu-12 "保険証" (thẻ bảo hiểm) — trùng khóa, nghĩa giống hệt
+    C|待合室|まちあいしつ ← shokyu-12 "待合室" (phòng chờ) — trùng khóa, nghĩa giống hệt
+    C|準備します|じゅんびします ← shokyu-12 "準備します" (chuẩn bị) — trùng khóa, nghĩa giống hệt
+    C|相撲|すもう ← shokyu-13 "相撲" (Vật Sumo) — trùng khóa, nghĩa giống hệt
+    C|電気製品|でんきせいひん ← shokyu-13 "電気製品" (đồ điện) — trùng khóa, nghĩa giống hệt
+    C|眼鏡|めがね ← shokyu-13 "眼鏡" (kính) — trùng khóa, nghĩa giống hệt
+    C|練習します|れんしゅうします ← shokyu-13 "練習します" (luyện tập) — trùng khóa, nghĩa giống hệt
+    C|玄関|げんかん ← shokyu-14 "玄関" (hiên nhà, sảnh trong nhà) — trùng khóa, nghĩa giống hệt
+    C|田舎|いなか ← shokyu-14 "田舎" (quê, nông thôn) — trùng khóa, nghĩa giống hệt
+    C|化粧します|けしょうします ← shokyu-14 "化粧します" (trang điểm) — trùng khóa, nghĩa giống hệt
+    C|経験します|けいけんします ← shokyu-14 "経験します" (trải nghiệm) — trùng khóa, nghĩa giống hệt
+    C|複雑(な)|ふくざつ(な) ← shokyu-14 "複雑（な）" (phức tạp) — trùng khóa, nghĩa giống hệt
+    C|夕方|ゆうがた ← shokyu-15 "夕方" (chiều tối, hoàng hôn) — trùng khóa, nghĩa giống hệt
+    C|結婚します|けっこんします ← shokyu-15 "結婚します" (cưới, kết hôn) — trùng khóa, nghĩa giống hệt
+    C|心配(な)|しんぱい(な) ← shokyu-15 "心配（な）" (lo lắng) — trùng khóa, nghĩa giống hệt
+
+  Senses (2):
+    高校 [C|高校|こうこう]
+      - shokyu-1: trường trung học phổ thông (cấp 3)
+      - shokyu-8: trường cấp ba
+      → gộp → trường trung học phổ thông (cấp ba) · cùng nghĩa
+    毎朝 [C|毎朝|まいあさ]
+      - shokyu-3: hàng sáng
+      - shokyu-11: mỗi sáng
+      → gộp → mỗi sáng, hằng sáng · cùng nghĩa
+
+==================================================================
+Sách vàng · Kotoba (shochukyu-kotoba) — trạng thái ok
+  Thẻ: 1706  (jp2vi 853, vi2jp 853)
+  Bất biến: mục nguồn 867 = thẻ gốc 853 + mục đã gộp 14 → ĐÚNG
+  Cặp thẻ vi2jp trùng mặt trước (chỉ báo, không xử lý): 3
+    "Tiếp theo" — 次, 次に
+    "Cử động, di chuyển" — 動く, 動かす
+    "Đặc biệt" — 特別（な）, 特別（な）
+
+  Gộp (14):
+    V|まず|まず ← shochukyu-7 "まず" (Trước tiên) — trùng khóa, nghĩa giống hệt
+    V|恥ずかしい|はずかしい ← shochukyu-14 "恥ずかしい" (Xấu hổ, ngượng) — gộp nghĩa theo anki-senses.js
+    V|次|つぎ ← shochukyu-4 "次" (Tiếp theo) — trùng khóa, nghĩa giống hệt
+    V|うれしい|うれしい ← shochukyu-8 "うれしい" (Vui mừng) — trùng khóa, nghĩa giống hệt
+    V|ソース|ソース ← shochukyu-7 "ソース" (Nước sốt (sauce)) — gộp nghĩa theo anki-senses.js
+    V|大変|たいへん ← shochukyu-15 "大変" (Rất, vô cùng; vất vả) — gộp nghĩa theo anki-senses.js
+    V|開く|ひらく ← shochukyu-10 "開く" (Mở, tổ chức) — gộp nghĩa theo anki-senses.js
+    V|夢|ゆめ ← shochukyu-14 "夢" (Giấc mơ) — gộp nghĩa theo anki-senses.js
+    V|味|あじ ← shochukyu-7 "味" (Vị) — trùng khóa, nghĩa giống hệt
+    V|出る|でる ← shochukyu-5 "出る" (Ra, rời khỏi) — gộp nghĩa theo anki-senses.js
+    V|なくなる|なくなる ← shochukyu-6 "なくなる" (Hết) — gộp nghĩa theo anki-senses.js
+    V|取る|とる ← shochukyu-6 "取る" (Lấy, xin (nghỉ)) — gộp nghĩa theo anki-senses.js
+    V|取る|とる ← shochukyu-12 "取る" (Làm hết, xua tan) — gộp nghĩa theo anki-senses.js
+    V|注意|ちゅうい ← shochukyu-10 "注意（する）" (Nhắc nhở) — gộp nghĩa theo anki-senses.js
+
+  Senses (13):
+    恥ずかしい [V|恥ずかしい|はずかしい]
+      - shochukyu-2: Xấu hổ
+      - shochukyu-14: Xấu hổ, ngượng
+      → gộp → Xấu hổ, ngượng · cùng nghĩa
+    ソース [V|ソース|ソース]
+      - shochukyu-2: Sauce (Nước sốt)
+      - shochukyu-7: Nước sốt (sauce)
+      → gộp → Sauce (Nước sốt) · cùng nghĩa
+    かける [V|かける|かける]
+      - shochukyu-2: Treo
+      - shochukyu-9: Ngồi
+      → tách · "treo" và "ngồi (腰をかける)" là hai nghĩa khác nhau
+    大変 [V|大変|たいへん]
+      - shochukyu-2: Vất vả, rất là
+      - shochukyu-15: Rất, vô cùng; vất vả
+      → gộp → Vất vả; rất, vô cùng · cùng từ, bài 15 nhắc lại cả hai nghĩa
+    開く [V|開く|ひらく]
+      - shochukyu-3: Mở
+      - shochukyu-10: Mở, tổ chức
+      → gộp → Mở; tổ chức (mở hội, tiệc) · đều là nghĩa "mở"
+    迷う [V|迷う|まよう]
+      - shochukyu-3: Phân vân
+      - shochukyu-5: Lạc
+      → tách · "phân vân" và "lạc (đường)" dịch khác hẳn nhau
+    夢 [V|夢|ゆめ]
+      - shochukyu-3: Ước mơ
+      - shochukyu-14: Giấc mơ
+      → gộp → Ước mơ; giấc mơ · cùng từ 夢
+    出る [V|出る|でる]
+      - shochukyu-4: Xuất hiện, khởi hành
+      - shochukyu-5: Ra, rời khỏi
+      → gộp → Ra, rời khỏi; xuất hiện; khởi hành · đều mở rộng từ nghĩa "ra"
+    なくなる [V|なくなる|なくなる]
+      - shochukyu-5: Mất, biến mất
+      - shochukyu-6: Hết
+      → gộp → Mất, biến mất; hết · cùng nghĩa "không còn nữa"
+    取る [V|取る|とる]
+      - shochukyu-5: Đạt được (điểm)
+      - shochukyu-6: Lấy, xin (nghỉ)
+      - shochukyu-12: Làm hết, xua tan
+      → gộp → Lấy; xin (nghỉ); đạt (điểm); làm hết, xua tan (mệt mỏi) · đều mở rộng từ nghĩa "lấy"
+    薄い [V|薄い|うすい]
+      - shochukyu-5: Nhạt
+      - shochukyu-7: Mỏng
+      → tách · "nhạt (vị)" và "mỏng" dịch khác nhau
+    月 [V|月|つき]
+      - shochukyu-9: Tháng
+      - shochukyu-10: Mặt trăng
+      → tách · "tháng" và "mặt trăng" không liên quan
+    注意（する） [V|注意|ちゅうい]
+      - shochukyu-9: Chú ý
+      - shochukyu-10: Nhắc nhở
+      → gộp → Chú ý; nhắc nhở · cùng từ, nghĩa gần nhau
+
+==================================================================
+Sách vàng · Kanji (shochukyu-kanji) — trạng thái ok
+  Thẻ: 1031  (k2m 181, jp2vi 425, vi2jp 425)
+  Kanji đơn: 181 · từ ghép/読める (thẻ gốc): 425
+  Bất biến: mục nguồn 652 = thẻ gốc 606 + mục đã gộp 46 → ĐÚNG
+  Bỏ mục 見て、わかる (không thành thẻ): 18
+    shochukyu-5: 精算機 · shochukyu-5: 訂正 · shochukyu-5: 振込 · shochukyu-6: 往復 · shochukyu-7: 限定 · shochukyu-8: 敷金 · shochukyu-8: 礼金 · shochukyu-8: 収納 · shochukyu-9: 保存 · shochukyu-9: 印刷 · shochukyu-10: 展望台 · shochukyu-11: 資源ごみ · shochukyu-11: 駐輪場 · shochukyu-12: 秒 · shochukyu-13: 期限 · shochukyu-15: 殺す · shochukyu-15: 盗む · shochukyu-15: 逮捕
+  Cặp thẻ vi2jp trùng mặt trước (chỉ báo, không xử lý): 3
+    "mở" — 開く, 開く, 開ける
+
+  Gộp (46):
+    C|仕事|しごと ← shochukyu-1 "仕事" (công việc) — trùng khóa, nghĩa giống hệt
+    C|教室|きょうしつ ← shochukyu-8 "教室" (lớp học, phòng học) — gộp nghĩa theo anki-senses.js
+    C|運転|うんてん ← shochukyu-1 "運転" (lái xe) — trùng khóa, nghĩa giống hệt
+    C|自転車|じてんしゃ ← shochukyu-6 "自転車" (xe đạp) — trùng khóa, nghĩa giống hệt
+    C|不可|ふか ← shochukyu-12 "不可" (không được, không thể) — gộp nghĩa theo anki-senses.js
+    C|履歴書|りれきしょ ← shochukyu-1 "履歴書" (sơ yếu lý lịch) — trùng khóa, nghĩa giống hệt
+    C|履歴書|りれきしょ ← shochukyu-1 "履歴書" (sơ yếu lý lịch) — trùng khóa, nghĩa giống hệt
+    C|洋服|ようふく ← shochukyu-8 "洋服" (quần áo (kiểu Tây)) — gộp nghĩa theo anki-senses.js
+    C|返品|へんぴん ← shochukyu-2 "返品" (hàng trả lại) — trùng khóa, nghĩa giống hệt
+    C|特別|とくべつ ← shochukyu-5 "特別" (đặc biệt) — trùng khóa, nghĩa giống hệt
+    H|返 ← shochukyu-9 "返" (trả lại) — trùng chữ kanji trong deck, giữ mục đầu (shochukyu-2)
+    H|無 ← shochukyu-4 "無" (không, không có) — trùng chữ kanji trong deck, giữ mục đầu (shochukyu-2)
+    C|無料|むりょう ← shochukyu-4 "無料" (miễn phí) — trùng khóa, nghĩa giống hệt
+    C|税込|ぜいこみ ← shochukyu-2 "税込" (đã bao gồm thuế) — trùng khóa, nghĩa giống hệt
+    H|込 ← shochukyu-4 "込" (vào, bao gồm) — trùng chữ kanji trong deck, giữ mục đầu (shochukyu-2)
+    C|試験|しけん ← shochukyu-3 "試験" (kỳ thi) — trùng khóa, nghĩa giống hệt
+    C|卒業|そつぎょう ← shochukyu-3 "卒業" (tốt nghiệp) — trùng khóa, nghĩa giống hệt
+    C|授業|じゅぎょう ← shochukyu-13 "授業" (giờ học, tiết học) — gộp nghĩa theo anki-senses.js
+    C|説明|せつめい ← shochukyu-3 "説明" (giải thích) — trùng khóa, nghĩa giống hệt
+    C|写真|しゃしん ← shochukyu-3 "写真" (ảnh) — trùng khóa, nghĩa giống hệt
+    C|部屋|へや ← shochukyu-6 "部屋" (căn phòng) — gộp nghĩa theo anki-senses.js
+    C|専門|せんもん ← shochukyu-3 "専門" (chuyên ngành) — trùng khóa, nghĩa giống hệt
+    C|就職|しゅうしょく ← shochukyu-3 "就職" (đi làm, xin việc) — trùng khóa, nghĩa giống hệt
+    C|必着|ひっちゃく ← shochukyu-3 "必着" (phải đến nơi trước hạn (nộp hồ sơ)) — trùng khóa, nghĩa giống hệt
+    H|着 ← shochukyu-6 "着" (mặc; đến nơi) — trùng chữ kanji trong deck, giữ mục đầu (shochukyu-3)
+    C|住所|じゅうしょ ← shochukyu-4 "住所" (địa chỉ) — trùng khóa, nghĩa giống hệt
+    C|問い合わせ|といあわせ ← shochukyu-4 "問い合わせ" (hỏi thăm, liên hệ hỏi) — trùng khóa, nghĩa giống hệt
+    C|質問|しつもん ← shochukyu-15 "質問" (câu hỏi) — trùng khóa, nghĩa giống hệt
+    C|集合|しゅうごう ← shochukyu-4 "集合" (tập hợp) — trùng khóa, nghĩa giống hệt
+    C|定員|ていいん ← shochukyu-4 "定員" (số người quy định) — trùng khóa, nghĩa giống hệt
+    C|申し込み|もうしこみ ← shochukyu-4 "申し込み" (đăng ký) — trùng khóa, nghĩa giống hệt
+    C|参加|さんか ← shochukyu-4 "参加" (tham gia) — trùng khóa, nghĩa giống hệt
+    C|在勤|ざいきん ← shochukyu-4 "在勤" (đang làm việc) — trùng khóa, nghĩa giống hệt
+    C|取り消し|とりけし ← shochukyu-5 "取り消し" (sự hủy bỏ) — trùng khóa, nghĩa giống hệt
+    C|便利|べんり ← shochukyu-8 "便利" (tiện lợi) — trùng khóa, nghĩa giống hệt
+    C|作文|さくぶん ← shochukyu-13 "作文" (bài văn, tập làm văn) — gộp nghĩa theo anki-senses.js
+    C|返信|へんしん ← shochukyu-9 "返信" (trả lời, hồi âm) — gộp nghĩa theo anki-senses.js
+    C|公園|こうえん ← shochukyu-10 "公園" (công viên) — trùng khóa, nghĩa giống hệt
+    C|頭痛|ずつう ← shochukyu-12 "頭痛" (đau đầu) — trùng khóa, nghĩa giống hệt
+    C|文字|もじ ← shochukyu-15 "文字" (chữ, văn tự) — gộp nghĩa theo anki-senses.js
+    C|研究|けんきゅう ← shochukyu-13 "研究" (nghiên cứu) — trùng khóa, nghĩa giống hệt
+    C|宿題|しゅくだい ← shochukyu-13 "宿題" (bài tập về nhà) — trùng khóa, nghĩa giống hệt
+    C|実習|じっしゅう ← shochukyu-13 "実習" (thực tập, thực hành) — trùng khóa, nghĩa giống hệt
+    C|関西|かんさい ← shochukyu-14 "関西" (vùng Kansai) — trùng khóa, nghĩa giống hệt
+    C|漢字|かんじ ← shochukyu-15 "漢字" (chữ Hán) — trùng khóa, nghĩa giống hệt
+    C|過去|かこ ← shochukyu-15 "過去" (quá khứ) — trùng khóa, nghĩa giống hệt
+
+  Senses (8):
+    教室 [C|教室|きょうしつ]
+      - shochukyu-1: phòng học
+      - shochukyu-8: lớp học, phòng học
+      → gộp → lớp học, phòng học · cùng nghĩa
+    不可 [C|不可|ふか]
+      - shochukyu-1: không được, sai, không khả thi
+      - shochukyu-12: không được, không thể
+      → gộp → không được, không thể · cùng nghĩa
+    洋服 [C|洋服|ようふく]
+      - shochukyu-2: quần áo kiểu Tây
+      - shochukyu-8: quần áo (kiểu Tây)
+      → gộp → quần áo (kiểu Tây) · cùng nghĩa
+    授業 [C|授業|じゅぎょう]
+      - shochukyu-3: tiết học
+      - shochukyu-13: giờ học, tiết học
+      → gộp → giờ học, tiết học · cùng nghĩa
+    部屋 [C|部屋|へや]
+      - shochukyu-3: phòng
+      - shochukyu-6: căn phòng
+      → gộp → phòng, căn phòng · cùng nghĩa
+    作文 [C|作文|さくぶん]
+      - shochukyu-9: bài văn
+      - shochukyu-13: bài văn, tập làm văn
+      → gộp → bài văn, tập làm văn · cùng nghĩa
+    返信 [C|返信|へんしん]
+      - shochukyu-9: thư trả lời, hồi âm
+      - shochukyu-9: trả lời, hồi âm
+      → gộp → trả lời, hồi âm (thư) · cùng nghĩa
+    文字 [C|文字|もじ]
+      - shochukyu-13: chữ viết, ký tự
+      - shochukyu-15: chữ, văn tự
+      → gộp → chữ, chữ viết, ký tự · cùng nghĩa
+
+Tóm tắt: Sách đỏ · Kotoba: 1786 thẻ · Sách đỏ · Kanji: 1208 thẻ · Sách vàng · Kotoba: 1706 thẻ · Sách vàng · Kanji: 1031 thẻ

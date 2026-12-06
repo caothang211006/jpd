@@ -1,0 +1,107 @@
+/* Senses cho chế độ Ôn Anki: các (từ, cách đọc) có nhiều nghĩa khác nhau trong
+   cùng một sách. js/decks.js đọc file này khi dựng deck; KHÔNG sửa data/*.js.
+     scope  'shokyu' (sách đỏ) | 'shochukyu' (sách vàng) | phạm vi deck sau này
+     type   'V' (từ vựng) | 'C' (từ ghép kanji / 読める)
+     w, r   từ và cách đọc như trong data (so khớp bằng normKey)
+     mode   'merge': một thẻ, nghĩa gộp ở m
+            'split': mỗi sense một thẻ; sense đầu giữ ID gốc, sense sau thêm #2, #3.
+                     Mục nguồn gán sense theo lessons (hoặc from = nghĩa gốc).
+                     m bỏ trống = dùng nghĩa (và câu ví dụ) của mục nguồn đầu.
+     why    lý do (hiện trong tools/anki-report.txt)
+   Xung đột chưa có ở đây: mặc định gộp bằng " / " và có cảnh báo trong báo cáo. */
+(function (root) {
+root.ANKI_SENSES = [
+  // ----------------------------------------------------------- Sách đỏ
+  { scope: 'shokyu', type: 'V', w: 'どちら', r: 'どちら', mode: 'merge',
+    m: 'Bên nào, phía nào; ở đâu (cách hỏi lịch sự)', why: 'cùng là từ hỏi lịch sự về phía/nơi' },
+  { scope: 'shokyu', type: 'V', w: 'すみません', r: 'すみません', mode: 'merge',
+    m: 'Xin lỗi; xin lỗi, cho tôi hỏi…', why: 'cùng một câu xin lỗi, bài 1 dùng để gọi người' },
+  { scope: 'shokyu', type: 'V', w: '料理', r: 'りょうり', mode: 'merge',
+    m: 'Món ăn; nấu ăn', why: 'hai nghĩa giống nhau, chỉ đảo thứ tự' },
+  { scope: 'shokyu', type: 'V', w: 'どの～', r: 'どの～', mode: 'merge',
+    m: '～ nào', why: 'cùng nghĩa, chỉ khác cách viết' },
+  { scope: 'shokyu', type: 'V', w: 'します［する］', r: 'します［する］', mode: 'split',
+    senses: [{ lessons: ['shokyu-3'] }, { lessons: ['shokyu-13'], m: 'Đeo (phụ kiện, VD ネクタイをします)' }],
+    why: '"làm" và "đeo (phụ kiện)" là hai cách dùng khác hẳn nhau' },
+  { scope: 'shokyu', type: 'V', w: 'いいですね', r: 'いいですね', mode: 'merge',
+    m: 'Hay quá nhỉ; được đấy', why: 'cùng là câu tán thành' },
+  { scope: 'shokyu', type: 'V', w: '聞きます［聞く］', r: 'ききます', mode: 'merge',
+    m: 'Nghe; hỏi', why: 'bài 7 chỉ thêm nghĩa "hỏi" cho cùng động từ' },
+  { scope: 'shokyu', type: 'V', w: 'あります［ある］', r: 'あります［ある］', mode: 'merge',
+    m: 'Có (đồ vật, địa điểm; sự việc, số lượng)', why: 'cùng nghĩa "có", khác đối tượng' },
+  { scope: 'shokyu', type: 'V', w: '入ります［入る］', r: 'はいります', mode: 'merge',
+    m: 'Vào, đi vào; tắm (suối nước nóng); gia nhập, tham gia', why: 'đều mở rộng từ nghĩa "vào"' },
+  { scope: 'shokyu', type: 'V', w: 'ああ', r: 'ああ', mode: 'merge',
+    m: 'A, à (thán từ)', why: 'cùng thán từ' },
+  { scope: 'shokyu', type: 'V', w: 'います［いる］', r: 'います［いる］', mode: 'merge',
+    m: 'Có, có mặt (người, động vật)', why: 'cùng nghĩa tồn tại của người/động vật' },
+  { scope: 'shokyu', type: 'V', w: '出します［出す］', r: 'だします', mode: 'merge',
+    m: 'Lấy ra, đưa ra; nộp, xuất trình; phát ra (声を出します)', why: 'đều mở rộng từ nghĩa "đưa ra"' },
+  { scope: 'shokyu', type: 'V', w: 'かけます［かける］', r: 'かけます［かける］', mode: 'split',
+    senses: [{ lessons: ['shokyu-7'] }, { lessons: ['shokyu-13'] }],
+    why: '"gọi điện" và "đeo, treo (kính)" là hai nghĩa khác nhau' },
+  { scope: 'shokyu', type: 'V', w: 'カード', r: 'カード', mode: 'merge',
+    m: 'Card (Thẻ; thiệp)', why: 'cùng từ mượn card' },
+  { scope: 'shokyu', type: 'V', w: '釣り', r: 'つり', mode: 'split',
+    senses: [{ lessons: ['shokyu-9'] }, { lessons: ['shokyu-14'] }],
+    why: '"câu cá" và "(お)釣り tiền thừa" không liên quan' },
+  { scope: 'shokyu', type: 'V', w: 'よく', r: 'よく', mode: 'merge',
+    m: 'Thường, hay; rõ, kỹ; rất', why: 'các nghĩa phó từ của cùng từ よく' },
+  { scope: 'shokyu', type: 'V', w: 'できます［できる］', r: 'できます［できる］', mode: 'split',
+    senses: [{ lessons: ['shokyu-9'] }, { lessons: ['shokyu-15'] }],
+    why: '"có thể" và "hoàn thành, xuất hiện" là hai nghĩa khác nhau' },
+  { scope: 'shokyu', type: 'C', w: '高校', r: 'こうこう', mode: 'merge',
+    m: 'trường trung học phổ thông (cấp ba)', why: 'cùng nghĩa' },
+  { scope: 'shokyu', type: 'C', w: '毎朝', r: 'まいあさ', mode: 'merge',
+    m: 'mỗi sáng, hằng sáng', why: 'cùng nghĩa' },
+
+  // ---------------------------------------------------------- Sách vàng
+  { scope: 'shochukyu', type: 'V', w: '恥ずかしい', r: 'はずかしい', mode: 'merge',
+    m: 'Xấu hổ, ngượng', why: 'cùng nghĩa' },
+  { scope: 'shochukyu', type: 'V', w: 'ソース', r: 'ソース', mode: 'merge',
+    m: 'Sauce (Nước sốt)', why: 'cùng nghĩa' },
+  { scope: 'shochukyu', type: 'V', w: 'かける', r: 'かける', mode: 'split',
+    senses: [{ lessons: ['shochukyu-2'] }, { lessons: ['shochukyu-9'] }],
+    why: '"treo" và "ngồi (腰をかける)" là hai nghĩa khác nhau' },
+  { scope: 'shochukyu', type: 'V', w: '大変', r: 'たいへん', mode: 'merge',
+    m: 'Vất vả; rất, vô cùng', why: 'cùng từ, bài 15 nhắc lại cả hai nghĩa' },
+  { scope: 'shochukyu', type: 'V', w: '開く', r: 'ひらく', mode: 'merge',
+    m: 'Mở; tổ chức (mở hội, tiệc)', why: 'đều là nghĩa "mở"' },
+  { scope: 'shochukyu', type: 'V', w: '迷う', r: 'まよう', mode: 'split',
+    senses: [{ lessons: ['shochukyu-3'] }, { lessons: ['shochukyu-5'] }],
+    why: '"phân vân" và "lạc (đường)" dịch khác hẳn nhau' },
+  { scope: 'shochukyu', type: 'V', w: '夢', r: 'ゆめ', mode: 'merge',
+    m: 'Ước mơ; giấc mơ', why: 'cùng từ 夢' },
+  { scope: 'shochukyu', type: 'V', w: '出る', r: 'でる', mode: 'merge',
+    m: 'Ra, rời khỏi; xuất hiện; khởi hành', why: 'đều mở rộng từ nghĩa "ra"' },
+  { scope: 'shochukyu', type: 'V', w: 'なくなる', r: 'なくなる', mode: 'merge',
+    m: 'Mất, biến mất; hết', why: 'cùng nghĩa "không còn nữa"' },
+  { scope: 'shochukyu', type: 'V', w: '取る', r: 'とる', mode: 'merge',
+    m: 'Lấy; xin (nghỉ); đạt (điểm); làm hết, xua tan (mệt mỏi)', why: 'đều mở rộng từ nghĩa "lấy"' },
+  { scope: 'shochukyu', type: 'V', w: '薄い', r: 'うすい', mode: 'split',
+    senses: [{ lessons: ['shochukyu-5'] }, { lessons: ['shochukyu-7'] }],
+    why: '"nhạt (vị)" và "mỏng" dịch khác nhau' },
+  { scope: 'shochukyu', type: 'V', w: '月', r: 'つき', mode: 'split',
+    senses: [{ lessons: ['shochukyu-9'] }, { lessons: ['shochukyu-10'] }],
+    why: '"tháng" và "mặt trăng" không liên quan' },
+  { scope: 'shochukyu', type: 'V', w: '注意（する）', r: 'ちゅうい（する）', mode: 'merge',
+    m: 'Chú ý; nhắc nhở', why: 'cùng từ, nghĩa gần nhau' },
+  { scope: 'shochukyu', type: 'C', w: '教室', r: 'きょうしつ', mode: 'merge',
+    m: 'lớp học, phòng học', why: 'cùng nghĩa' },
+  { scope: 'shochukyu', type: 'C', w: '不可', r: 'ふか', mode: 'merge',
+    m: 'không được, không thể', why: 'cùng nghĩa' },
+  { scope: 'shochukyu', type: 'C', w: '洋服', r: 'ようふく', mode: 'merge',
+    m: 'quần áo (kiểu Tây)', why: 'cùng nghĩa' },
+  { scope: 'shochukyu', type: 'C', w: '授業', r: 'じゅぎょう', mode: 'merge',
+    m: 'giờ học, tiết học', why: 'cùng nghĩa' },
+  { scope: 'shochukyu', type: 'C', w: '部屋', r: 'へや', mode: 'merge',
+    m: 'phòng, căn phòng', why: 'cùng nghĩa' },
+  { scope: 'shochukyu', type: 'C', w: '作文', r: 'さくぶん', mode: 'merge',
+    m: 'bài văn, tập làm văn', why: 'cùng nghĩa' },
+  { scope: 'shochukyu', type: 'C', w: '返信', r: 'へんしん', mode: 'merge',
+    m: 'trả lời, hồi âm (thư)', why: 'cùng nghĩa' },
+  { scope: 'shochukyu', type: 'C', w: '文字', r: 'もじ', mode: 'merge',
+    m: 'chữ, chữ viết, ký tự', why: 'cùng nghĩa' }
+];
+if (typeof module !== 'undefined' && module.exports) module.exports = root.ANKI_SENSES;
+})(typeof window !== 'undefined' ? window : global);

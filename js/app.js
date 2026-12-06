@@ -4,7 +4,8 @@
      #/all/<tab>              chọn bài theo sách cho một tab (browse.js)
      #/mix/<type>/<de>/<per>/<id,id,...>   đề kiểm tra gộp nhiều bài
      #/review/<set id>/<số đề>   đề ôn tổng hợp (VD #/review/review-1-8/2)
-     #/study                  ôn từ vựng / kanji nhiều bài (flashcard, luyện nghĩa) */
+     #/study                  ôn từ vựng / kanji nhiều bài (flashcard, luyện nghĩa)
+     #/anki[/<deck>[/study]]  Ôn Anki (js/anki.js); #/anki/settings cài đặt + sao lưu */
 (function () {
   'use strict';
 
@@ -73,6 +74,7 @@
       else go('#/study');
       return;
     }
+    if (nav === 'anki') { go('#/anki'); return; }
     if (nav.indexOf('all-') === 0) { go('#/all/' + nav.slice(4)); return; }
     var tab = nav.split('/')[0];
     if (!TAB_LABEL[tab]) return;
@@ -111,6 +113,8 @@
                   'Gộp từ vựng hoặc kanji của nhiều bài thành một bộ flashcard hoặc bài luyện nghĩa từ') +
               cta('all-quiz', 'Đề kiểm tra gộp nhiều bài',
                   'Gộp câu hỏi kiểm tra (từ vựng / ngữ pháp) của nhiều bài thành một đề') +
+              cta('anki', 'Ôn Anki',
+                  'Ôn lặp ngắt quãng từ vựng và kanji Sách đỏ, Sách vàng theo lịch kiểu Anki') +
             '</div>';
 
     JPD.books.forEach(function (book) {
@@ -234,6 +238,12 @@
   }
   window.loadLessons = loadLessons;
 
+  /* ------------------------------------------------------------ Ôn Anki */
+  function renderAnki(parts) {
+    leaveLesson('anki');
+    window.Views.anki(view, parts);
+  }
+
   /* --------------------------------------------------------------- study */
   function renderStudy() {
     leaveLesson('flash');
@@ -256,6 +266,8 @@
       renderMix(parts);
     } else if (parts[0] === 'review') {
       renderReview(parts);
+    } else if (parts[0] === 'anki') {
+      renderAnki(parts.slice(1));
     } else {
       renderHome();
     }

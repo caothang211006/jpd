@@ -556,3 +556,70 @@ ruby { ruby-position: over; }
   display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 99px;
   background: var(--panel-2); color: var(--ink-soft); font-family: var(--ui); font-size: 11.5px;
 }
+
+/* ---------------------------------------------------------- Ôn Anki (js/anki.js) */
+.anki-warn { margin: 10px 0; padding: 10px 14px; border-radius: 10px; background: var(--bad-soft); color: var(--bad); font-weight: 600; }
+.anki-group { font-size: 17px; margin: 22px 0 10px; }
+.anki-decks { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.anki-deck, .anki-panel {
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel);
+  padding: 14px 16px; min-width: 0;
+}
+.anki-panel { margin: 14px 0; }
+.anki-panel h2 { font-size: 16px; margin: 0 0 10px; }
+.anki-deck-name { font-weight: 700; font-size: 16px; color: var(--ink); text-decoration: none; }
+.anki-deck-name:hover { color: var(--accent); }
+.anki-deck-status { margin-top: 8px; color: var(--ink-soft); font-size: 14px; }
+.anki-deck[data-status="error"] .anki-deck-status { color: var(--bad); }
+.anki-deck-meta { margin: 6px 0 10px; color: var(--ink-faint); font-size: 13px; }
+.anki-deck-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.anki-deck-actions .btn, .anki-top a { text-decoration: none; }
+.anki-counts { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; font-size: 14px; color: var(--ink-soft); }
+.anki-count b { font-size: 17px; }
+.anki-n-new b { color: var(--gold); }
+.anki-n-learn b { color: var(--bad); }
+.anki-n-due b { color: var(--ok); }
+.anki-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.anki-label { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-faint); margin: 10px 0 2px; }
+.anki-susp { display: grid; gap: 6px; }
+.anki-susp-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 6px; }
+.anki-susp-row .jp { font-size: 17px; }
+.anki-susp-dir { color: var(--ink-faint); font-size: 13px; flex: 1; }
+
+.anki-study { max-width: 680px; margin: 0 auto; }
+.anki-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.anki-top .anki-counts { margin-top: 0; }
+.anki-card {
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); box-shadow: var(--shadow);
+  padding: 18px 18px 22px; text-align: center; min-height: 220px; overflow-wrap: anywhere;
+}
+.anki-dir { font-size: 12.5px; color: var(--ink-faint); margin-bottom: 12px; }
+.anki-back { border-top: 1px dashed var(--line); margin-top: 16px; padding-top: 14px; }
+.anki-word { font-family: var(--jp); font-size: 34px; font-weight: 600; line-height: 1.3; }
+.anki-reading { font-family: var(--jp); font-size: 20px; color: var(--ink-soft); margin-top: 4px; }
+.anki-mean { font-size: 19px; margin-top: 8px; line-height: 1.45; }
+.anki-mean-front { font-size: 22px; font-weight: 600; }
+.anki-hv { font-size: 16px; font-weight: 700; letter-spacing: .04em; color: var(--gold); }
+.anki-ex { font-family: var(--jp); font-size: 16px; margin-top: 12px; }
+.anki-ex-vi { font-size: 14px; color: var(--ink-soft); }
+.anki-kanji { font-family: var(--jp); font-size: 72px; line-height: 1.1; }
+.anki-kanji-sm { font-size: 40px; }
+.anki-onkun { font-family: var(--jp); font-size: 18px; color: var(--ink); margin-top: 6px; }
+.anki-tag { font-family: var(--ui); font-size: 11.5px; font-weight: 700; padding: 1px 6px; border-radius: 6px; background: var(--panel-2); color: var(--ink-soft); margin-right: 4px; }
+.anki-actions { display: flex; justify-content: center; margin: 14px 0; }
+.anki-show { min-width: 200px; }
+.anki-grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0; }
+.anki-grade { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; min-width: 0; }
+.anki-ivl { font-size: 12px; color: var(--ink-faint); }
+.anki-gname { font-size: 13.5px; font-weight: 600; }
+.anki-g1 .anki-gname { color: var(--bad); }
+.anki-g4 .anki-gname { color: var(--ok); }
+.anki-keys { text-align: center; font-size: 12px; color: var(--ink-faint); }
+.anki-done { text-align: center; padding: 20px 0; }
+.anki-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.anki-field { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--ink-soft); }
+.anki-field input { padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; }
+.anki-file { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.anki-import { margin-top: 10px; }
+.anki-error { color: var(--bad); font-weight: 600; }
+.anki-link, .anki-top a { color: var(--accent); }

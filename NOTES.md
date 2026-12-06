@@ -8,7 +8,7 @@
 
 ## File
 - `data/shochukyu/lNN.js` (sơ-trung cấp), `data/shokyu/lNN.js` (sơ cấp), `data/manifest.js` (số `words` / `grammar` / `kanji` mỗi bài, phải cập nhật khi thêm nội dung).
-- Code (thứ tự nạp trong index.html): `js/util.js` (hàm dùng chung: shuffle, each/on, setPressed, Pref, wordKey, isKatakanaWord, vtMeaning) → `js/store.js` → `js/data.js` → `js/vocab.js`, `js/flash.js`, `js/grammar.js`, `js/kanji.js`, `js/quiz.js`, `js/study.js`, `js/search.js`, `js/browse.js` → `js/app.js` (router; esc, furi, bookShort, bookLabel, lessonShort, go, loadLessons) → `data/manifest.js`. CSS: `css/style.css`.
+- Code (thứ tự nạp trong index.html): `js/util.js` (hàm dùng chung: shuffle, each/on, setPressed, Pref, wordKey, isKatakanaWord, vtMeaning) → `js/store.js` → `js/data.js` → `js/vocab.js`, `js/flash.js`, `js/grammar.js`, `js/kanji.js`, `js/quiz.js`, `js/study.js`, `js/search.js`, `js/browse.js`, `js/srs.js`, `js/decks.js`, `data/anki-senses.js`, `js/anki.js` → `js/app.js` (router; esc, furi, bookShort, bookLabel, lessonShort, go, loadLessons) → `data/manifest.js`. CSS: `css/style.css`.
 - Không viết style="" trong JS (trừ độ rộng thanh tiến độ tính lúc chạy); ẩn/hiện bằng thuộc tính hidden. Công tắc dùng aria-pressed (setPressed), khối mở/đóng dùng aria-expanded.
 - tools/order-check.js nạp js/util.js + js/quiz.js; đổi code xáo đề thì chạy lại, mã băm phải giữ nguyên.
 
@@ -59,6 +59,18 @@
 - Tab kanji và tab vocab dùng cùng cơ chế đánh dấu thuộc (cùng bucket với flashcard).
 - Trang kiểm tra ưu tiên chế độ thi thật; quiz từ vựng cũ ở `#/l/<id>/quiz/vocab`.
 - Khi lật flashcard về mặt trước, mặt sau chỉ đổi nội dung sau ~480ms (tránh lộ nghĩa thẻ kế).
+
+## Ôn Anki (#/anki)
+- File: `js/srs.js` (thuật toán SM-2 kiểu Anki, hằng số ở đầu file, không fuzz; hàng đợi, giới hạn, chôn anh em, bỏ thẻ, hoàn tác, sao lưu — thuần, chạy được trong Node), `js/decks.js` (khai báo deck, normKey, senses, dựng thẻ, mặt thẻ), `data/anki-senses.js` (window.ANKI_SENSES: từ nhiều nghĩa → merge/split), `js/anki.js` (giao diện). Test: `node tools/srs-test.js`; báo cáo deck: `node tools/anki-report.js` → tools/anki-report.txt.
+- Route: `#/anki` (danh sách deck) · `#/anki/<deck>` (bộ lọc, thẻ đã bỏ) · `#/anki/<deck>/study` · `#/anki/settings`. Đăng ký route trong js/app.js (`renderAnki`), tab topbar `data-nav="anki"`.
+- Lưu trữ: `jpd.srs.v1` (tiến độ: cards, susp, days), `jpd.srs.settings.v1`, `jpd.srs.filters.v1`. Không đụng các khóa cũ. Tiến độ dùng chung theo ID thẻ giữa các deck cùng loại.
+- ID: `V|nw|nr|jp2vi|vi2jp` (từ vựng), `C|…` (từ ghép kanji, yomeru 読める), `H|chữ|k2m` (kanji đơn). nw/nr = normKey(w), normKey(k || w). Sense thứ 2, 3 thêm `#2`, `#3` sau nr. Đổi normKey hoặc định dạng ID = mất liên kết tiến độ cũ: không đổi tùy tiện.
+
+### Cách thêm deck
+1. Khai báo: `JPDDecks.register({id, label, group, kind: 'kotoba'|'kanji', filters: {lessons: <book id>|null, kata: bool}, sensesScope, source})` (trong decks.js hoặc file nạp sau decks.js, trước anki.js). Không sửa lõi.
+2. `source(env, done)` (có thể bất đồng bộ) gọi `done({cards, warnings, status, message, report})`, status `'ok' | 'empty' | 'error' | 'offline' | 'needs-http'`. env = `{books, loadLessons, senses}`. Lỗi ném ra trong source được JPDDecks.load đổi thành 'error'; danh sách deck vẫn hiện bình thường.
+3. Dựng thẻ: chuẩn hóa mỗi mục nguồn thành `{type:'V'|'C', w, k, m, hv, vt, lesson}` hoặc `{type:'H', c, on, kun, hv, m, lesson}` rồi gọi hàm chung `JPDDecks.buildCards(decl, items, senses)` (ID, gộp/tách senses, 2 chiều, báo cáo). Mặt thẻ: `JPDDecks.faces(card)`.
+4. Từ nhiều nghĩa của deck mới: thêm vào data/anki-senses.js với `scope` = sensesScope của deck.
 
 ## Đề kiểm tra (làm cho mỗi unit)
 - Làm RIÊNG 2 bài: **từ vựng 30 câu** và **ngữ pháp 30 câu**, không gộp. Điểm mặc định 1 điểm/câu (tổng 30), chưa chốt cách khác.
