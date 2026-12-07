@@ -21,7 +21,9 @@
   if (!filters.decks) filters.decks = {};
   var storageFull = false;
 
-  var results = null, loading = null;   // deck id -> kết quả source (dựng một lần)
+  var results = {};                     // deck id -> kết quả source (dựng một lần, giữ trong bộ nhớ trang)
+  var booksWait = null, booksReady = false;
+  var lazyQueue = [], lazyRunning = null, lazyWait = {};   // deck tải theo yêu cầu (CSV): tuần tự
   var seq = 0;                          // mỗi lần vẽ trang tăng; callback cũ tự bỏ
   var activeKey = null;                 // listener bàn phím của màn ôn
   var undo = null, undoDeck = null;     // ngăn hoàn tác của phiên ôn hiện tại
@@ -57,23 +59,54 @@
   function showWarn() { var el = document.getElementById('ankiWarn'); if (el) el.hidden = false; }
 
   /* -------------------------------------------------------------- deck */
-  function ensureDecks(cb) {
-    if (results) { cb(); return; }
-    if (loading) { loading.push(cb); return; }
-    loading = [cb];
-    var decks = JPDDecks.list(), got = {}, left = decks.length;
-    var env = { books: JPD.books, senses: window.ANKI_SENSES || [], loadLessons: window.loadLessons };
+  function deckEnv() {
+    return { books: JPD.books, senses: window.ANKI_SENSES || [], loadLessons: window.loadLessons,
+             protocol: location.protocol, fetchText: fetchText };
+  }
+  function fetchText(url, cb) {
+    var called = false;
+    function once(e, st, t) { if (!called) { called = true; cb(e, st, t); } }
+    if (!window.fetch) { once(new Error('no fetch')); return; }
+    fetch(url, { cache: 'no-cache' })
+      .then(function (r) { return r.text().then(function (t) { once(null, r.status, t); }); })
+      .catch(function (e) { once(e); });
+  }
+  /* Deck sách (cần 30 bài): dựng cùng lúc một lần. */
+  function ensureBooks(cb) {
+    if (booksReady) { cb(); return; }
+    if (booksWait) { booksWait.push(cb); return; }
+    booksWait = [cb];
+    var decks = JPDDecks.list().filter(function (d) { return !d.lazy; }), left = decks.length;
+    if (!left) { booksReady = true; booksWait.forEach(function (f) { f(); }); booksWait = null; return; }
     decks.forEach(function (d) {
-      JPDDecks.load(d, env, function (res) {
-        got[d.id] = res;
-        if (--left === 0) {
-          results = got;
-          var w = loading; loading = null;
-          w.forEach(function (f) { f(); });
-        }
+      JPDDecks.load(d, deckEnv(), function (res) {
+        results[d.id] = res;
+        if (--left === 0) { booksReady = true; var w = booksWait; booksWait = null; w.forEach(function (f) { f(); }); }
       });
     });
   }
+  /* Deck tải theo yêu cầu (lazy, VD CSV N5–N1): một file một lúc; mở deck thì
+     deck đó được đưa lên đầu hàng. */
+  function requestLazy(decl, first, cb) {
+    if (results[decl.id]) { if (cb) cb(); return; }
+    (lazyWait[decl.id] = lazyWait[decl.id] || []).push(cb || function () {});
+    if (lazyRunning === decl.id) return;
+    var at = lazyQueue.indexOf(decl.id);
+    if (at >= 0) { if (!first) return; lazyQueue.splice(at, 1); }
+    if (first) lazyQueue.unshift(decl.id); else lazyQueue.push(decl.id);
+    pump();
+  }
+  function pump() {
+    if (lazyRunning || !lazyQueue.length) return;
+    var id = lazyRunning = lazyQueue.shift(), decl = JPDDecks.get(id);
+    JPDDecks.load(decl, deckEnv(), function (res) {
+      results[id] = res; lazyRunning = null;
+      var w = lazyWait[id] || []; delete lazyWait[id];
+      w.forEach(function (f) { f(); });
+      pump();
+    });
+  }
+  function ensureDeck(decl, cb) { if (decl.lazy) requestLazy(decl, true, cb); else ensureBooks(cb); }
   function deckFilter(id) { return filters.decks[id] || { lessons: [], kata: false }; }
   function deckCards(decl) {
     var r = results[decl.id];
@@ -81,9 +114,36 @@
   }
   function lessonText(card) {
     var id = (card.lessons || [])[0], m = id && JPD.meta(id);
-    if (!m) return '';
+    if (!m) return card.line ? 'dòng ' + card.line : '';
     return bookLabel(m.book) + ' · Bài ' + m.lesson.n + (card.lessons.length > 1 ? ' (+' + (card.lessons.length - 1) + ' bài)' : '');
   }
+
+  /* ------------------------------------------------------------ mặt thẻ */
+  /* Render mô hình của JPDDecks.buildFace thành HTML, cùng lớp CSS với
+     flashcard gốc (js/flash.js: kanjiFaces, vocabFaces, compoundFaces). */
+  function labelled(label, html) { return '<div class="kv-label">' + label + '</div>' + html; }
+  function renderPart(f, part) {
+    switch (part) {
+      case 'jp':
+        return '<div class="big jp">' + esc(f.reading || f.word) + '</div>' +
+               (f.hasKanji ? '<div class="kana jp">' + esc(f.word) + '</div>' : '');
+      case 'word': return '<div class="big jp">' + esc(f.word) + '</div>';
+      case 'reading': return '<div class="kana jp">' + esc(f.reading) + '</div>';
+      case 'kanji': return '<div class="big jp kanji-solo">' + esc(f.word) + '</div>';
+      case 'onkun': return '<div class="onkun jp">' + esc(f.onkun) + '</div>';
+      case 'vi':
+        var mean = '<div class="mean-big">' + vtMeaning({ vt: f.vt }, f.meaning) + '</div>';
+        return f.hv ? labelled('Âm Hán Việt', '<div class="mean-big hanviet">' + esc(f.hv) + '</div>') +
+                      labelled('Nghĩa tiếng Việt', mean) : mean;
+      case 'exJp': return '<div class="card-ex">' + esc(f.exJp) + '</div>';
+      case 'exVi': return '<div class="card-ex-vi">VD: ' + esc(f.exVi) + '</div>';
+      case 'tag': return '<div class="card-tag">' + esc(f.tag) + '</div>';
+      case 'note': return '<div class="anki-note">' + esc(f.note) + '</div>';
+    }
+    return '';
+  }
+  function renderFace(f, side) { return f[side].map(function (p) { return renderPart(f, p); }).join(''); }
+  window.AnkiFace = { render: renderFace };
 
   /* ------------------------------------------------------------ router */
   window.Views.anki = function (root, parts) {
@@ -91,11 +151,21 @@
     if (activeKey) { document.removeEventListener('keydown', activeKey); activeKey = null; }
     if (parts[0] === 'settings') { renderSettings(root); return; }
     root.innerHTML = '<div class="empty">Đang tải…</div>';
-    ensureDecks(function () {
-      if (token !== seq) return;                 // đã sang trang khác
-      if (!parts.length) { renderList(root); return; }
-      var decl = JPDDecks.get(parts[0]);
-      if (!decl) { go('#/anki'); return; }
+    if (!parts.length) {
+      ensureBooks(function () {
+        if (token !== seq) return;               // đã sang trang khác
+        renderList(root);
+        // deck tải theo yêu cầu: tải nền lần lượt, xong cái nào cập nhật danh sách
+        JPDDecks.list().forEach(function (d) {
+          if (d.lazy && !results[d.id]) requestLazy(d, false, function () { if (token === seq) renderList(root); });
+        });
+      });
+      return;
+    }
+    var decl = JPDDecks.get(parts[0]);
+    if (!decl) { go('#/anki'); return; }
+    ensureDeck(decl, function () {
+      if (token !== seq) return;
       if (parts[1] === 'study') renderStudy(root, decl);
       else renderDeck(root, decl);
     });
@@ -118,7 +188,8 @@
     groups.forEach(function (g) {
       h += '<h2 class="anki-group">' + esc(g) + '</h2><div class="anki-decks">';
       byGroup[g].forEach(function (d) {
-        var row = JPDDecks.summarize(d, results[d.id], progress, limits(), deckFilter(d.id), now, SRS);
+        var row = results[d.id] ? JPDDecks.summarize(d, results[d.id], progress, limits(), deckFilter(d.id), now, SRS)
+                                : { status: 'loading', text: 'Đang tải…' };
         h += '<div class="anki-deck" data-status="' + esc(row.status) + '">' +
           '<div class="anki-deck-head"><a class="anki-deck-name" href="#/anki/' + esc(d.id) + '">' + esc(d.label) + '</a></div>';
         if (row.status !== 'ok') {
@@ -128,6 +199,7 @@
               count('anki-n-new', row.fresh, 'mới') + count('anki-n-learn', row.learn, 'đang học') +
               count('anki-n-due', row.review, 'đến hạn') + '</div>' +
             '<div class="anki-deck-meta">' + row.total + ' thẻ' + (row.suspended ? ' · ' + row.suspended + ' đã bỏ' : '') +
+              (results[d.id].warnings && results[d.id].warnings.length ? ' · ' + results[d.id].warnings.length + ' cảnh báo' : '') +
               (filterActive(d) ? ' · đang lọc' : '') + '</div>' +
             '<div class="anki-deck-actions"><a class="btn btn-sm primary" href="#/anki/' + esc(d.id) + '/study">Học</a>' +
             '<a class="btn btn-sm" href="#/anki/' + esc(d.id) + '">Bộ lọc</a></div>';
@@ -185,8 +257,15 @@
         }).join('') + '</div>';
     } else h += '<p class="note">Chưa bỏ thẻ nào.</p>';
     h += '</div>';
-    if (res.warnings && res.warnings.length) h += '<p class="note">' + res.warnings.length + ' cảnh báo khi dựng deck (xem tools/anki-report.txt).</p>';
+    h += warningsPanel(res.warnings || [], decl.id);
     root.innerHTML = h;
+    var wt = root.querySelector('#ankiWarnToggle');
+    if (wt) wt.addEventListener('click', function () {
+      var open = wt.getAttribute('aria-expanded') !== 'true';
+      wt.setAttribute('aria-expanded', open ? 'true' : 'false');
+      root.querySelector('#ankiWarnList').hidden = !open;
+      warnOpen[decl.id] = open;
+    });
 
     root.querySelector('#ankiStart').addEventListener('click', function () { go('#/anki/' + decl.id + '/study'); });
     on(root, '[data-lesson]', 'click', function (b) {
@@ -201,6 +280,21 @@
     on(root, '[data-unsusp]', 'click', function (b) { SRS.unsuspend(progress, b.getAttribute('data-unsusp')); saveProgress(); renderDeck(root, decl); });
     var ua = root.querySelector('#ankiUnsuspAll');
     if (ua) ua.addEventListener('click', function () { susp.forEach(function (c) { SRS.unsuspend(progress, c.id); }); saveProgress(); renderDeck(root, decl); });
+  }
+  var warnOpen = {};
+  var WARN_MAX = 200;
+  /* Cảnh báo khi dựng deck: chuỗi (deck sách) hoặc {line, text, level} (CSV). */
+  function warningsPanel(list, id) {
+    if (!list.length) return '';
+    var open = !!warnOpen[id];
+    var items = list.slice(0, WARN_MAX).map(function (w) {
+      if (typeof w === 'string') return '<li>' + esc(w) + '</li>';
+      return '<li' + (w.level === 'info' ? ' class="anki-w-info"' : '') + '>' + (w.line ? '<b>dòng ' + esc(w.line) + ':</b> ' : '') + esc(w.text) + '</li>';
+    }).join('');
+    return '<div class="anki-panel"><button class="btn btn-sm" id="ankiWarnToggle" aria-expanded="' + open +
+      '" aria-controls="ankiWarnList">' + list.length + ' cảnh báo dữ liệu</button>' +
+      '<ul class="anki-wlist" id="ankiWarnList"' + (open ? '' : ' hidden') + '>' + items +
+      (list.length > WARN_MAX ? '<li>… và ' + (list.length - WARN_MAX) + ' cảnh báo khác</li>' : '') + '</ul></div>';
   }
   function dirLabel(c) { return c.dir === 'jp2vi' ? 'Nhật → Việt' : c.dir === 'vi2jp' ? 'Việt → Nhật' : 'Kanji'; }
 
@@ -226,7 +320,7 @@
     }
 
     function draw(q) {
-      var f = JPDDecks.faces(cur), now = Date.now();
+      var face = JPDDecks.buildFace(cur), now = Date.now();
       var pv = SRS.preview(progress.cards[cur.id] || null, now);
       root.innerHTML = '<div class="anki-study" id="ankiStudy">' + warnHtml() +
         '<div class="anki-top"><a href="#/anki/' + esc(decl.id) + '">' + esc(decl.label) + '</a>' +
@@ -234,8 +328,8 @@
           count('anki-n-learn', q.counts.learn, 'đang học') + count('anki-n-due', q.counts.review, 'ôn') + '</span></div>' +
         '<div class="anki-card">' +
           '<div class="anki-dir">' + dirLabel(cur) + (lessonText(cur) ? ' · ' + esc(lessonText(cur)) : '') + '</div>' +
-          '<div class="anki-front">' + f.front + '</div>' +
-          '<div class="anki-back" id="ankiBack"' + (shown ? '' : ' hidden') + '>' + f.back + '</div>' +
+          '<div class="anki-front anki-face">' + renderFace(face, 'front') + '</div>' +
+          '<div class="anki-back anki-face" id="ankiBack"' + (shown ? '' : ' hidden') + '>' + renderFace(face, 'back') + '</div>' +
         '</div>' +
         '<div class="anki-actions" id="ankiShowRow"' + (shown ? ' hidden' : '') + '>' +
           '<button class="btn primary anki-show" id="ankiShow">Hiện đáp án</button></div>' +

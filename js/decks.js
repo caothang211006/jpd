@@ -42,17 +42,7 @@
     return mm ? { m: mm[1].trim(), ex: mm[2].trim(), exVi: mm[3].trim() } : { m: m, ex: '', exVi: '' };
   }
 
-  /* ------------------------------------------------------------- escape */
-  function escLocal(s) {
-    return String(s == null ? '' : s)
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  }
-  function esc(s) { return (root.esc || escLocal)(s); }
-  function vtMeaning(card, m) {
-    if (root.vtMeaning) return root.vtMeaning(card, m);
-    var text = esc(m);
-    return card.vt ? '<span class="vt">Động từ nhóm ' + esc(card.vt) + '</span> · ' + text : text;
-  }
+  /* ------------------------------------------------------------- lọc */
   function isKata(card) {
     var f = root.isKatakanaWord;
     return f ? f({ w: card.w }) : false;
@@ -84,17 +74,25 @@
       if (it.type === 'H') key = 'H|' + it.c;
       else key = it.type + '|' + normKey(it.w) + '|' + normKey(it.k || it.w);
       if (!groups[key]) { groups[key] = []; order.push(key); }
-      groups[key].push({ it: it, i: i, sp: it.type === 'H' ? { m: it.m } : splitExample(it.m) });
+      groups[key].push({ it: it, i: i, first: groups[key].length ? groups[key][0].it : null,
+                         sp: it.type === 'H' ? { m: it.m } : splitExample(it.m) });
     });
 
     var notes = [];
     order.forEach(function (key) {
       var g = groups[key], first = g[0];
       if (first.it.type === 'H') {
-        notes.push(noteFrom(key, g.slice(0, 1), {}));
-        g.slice(1).forEach(function (x) {
-          report.merged.push(mergeLine(decl, key, x, 'trùng chữ kanji trong deck, giữ mục đầu (' + lessonOf(first) + ')'));
-        });
+        var hm = uniq(g.map(function (x) { return x.sp.m; }));
+        if (decl.joinChars && hm.length > 1) {
+          notes.push(noteFrom(key, g, { m: hm.join(' / ') }));
+          g.slice(1).forEach(function (x) { report.merged.push(mergeLine(decl, key, x, 'trùng chữ kanji, nghĩa khác, đã gộp bằng " / "')); });
+        } else {
+          notes.push(noteFrom(key, g.slice(0, 1), {}));
+          g.slice(1).forEach(function (x) {
+            report.merged.push(mergeLine(decl, key, x, hm.length > 1 || !decl.joinChars
+              ? 'trùng chữ kanji trong deck, giữ mục đầu (' + lessonOf(first) + ')' : 'trùng khóa, nghĩa giống hệt'));
+          });
+        }
         return;
       }
       var distinct = uniq(g.map(function (x) { return x.sp.m; }));
@@ -156,17 +154,17 @@
     var a = g[0].it, sp = g[0].sp, n;
     var lessons = uniq(g.map(function (x) { return x.it.lesson; }));
     if (a.type === 'H') {
-      var parts = String(a.m || '').split(/\s*[—–]\s*/);
       n = { key: key, type: 'H', w: a.c, on: a.on || '', kun: a.kun || '',
-            hv: a.hv || parts[0] || '', m: a.hv ? (a.m || '') : parts.slice(1).join(' — '), lessons: lessons };
+            hv: a.hv || '', m: over.m !== undefined && over.m !== null ? over.m : (a.m || ''), lessons: lessons,
+            line: a.line, note: a.note || '' };
     } else {
       var spl = over.m !== undefined && over.m !== null ? splitExample(over.m) : sp;
-      var ex = spl.ex || firstOf(g, function (x) { return x.sp.ex ? x.sp : null; });
+      var ex = spl.ex ? spl : firstOf(g, function (x) { return x.sp.ex ? x.sp : null; });
       n = { key: key, type: a.type, w: a.w, k: a.k || '', r: a.k || a.w, m: spl.m,
             ex: ex ? (ex.ex || '') : '', exVi: ex ? (ex.exVi || '') : '',
             hv: a.hv || firstOf(g, function (x) { return x.it.hv || null; }) || '',
             vt: a.vt || firstOf(g, function (x) { return x.it.vt || null; }) || '',
-            lessons: lessons };
+            tag: a.tag || '', note: a.note || '', line: a.line, lessons: lessons };
     }
     return n;
   }
@@ -180,7 +178,8 @@
   function uniq(a) { var s = {}, o = []; a.forEach(function (x) { if (!s[x]) { s[x] = 1; o.push(x); } }); return o; }
   function lessonOf(x) { return x.it.lesson || '?'; }
   function mergeLine(decl, key, x, why) {
-    return { deck: decl.id, key: key, lesson: lessonOf(x), w: x.it.w || x.it.c, m: x.sp.m || '', why: why };
+    return { deck: decl.id, key: key, lesson: lessonOf(x), w: x.it.w || x.it.c, m: x.sp.m || '', why: why,
+             line: x.it.line, firstLine: x.first && x.first.line };
   }
   function senseLine(decl, key, g, decision, why) {
     return { deck: decl.id, key: key, w: g[0].it.w,
@@ -198,20 +197,27 @@
         return;
       }
       (L.kanji || []).forEach(function (k) {
-        var parts = String(k.m || '').split(/\s*[—–]\s*/);
-        items.push({ type: 'H', c: k.c, on: k.on || '', kun: k.kun || '', hv: parts[0] || '',
-                     m: parts.slice(1).join(' — '), lesson: L.id });
+        var sp = splitKanjiMeaning(k.m);
+        items.push({ type: 'H', c: k.c, on: k.on || '', kun: k.kun || '', hv: sp.hv, m: sp.m, lesson: L.id, noDash: sp.noDash });
         (k.w || []).forEach(function (x) {
-          items.push({ type: 'C', w: x.jp, k: x.k || '', m: x.vi, hv: x.hv || '', lesson: L.id });
+          items.push({ type: 'C', w: x.jp, k: x.k || '', m: x.vi, hv: x.hv || '', lesson: L.id, tag: 'từ ghép của ' + k.c });
         });
       });
       // chỉ mục 読める thành thẻ (giống flash.js buildKanjiDeck)
       (L.yomeru || []).forEach(function (x) {
         if (x.src === '見て、わかる') { if (skipped) skipped.push(L.id + ': ' + x.jp); return; }
-        items.push({ type: 'C', w: x.jp, k: x.k || '', m: x.vi, hv: x.hv || '', lesson: L.id });
+        items.push({ type: 'C', w: x.jp, k: x.k || '', m: x.vi, hv: x.hv || '', lesson: L.id, tag: x.src || '読める' });
       });
     });
     return items;
+  }
+
+  /* k.m = "HÁN VIỆT — nghĩa" (tách như flash.js). Không có dấu — thì hv rỗng,
+     cả chuỗi là nghĩa (noDash). */
+  function splitKanjiMeaning(m) {
+    var parts = String(m || '').split(/\s*[—–]\s*/);
+    if (parts.length < 2) return { hv: '', m: String(m || '').trim(), noDash: true };
+    return { hv: parts[0], m: parts.slice(1).join(' — '), noDash: false };
   }
 
   function bookSource(bookId, kind) {
@@ -263,7 +269,11 @@
     'needs-http': 'Cần mở qua GitHub Pages để dùng deck này', error: 'Lỗi'
   };
   function statusText(res) {
-    if (res.status === 'error') return 'Lỗi: ' + (res.message || 'không rõ lý do');
+    if (res.status === 'error') {
+      var m = res.message || 'không rõ lý do';
+      return /^Lỗi/.test(m) ? m : 'Lỗi: ' + m;
+    }
+    if (res.status !== 'ok' && res.message) return res.message;
     return STATUS_TEXT[res.status] || '';
   }
 
@@ -296,35 +306,121 @@
   }
 
   /* ------------------------------------------------------------ mặt thẻ */
-  function block(cls, html) { return '<div class="' + cls + '">' + html + '</div>'; }
-  function labelled(label, html) { return '<div class="anki-label">' + esc(label) + '</div>' + html; }
-  function wordBlock(c) {
-    return block('anki-word jp', esc(c.w)) + (c.r && c.r !== c.w ? block('anki-reading jp', esc(c.r)) : '');
-  }
-  function hvBlock(c) { return c.hv ? labelled('Âm Hán Việt', block('anki-hv', esc(c.hv))) : ''; }
-  function meanBlock(c) { return block('anki-mean', vtMeaning(c, c.m)); }
-
-  /* {front, back} (HTML đã escape) */
-  function faces(c) {
+  /* Mô hình mặt thẻ (thuần, test được trong Node), theo flash.js:
+     front/back = dãy phần, anki.js render từng phần:
+       'jp'      khối Nhật của Kotoba: .big = cách đọc (k, hoặc w nếu chỉ kana),
+                 .kana = từ ghi bằng kanji (khi có kanji)
+       'word'    từ ghép bằng kanji (.big)      'reading' cách đọc (.kana)
+       'kanji'   chữ kanji đơn (.big.kanji-solo)  'onkun' "ON ・ KUN" (.onkun)
+       'vi'      khối Việt: [Âm Hán Việt + hv + Nghĩa tiếng Việt] + nghĩa (vtMeaning);
+                 không có hv thì chỉ nghĩa, không nhãn
+       'exJp' câu ví dụ (.card-ex) · 'exVi' "VD: …" (.card-ex-vi) · 'tag' (.card-tag) · 'note' */
+  function buildFace(c) {
+    var f = { deckType: c.type === 'H' ? 'kanji' : c.type === 'C' ? 'compound' : 'kotoba',
+              dir: c.dir, word: c.w, reading: c.type === 'H' ? '' : (c.k || ''), hv: c.hv || '', meaning: c.m || '',
+              vt: c.vt || '', exJp: c.ex || '', exVi: c.exVi || '', tag: c.tag || '', note: c.note || '',
+              onkun: c.type === 'H' ? [c.on, c.kun].filter(Boolean).join(' ・ ') : '', front: [], back: [] };
+    f.hasKanji = !!(c.k && c.k !== c.w);
+    function opt(list, part, cond) { if (cond) list.push(part); }
     if (c.type === 'H') {
-      return {
-        front: block('anki-kanji jp', esc(c.w)),
-        back: block('anki-kanji anki-kanji-sm jp', esc(c.w)) +
-              (c.on ? block('anki-onkun jp', '<span class="anki-tag">ON</span> ' + esc(c.on)) : '') +
-              (c.kun ? block('anki-onkun jp', '<span class="anki-tag">KUN</span> ' + esc(c.kun)) : '') +
-              hvBlock(c) + (c.m ? labelled('Nghĩa', block('anki-mean', esc(c.m))) : '')
-      };
+      f.front = ['kanji'];
+      opt(f.back, 'onkun', f.onkun); f.back.push('vi');
+    } else if (c.type === 'C') {
+      if (c.dir === 'vi2jp') { f.front = ['vi']; f.back = ['word']; opt(f.back, 'reading', f.reading); }
+      else { f.front = ['word']; opt(f.back, 'reading', f.reading); f.back.push('vi'); }
+      opt(f.back, 'tag', f.tag);
+    } else if (c.dir === 'vi2jp') {
+      f.front = ['vi'];
+      f.back = ['jp']; opt(f.back, 'exJp', f.exJp); opt(f.back, 'exVi', f.exVi);
+    } else {
+      f.front = ['jp']; opt(f.front, 'exJp', f.exJp);
+      f.back = ['vi']; opt(f.back, 'exVi', f.exVi);
     }
-    var ex = c.ex ? block('anki-ex jp', esc(c.ex)) + (c.exVi ? block('anki-ex-vi', esc(c.exVi)) : '') : '';
-    if (c.dir === 'vi2jp') {
-      return {
-        front: block('anki-mean anki-mean-front', vtMeaning(c, c.m)),
-        back: wordBlock(c) + hvBlock(c)
-      };
-    }
-    return {
-      front: block('anki-word jp', esc(c.w)),
-      back: (c.r && c.r !== c.w ? block('anki-reading jp', esc(c.r)) : '') + meanBlock(c) + hvBlock(c) + ex
+    opt(f.back, 'note', f.note);
+    return f;
+  }
+
+  /* ------------------------------------------------- deck từ CSV (N5–N1) */
+  /* Cột của từng loại (tên đã chuẩn hóa: chữ thường, bỏ khoảng trắng). */
+  var CSV_COLS = {
+    kotoba: { required: ['word', 'meaning'], known: ['word', 'reading', 'meaning', 'hanviet', 'vt', 'note'] },
+    kanji: { required: ['char', 'meaning'], known: ['char', 'on', 'kun', 'hanviet', 'meaning', 'compounds', 'note'] }
+  };
+  var KANJI_RE = /[㐀-鿿豈-﫿々〆]|[\ud840-\ud87f][\udc00-\udfff]/;
+  var KANA_ONLY = /^[ぁ-ゖァ-ヺー・～〜~\s]+$/;
+
+  /* Hàm dùng chung (deck CSV, sau này deck "Của tôi"): nhận mảng hàng đã đọc
+     [{_line, word, reading, …}] → {cards, warnings, report}. Mỗi hàng hoặc thành
+     thẻ, hoặc có dòng trong warnings (bỏ qua / đã gộp). Không ném lỗi. */
+  function buildFromRows(decl, kind, rows, senses) {
+    var warnings = [], items = [], skipped = 0;
+    function warn(line, text, level) { warnings.push({ line: line, text: text, level: level || 'warn' }); }
+    rows.forEach(function (r) {
+      var line = r._line;
+      if (kind === 'kotoba') {
+        var w = r.word || '', k = r.reading || '', m = r.meaning || '', vt = r.vt || '';
+        if (!w) { warn(line, 'thiếu word, bỏ qua dòng'); skipped++; return; }
+        if (!m) warn(line, 'thiếu meaning');
+        if (k && KANA_ONLY.test(w) && normKey(k) !== normKey(w)) warn(line, 'reading "' + k + '" khác word chỉ gồm kana "' + w + '" (có thể thiếu kanji)');
+        if (KANJI_RE.test(w) && !r.hanviet) warn(line, 'từ có kanji nhưng chưa có hanviet (nhẹ, có từ không có Hán Việt)', 'info');
+        if (vt && !/^(I|II|III)$/.test(vt)) { warn(line, 'vt "' + vt + '" không phải I/II/III, bỏ qua vt'); vt = ''; }
+        items.push({ type: 'V', w: w, k: k, m: m, hv: r.hanviet || '', vt: vt, note: r.note || '', lesson: decl.id, line: line });
+        return;
+      }
+      var c = r.char || '';
+      if (!c) { warn(line, 'thiếu char, bỏ qua dòng'); skipped++; return; }
+      if (Array.from(c).length !== 1) warn(line, 'char "' + c + '" không phải đúng 1 chữ');
+      if (!r.meaning) warn(line, 'thiếu meaning');
+      items.push({ type: 'H', c: c, on: r.on || '', kun: r.kun || '', hv: r.hanviet || '', m: r.meaning || '',
+                   note: r.note || '', lesson: decl.id, line: line });
+      String(r.compounds || '').split('//').forEach(function (one) {
+        one = one.trim();
+        if (!one) return;
+        var p = one.split('|').map(function (x) { return x.trim(); });
+        if (p.length < 3 || p.length > 4 || !p[0] || !p[2]) { warn(line, 'compounds sai cú pháp: "' + one + '" (cần word|reading|meaning|hanviet)'); return; }
+        items.push({ type: 'C', w: p[0], k: p[1], m: p[2], hv: p[3] || '', tag: 'từ ghép của ' + c, lesson: decl.id, line: line });
+      });
+    });
+    var res = buildCards(decl, items, senses);
+    res.report.merged.forEach(function (x) {
+      var what = x.key.charAt(0) === 'C' ? ' (từ ghép ' + x.w + ')' : '';
+      if (/giống hệt/.test(x.why)) warn(x.line, 'trùng dòng ' + x.firstLine + what + ', đã gộp', 'info');
+      else if (/" \/ "/.test(x.why)) warn(x.line, 'trùng dòng ' + x.firstLine + what + ' nhưng nghĩa khác, đã gộp bằng " / "');
+      else warn(x.line, 'trùng dòng ' + x.firstLine + what + ': ' + x.why, 'info');
+    });
+    res.report.warnings.forEach(function (t) { if (!/chưa có trong anki-senses/.test(t)) warn(null, t); });
+    warnings.sort(function (a, b) { return (a.line || 0) - (b.line || 0); });
+    res.report.rows = rows.length; res.report.skipped = skipped;
+    return { cards: res.cards, warnings: warnings, report: res.report };
+  }
+
+  var JLPT_LEVELS = ['n5', 'n4', 'n3', 'n2', 'n1'];
+  /* Chỉ những file này được tải (tên ghép từ hằng số, không lấy từ URL/người dùng). */
+  var CSV_FILES = [];
+  JLPT_LEVELS.forEach(function (lv) { CSV_FILES.push('data/jlpt/' + lv + '-kotoba.csv', 'data/jlpt/' + lv + '-kanji.csv'); });
+
+  /* env.protocol ('file:' thì không fetch), env.fetchText(url, cb(err, status, text)). */
+  function csvSource(file, kind) {
+    return function (env, done) {
+      var decl = this;
+      if (CSV_FILES.indexOf(file) < 0) { done({ status: 'error', message: 'file không nằm trong danh sách: ' + file }); return; }
+      if (env.protocol === 'file:') { done({ status: 'needs-http', message: 'Cần mở qua GitHub Pages để dùng deck N5-N1' }); return; }
+      if (!env.fetchText) { done({ status: 'error', message: 'không có hàm tải file' }); return; }
+      env.fetchText(file, function (err, status, text) {
+        if (err) { done({ status: 'offline', message: 'Không tải được (đang offline)' }); return; }
+        if (status === 404) { done({ status: 'empty', message: 'chưa có dữ liệu' }); return; }
+        if (status < 200 || status >= 300) { done({ status: 'error', message: 'không tải được ' + file + ' (HTTP ' + status + ')' }); return; }
+        var t0 = Date.now();
+        var CSV = root.JPDCSV || (typeof require === 'function' ? require('./csv.js') : null);
+        var parsed = CSV.rows(text, CSV_COLS[kind].required, CSV_COLS[kind].known);
+        if (!parsed.ok) { done({ status: 'error', message: 'Lỗi định dạng: ' + parsed.error }); return; }
+        if (!parsed.rows.length) { done({ status: 'empty', message: 'chưa có dữ liệu' }); return; }
+        var res = buildFromRows(decl, kind, parsed.rows, env.senses);
+        if (parsed.unclosedQuote) res.warnings.push({ line: null, text: 'thiếu dấu " đóng ở cuối file', level: 'warn' });
+        if (!res.cards.length) { done({ status: 'error', message: 'Lỗi định dạng: không có dòng hợp lệ', warnings: res.warnings }); return; }
+        res.report.ms = Date.now() - t0;
+        done({ status: 'ok', cards: res.cards, warnings: res.warnings, report: res.report });
+      });
     };
   }
 
@@ -336,10 +432,20 @@
                filters: { lessons: b[0], kata: false }, sensesScope: b[0], source: bookSource(b[0], 'kanji') });
   });
 
+  /* ------------------------------------------------- 10 deck N5–N1 (CSV) */
+  JLPT_LEVELS.forEach(function (lv) {
+    var L = lv.toUpperCase();
+    register({ id: lv + '-kotoba', label: L + ' · Kotoba', group: 'JLPT N5–N1', kind: 'kotoba', lazy: true, joinChars: true,
+               filters: { lessons: null, kata: true }, sensesScope: lv, source: csvSource('data/jlpt/' + lv + '-kotoba.csv', 'kotoba') });
+    register({ id: lv + '-kanji', label: L + ' · Kanji', group: 'JLPT N5–N1', kind: 'kanji', lazy: true, joinChars: true,
+               filters: { lessons: null, kata: false }, sensesScope: lv, source: csvSource('data/jlpt/' + lv + '-kanji.csv', 'kanji') });
+  });
+
   var API = {
     normKey: normKey, splitExample: splitExample, buildCards: buildCards, itemsFromLessons: itemsFromLessons,
     bookSource: bookSource, register: register, get: get, list: function () { return registry.slice(); },
-    load: load, statusText: statusText, filterCards: filterCards, summarize: summarize, faces: faces
+    load: load, statusText: statusText, filterCards: filterCards, summarize: summarize, buildFace: buildFace, splitKanjiMeaning: splitKanjiMeaning,
+    buildFromRows: buildFromRows, csvSource: csvSource, CSV_COLS: CSV_COLS, CSV_FILES: CSV_FILES
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   else root.JPDDecks = API;

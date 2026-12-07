@@ -271,14 +271,14 @@ h2 { font-size: 17px; margin: 30px 0 12px; }
   border-radius: 20px; box-shadow: var(--shadow);
 }
 .card-face.back { transform: rotateY(180deg); background: var(--accent-soft); border-color: var(--accent); }
-.card-face .big { font-family: var(--jp); font-size: 46px; line-height: 1.25; }
-.card-face .big.kanji-solo { font-size: 96px; }
+.card-face .big, .anki-face .big { font-family: var(--jp); font-size: 46px; line-height: 1.25; }
+.card-face .big.kanji-solo, .anki-face .big.kanji-solo { font-size: 96px; }
 /* The reading is the whole point of a vocab card's front face, so it gets
    real contrast and size instead of a faint caption. */
-.card-face .kana { font-family: var(--jp); font-size: 26px; color: var(--ink); font-weight: 500; margin-top: 2px; }
-.card-face .onkun { font-family: var(--jp); font-size: 18px; color: var(--ink-soft); margin-bottom: 4px; letter-spacing: .02em; }
-.card-face .mean-big { font-size: 23px; }
-.card-face .card-tag { font-size: 13px; color: var(--ink-faint); margin-top: 2px; }
+.card-face .kana, .anki-face .kana { font-family: var(--jp); font-size: 26px; color: var(--ink); font-weight: 500; margin-top: 2px; }
+.card-face .onkun, .anki-face .onkun { font-family: var(--jp); font-size: 18px; color: var(--ink-soft); margin-bottom: 4px; letter-spacing: .02em; }
+.card-face .mean-big, .anki-face .mean-big { font-size: 23px; }
+.card-face .card-tag, .anki-face .card-tag { font-size: 13px; color: var(--ink-faint); margin-top: 2px; }
 .card-face .hint { position: absolute; bottom: 16px; left: 0; right: 0; font-size: 12px; color: var(--ink-faint); }
 .flash-controls { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 .flash-controls-2 { margin-top: 10px; }
@@ -436,8 +436,8 @@ h2 { font-size: 17px; margin: 30px 0 12px; }
 .locked-w { font-size: 18px; font-weight: 600; }
 .locked-k { color: var(--ink-faint); }
 .locked-m { flex: 1; min-width: 120px; }
-.card-face .kv-label { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint); margin-top: 8px; }
-.card-face .hanviet { font-weight: 700; letter-spacing: .03em; }
+.card-face .kv-label, .anki-face .kv-label { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint); margin-top: 8px; }
+.card-face .hanviet, .anki-face .hanviet { font-weight: 700; letter-spacing: .03em; }
 
 .kword .hv { font-size: 11.5px; letter-spacing: .03em; color: var(--accent); font-weight: 600; }
 
@@ -594,18 +594,11 @@ ruby { ruby-position: over; }
   padding: 18px 18px 22px; text-align: center; min-height: 220px; overflow-wrap: anywhere;
 }
 .anki-dir { font-size: 12.5px; color: var(--ink-faint); margin-bottom: 12px; }
+/* mặt thẻ Anki dùng chung lớp với flashcard (.big, .kana, .kv-label, .mean-big…) */
+.anki-face { display: grid; justify-items: center; gap: 10px; }
+.anki-face .onkun { color: var(--ink); }           /* ON/KUN rõ, không mờ */
+.anki-note { font-size: 14px; color: var(--ink-soft); border-top: 1px dotted var(--line); padding-top: 8px; }
 .anki-back { border-top: 1px dashed var(--line); margin-top: 16px; padding-top: 14px; }
-.anki-word { font-family: var(--jp); font-size: 34px; font-weight: 600; line-height: 1.3; }
-.anki-reading { font-family: var(--jp); font-size: 20px; color: var(--ink-soft); margin-top: 4px; }
-.anki-mean { font-size: 19px; margin-top: 8px; line-height: 1.45; }
-.anki-mean-front { font-size: 22px; font-weight: 600; }
-.anki-hv { font-size: 16px; font-weight: 700; letter-spacing: .04em; color: var(--gold); }
-.anki-ex { font-family: var(--jp); font-size: 16px; margin-top: 12px; }
-.anki-ex-vi { font-size: 14px; color: var(--ink-soft); }
-.anki-kanji { font-family: var(--jp); font-size: 72px; line-height: 1.1; }
-.anki-kanji-sm { font-size: 40px; }
-.anki-onkun { font-family: var(--jp); font-size: 18px; color: var(--ink); margin-top: 6px; }
-.anki-tag { font-family: var(--ui); font-size: 11.5px; font-weight: 700; padding: 1px 6px; border-radius: 6px; background: var(--panel-2); color: var(--ink-soft); margin-right: 4px; }
 .anki-actions { display: flex; justify-content: center; margin: 14px 0; }
 .anki-show { min-width: 200px; }
 .anki-grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0; }
@@ -623,3 +616,6 @@ ruby { ruby-position: over; }
 .anki-import { margin-top: 10px; }
 .anki-error { color: var(--bad); font-weight: 600; }
 .anki-link, .anki-top a { color: var(--accent); }
+.anki-wlist { margin: 10px 0 0; padding-left: 20px; font-size: 13.5px; line-height: 1.55; max-height: 360px; overflow: auto; overflow-wrap: anywhere; }
+.anki-wlist li { margin: 2px 0; }
+.anki-w-info { color: var(--ink-faint); }

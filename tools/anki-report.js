@@ -34,7 +34,8 @@ function w(s) { out.push(s == null ? '' : s); }
 
 w('Báo cáo deck Ôn Anki — tạo bởi tools/anki-report.js');
 w('');
-D.list().forEach(function (decl) {
+// deck tải theo yêu cầu (CSV N5–N1) cần http: kiểm bằng tools/csv-test.js, không nằm trong báo cáo này
+D.list().filter(function (d) { return !d.lazy; }).forEach(function (decl) {
   D.load(decl, env, function (res) {
     var r = res.report || { merged: [], senses: [], warnings: [], sources: 0 };
     var notes = {};

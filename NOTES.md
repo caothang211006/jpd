@@ -8,7 +8,7 @@
 
 ## File
 - `data/shochukyu/lNN.js` (sơ-trung cấp), `data/shokyu/lNN.js` (sơ cấp), `data/manifest.js` (số `words` / `grammar` / `kanji` mỗi bài, phải cập nhật khi thêm nội dung).
-- Code (thứ tự nạp trong index.html): `js/util.js` (hàm dùng chung: shuffle, each/on, setPressed, Pref, wordKey, isKatakanaWord, vtMeaning) → `js/store.js` → `js/data.js` → `js/vocab.js`, `js/flash.js`, `js/grammar.js`, `js/kanji.js`, `js/quiz.js`, `js/study.js`, `js/search.js`, `js/browse.js`, `js/srs.js`, `js/decks.js`, `data/anki-senses.js`, `js/anki.js` → `js/app.js` (router; esc, furi, bookShort, bookLabel, lessonShort, go, loadLessons) → `data/manifest.js`. CSS: `css/style.css`.
+- Code (thứ tự nạp trong index.html): `js/util.js` (hàm dùng chung: shuffle, each/on, setPressed, Pref, wordKey, isKatakanaWord, vtMeaning) → `js/store.js` → `js/data.js` → `js/vocab.js`, `js/flash.js`, `js/grammar.js`, `js/kanji.js`, `js/quiz.js`, `js/study.js`, `js/search.js`, `js/browse.js`, `js/csv.js`, `js/srs.js`, `js/decks.js`, `data/anki-senses.js`, `js/anki.js` → `js/app.js` (router; esc, furi, bookShort, bookLabel, lessonShort, go, loadLessons) → `data/manifest.js`. CSS: `css/style.css`.
 - Không viết style="" trong JS (trừ độ rộng thanh tiến độ tính lúc chạy); ẩn/hiện bằng thuộc tính hidden. Công tắc dùng aria-pressed (setPressed), khối mở/đóng dùng aria-expanded.
 - tools/order-check.js nạp js/util.js + js/quiz.js; đổi code xáo đề thì chạy lại, mã băm phải giữ nguyên.
 
@@ -66,10 +66,14 @@
 - Lưu trữ: `jpd.srs.v1` (tiến độ: cards, susp, days), `jpd.srs.settings.v1`, `jpd.srs.filters.v1`. Không đụng các khóa cũ. Tiến độ dùng chung theo ID thẻ giữa các deck cùng loại.
 - ID: `V|nw|nr|jp2vi|vi2jp` (từ vựng), `C|…` (từ ghép kanji, yomeru 読める), `H|chữ|k2m` (kanji đơn). nw/nr = normKey(w), normKey(k || w). Sense thứ 2, 3 thêm `#2`, `#3` sau nr. Đổi normKey hoặc định dạng ID = mất liên kết tiến độ cũ: không đổi tùy tiện.
 
+- Mặt thẻ (Prompt 2): `JPDDecks.buildFace(card)` trả mô hình thuần {deckType, word, reading, hv, meaning, vt, exJp, exVi, tag, onkun, front, back}; js/anki.js (`renderFace`, `window.AnkiFace`) render bằng ĐÚNG lớp của flashcard gốc (.big, .kana, .kv-label, .mean-big.hanviet, .onkun, .card-ex, .card-ex-vi, .card-tag) trong `.anki-face` (CSS dùng chung selector với `.card-face`). Khối Việt: có hv → nhãn "Âm Hán Việt" + hv + nhãn "Nghĩa tiếng Việt" + nghĩa (vtMeaning); không hv → chỉ nghĩa. Kotoba jp2vi: trước = cách đọc + từ kanji (+ ví dụ JP), sau = khối Việt (+ "VD:"). vi2jp: trước = chỉ khối Việt. Kanji đơn: trước chỉ chữ; sau ON ・ KUN + khối Việt. Từ ghép jp2vi: trước chỉ từ, sau cách đọc + khối Việt + tag.
+- Deck N5–N1 (Prompt 2): 10 deck `n5-kotoba` … `n1-kanji` đọc `data/jlpt/<id>.csv` (chỉ 10 tên này, ghép từ hằng số `CSV_FILES`; file `_mau-*.csv` không bao giờ được tải). Định dạng + prompt mẫu: tools/CSV-FORMAT.md. Đọc CSV: js/csv.js (`JPDCSV.rows`). Kiểm tra + dựng thẻ từ hàng đã đọc: `JPDDecks.buildFromRows(decl, kind, rows, senses)` → {cards, warnings:[{line, text, level}], report} (dùng lại cho deck "Của tôi"). Deck `lazy: true`: anki.js tải theo yêu cầu, tuần tự từng file (mở deck thì deck đó lên đầu hàng; #/anki tải nền), cache trong bộ nhớ trang. Trạng thái: file: → needs-http (không fetch), 404 → empty, lỗi mạng → offline, sai định dạng → error. Trang deck có nút "n cảnh báo dữ liệu" (aria-expanded, tối đa 200 dòng).
+- Thử deck CSV: `node tools/serve.js --port 8080 [--base /jpd/] [--map /data/jlpt/n5-kotoba.csv=data/jlpt/_mau-kotoba.csv] [--log req.txt]`. Test: `node tools/csv-test.js`.
+
 ### Cách thêm deck
 1. Khai báo: `JPDDecks.register({id, label, group, kind: 'kotoba'|'kanji', filters: {lessons: <book id>|null, kata: bool}, sensesScope, source})` (trong decks.js hoặc file nạp sau decks.js, trước anki.js). Không sửa lõi.
 2. `source(env, done)` (có thể bất đồng bộ) gọi `done({cards, warnings, status, message, report})`, status `'ok' | 'empty' | 'error' | 'offline' | 'needs-http'`. env = `{books, loadLessons, senses}`. Lỗi ném ra trong source được JPDDecks.load đổi thành 'error'; danh sách deck vẫn hiện bình thường.
-3. Dựng thẻ: chuẩn hóa mỗi mục nguồn thành `{type:'V'|'C', w, k, m, hv, vt, lesson}` hoặc `{type:'H', c, on, kun, hv, m, lesson}` rồi gọi hàm chung `JPDDecks.buildCards(decl, items, senses)` (ID, gộp/tách senses, 2 chiều, báo cáo). Mặt thẻ: `JPDDecks.faces(card)`.
+3. Dựng thẻ: chuẩn hóa mỗi mục nguồn thành `{type:'V'|'C', w, k, m, hv, vt, lesson, tag?, note?, line?}` hoặc `{type:'H', c, on, kun, hv, m, lesson}` rồi gọi hàm chung `JPDDecks.buildCards(decl, items, senses)` (ID, gộp/tách senses, 2 chiều, báo cáo). Nguồn dạng bảng (CSV, "Của tôi"): gọi `JPDDecks.buildFromRows`. Mặt thẻ: `JPDDecks.buildFace(card)` + anki.js render. Deck cần tải file riêng: khai báo `lazy: true`, `joinChars: true` (kanji trùng nghĩa khác thì gộp " / ").
 4. Từ nhiều nghĩa của deck mới: thêm vào data/anki-senses.js với `scope` = sensesScope của deck.
 
 ## Đề kiểm tra (làm cho mỗi unit)
