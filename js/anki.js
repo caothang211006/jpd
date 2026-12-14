@@ -139,6 +139,23 @@
       case 'exVi': return '<div class="card-ex-vi">VD: ' + esc(f.exVi) + '</div>';
       case 'tag': return '<div class="card-tag">' + esc(f.tag) + '</div>';
       case 'note': return '<div class="anki-note">' + esc(f.note) + '</div>';
+      // kanji đơn (Prompt 3): "HÁN VIỆT: nghĩa" · "On: … / Kun: …" · từ ghép "学生(がくせい), …"
+      case 'hvMean':
+        return '<div class="anki-hvmean">' + (f.hv ? '<span class="hanviet">' + esc(f.hv) + '</span>' + (f.meaning ? ': ' : '') : '') +
+               esc(f.meaning) + '</div>';
+      case 'onkunLine':
+        return '<div class="anki-onkun jp">' + [f.on ? 'On: ' + esc(f.on) : '', f.kun ? 'Kun: ' + esc(f.kun) : '']
+                 .filter(Boolean).join(' / ') + '</div>';
+      case 'compsLine':
+        return '<div class="anki-comps jp">' + f.comps.map(function (c) {
+          return esc(c.w) + (c.k ? '(' + esc(c.k) + ')' : '');
+        }).join(', ') + '</div>';
+      // từ ghép: nghĩa trơn + dòng Hán Việt tách theo chữ "大 (ĐẠI) + 学 (HỌC)"
+      case 'mean': return '<div class="mean-big">' + esc(f.meaning) + '</div>';
+      case 'hvLine':
+        return '<div class="anki-hvsplit">' + (f.hvParts ? f.hvParts.map(function (p) {
+          return '<span class="jp">' + esc(p.c) + '</span> (' + esc(p.hv) + ')';
+        }).join(' + ') : esc(f.hv)) + '</div>';
     }
     return '';
   }

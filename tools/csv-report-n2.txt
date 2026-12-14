@@ -1,0 +1,103 @@
+Báo cáo N2-kanji (tạo từ KANJI_N2.pdf + TỪ VỰNG ĐI KÈM KANJI N2.pdf)
+
+Đã xuất: 597 / 597 (theo số thứ tự in trong PDF file 1)
+Số thứ tự thiếu: không có
+Nhóm file 2: 588 nhóm cho 597 chữ
+
+NGHI NGỜ (23):
+  số 9: Hán Việt lạ: 駐車違反 → "TRú XA VI PHẢN"
+  số 10: không có nhóm ở file 2; chữ "壱" đọc từ hình trang 2, từ ghép lấy từ file 1, hanviet trống
+  số 20: cách đọc không phải kana thuần: 縁 → "えん/ふち"
+  số 80: Hán Việt lạ: 剣道 → "KIếm ĐẠO"
+  số 80: Hán Việt lạ: 真剣 → "CHÂN KIếm"
+  số 110: không có nhóm ở file 2; chữ "伺" đọc từ hình trang 22, từ ghép lấy từ file 1, hanviet trống
+  số 160: không có nhóm ở file 2; chữ "征" đọc từ hình trang 32, từ ghép lấy từ file 1, hanviet trống
+  số 174: không có nhóm ở file 2; chữ "拓" đọc từ hình trang 35, từ ghép lấy từ file 1, hanviet trống
+  số 262: cách đọc không phải kana thuần: 抱く → "だく/いだく"
+  số 352: Hán Việt lạ: 既製 → "KÍ CHế"
+  số 363: Hán Việt lạ: 謙虚 → "KHIÊM Hư"
+  số 363: Hán Việt lạ: 空虚 → "KHÔNG Hư"
+  số 374: không có nhóm ở file 2; chữ "啓" đọc từ hình trang 75, từ ghép lấy từ file 1, hanviet trống
+  số 418: không có nhóm ở file 2; chữ "諮" đọc từ hình trang 84, từ ghép lấy từ file 1, hanviet trống
+  số 439: không có nhóm ở file 2; chữ "嬢" đọc từ hình trang 88, từ ghép lấy từ file 1, hanviet trống
+  số 494: Hán Việt lạ: 駐車場 → "TRú XA TRƯỜNG"
+  số 494: Hán Việt lạ: 駐車違反 → "TRú XA VI PHẢN"
+  số 494: Hán Việt lạ: 駐車 → "TRú XA"
+  số 494: Hán Việt lạ: 駐屯 → "TRú ĐỒN"
+  số 494: Hán Việt lạ: 駐在 → "TRú TẠI"
+  số 524: không có nhóm ở file 2; chữ "藩" đọc từ hình trang 105, từ ghép lấy từ file 1, hanviet trống
+  số 545: không có nhóm ở file 2; chữ "奉" đọc từ hình trang 109, từ ghép lấy từ file 1, hanviet trống
+  số 575: Hán Việt lạ: 抑制 → "ỨC CHế"
+
+KUN BỊ CẮT (64):
+  2 扱 (KUN thấy được: あつか.い, あつか.う, あつか.…)
+  6 為 (KUN thấy được: ため, な.る, な.す, す.る, たり, …)
+  9 違 (KUN thấy được: ちが.う, ちが.い, ちが.える, -…)
+  14 隠 (KUN thấy được: かく.す, かく.し, かく.れる, か…)
+  17 越 (KUN thấy được: こ.す, -こ.す, -ご.し, こ.える, -…)
+  20 縁 (KUN thấy được: ふち, ふちど.る, ゆかり, よす…)
+  22 汚 (KUN thấy được: けが.す, けが.れる, けが.らわ…)
+  24 押 (KUN thấy được: お.す, お.し-, お.っ-, お.さえる…)
+  37 乾 (KUN thấy được: かわ.く, かわ.かす, ほ.す, ひ.…)
+  42 甘 (KUN thấy được: あま.い, あま.える, あま.やか…)
+  45 奇 (KUN thấy được: く.しき, あや.しい, くし, めず…)
+  52 詰 (KUN thấy được: つ.める, つ.め, -づ.め, つ.まる,…)
+  53 却 (KUN thấy được: かえ.って, しりぞ.く, しりぞ.…)
+  56 及 (KUN thấy được: およ.ぶ, およ.び, および, およ.…)
+  63 恐 (KUN thấy được: おそ.れる, おそ.る, おそ.ろし…)
+  65 狂 (KUN thấy được: くる.う, くる.おしい, くるお.…)
+  69 仰 (KUN thấy được: あお.ぐ, おお.せ, お.っしゃる, …)
+  74 傾 (KUN thấy được: かたむ.く, かたむ.ける, かたぶ…)
+  85 遣 (KUN thấy được: つか.う, -つか.い, -づか.い, つ…)
+  97 荒 (KUN thấy được: あら.い, あら-, あ.れる, あ.ら…)
+  101 込 (KUN thấy được: -こ.む, こ.む, こ.み, -こ.み, こ.…)
+  121 寂 (KUN thấy được: さび, さび.しい, さび.れる, さ…)
+  129 柔 (KUN thấy được: やわ.らか, やわ.らかい, やわ, …)
+  138 称 (KUN thấy được: たた.える, とな.える, あ.げる, …)
+  147 寝 (KUN thấy được: ね.る, ね.かす, い.ぬ, みたまや…)
+  148 慎 (KUN thấy được: つつし.む, つつ.ましい, つつし…)
+  149 振 (KUN thấy được: ふ.る, ぶ.る, ふ.り, -ぶ.り, ふ.…)
+  154 尽 (KUN thấy được: つ.くす, -つ.くす, -づ.くし, -つ…)
+  182 弾 (KUN thấy được: ひ.く, -ひ.き, はず.む, たま, は…)
+  183 恥 (KUN thấy được: は.じる, はじ, は.じらう, は.ず…)
+  202 倒 (KUN thấy được: たお.れる, -だお.れ, たお.す, …)
+  209 逃 (KUN thấy được: に.げる, に.がす, のが.す, のが…)
+  210 透 (KUN thấy được: す.く, す.かす, す.ける, とう.…)
+  216 鈍 (KUN thấy được: にぶ.い, にぶ.る, にぶ-, なま.…)
+  218 悩 (KUN thấy được: なや.む, なや.ます, なや.まし…)
+  224 薄 (KUN thấy được: うす.い, うす-, -うす, うす.め…)
+  229 抜 (KUN thấy được: ぬ.く, -ぬ.く, ぬ.き, ぬ.ける, …)
+  238 被 (KUN thấy được: こうむ.る, おお.う, かぶ.る, か…)
+  246 怖 (KUN thấy được: こわ.い, こわ.がる, お.じる, お…)
+  249 浮 (KUN thấy được: う.く, う.かれる, う.かぶ, む, …)
+  250 腐 (KUN thấy được: くさ.る, -くさ.る, くさ.れる, …)
+  260 捕 (KUN thấy được: と.らえる, と.らわれる, と.る, …)
+  264 傍 (KUN thấy được: かたわ.ら, わき, おか-, はた, …)
+  267 忙 (KUN thấy được: いそが.しい, せわ.しい, おそ.…)
+  286 与 (KUN thấy được: あた.える, あずか.る, くみ.す…)
+  340 掛 (KUN thấy được: か.ける, -か.ける, か.け, -か.け…)
+  347 緩 (KUN thấy được: ゆる.い, ゆる.やか, ゆる.む, ゆ…)
+  366 凝 (KUN thấy được: こ.る, こ.らす, こご.らす, こご…)
+  414 擦 (KUN thấy được: す.る, す.れる, -ず.れ, こす.る, …)
+  422 湿 (KUN thấy được: しめ.る, しめ.す, うるお.う, う…)
+  435 焦 (KUN thấy được: こ.げる, こ.がす, こ.がれる, あ…)
+  446 辛 (KUN thấy được: から.い, つら.い, -づら.い, か…)
+  462 潜 (KUN thấy được: ひそ.む, もぐ.る, かく.れる, く…)
+  472 憎 (KUN thấy được: にく.む, にく.い, にく.らしい, …)
+  483 託 (KUN thấy được: かこつ.ける, かこ.つ, かこ.つ…)
+  489 稚 (KUN thấy được: いとけない, おさない, おくて, …)
+  502 締 (KUN thấy được: し.まる, し.まり, し.める, -し.…)
+  507 凍 (KUN thấy được: こお.る, こご.える, こご.る, い…)
+  526 卑 (KUN thấy được: いや.しい, いや.しむ, いや.し…)
+  536 覆 (KUN thấy được: おお.う, くつがえ.す, くつがえ…)
+  538 紛 (KUN thấy được: まぎ.れる, -まぎ.れ, まぎ.らす,…)
+  562 埋 (KUN thấy được: う.める, う.まる, う.もれる, う…)
+  569 幽 (KUN thấy được: ふか.い, かす.か, くら.い, しろ…)
+  573 揺 (KUN thấy được: ゆ.れる, ゆ.る, ゆ.らぐ, ゆ.る…)
+
+HÁN VIỆT TỪ GHÉP: 1455 / 1455 từ ghép có kanji có hanviet
+Từ có kanji mà hanviet trống (0):
+  (không có)
+
+Quy ước: ON/KUN chép đúng PDF (PDF in âm ON bằng hiragana, giữ nguyên); ", " → "、", "." → "・"; "-" hoặc trống → trống. KUN bị cắt: bỏ mục cuối bị cắt dở và dấu …, không bổ sung (như dòng mẫu 安).
+compounds lấy từ file 2 theo thứ tự (bỏ [ ], bỏ ～ đầu từ); từ chỉ có ở file 1 thêm cuối với hanviet trống.

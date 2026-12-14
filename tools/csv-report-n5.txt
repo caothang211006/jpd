@@ -1,0 +1,70 @@
+Báo cáo N5-kanji (tạo từ KANJI_N5.pdf + TỪ VỰNG ĐI KÈM KANJI N5.pdf)
+
+Đã xuất: 240 / 240 (theo số thứ tự in trong PDF file 1)
+Số thứ tự thiếu: không có
+Nhóm file 2: 240 nhóm cho 240 chữ
+
+NGHI NGỜ (17):
+  số 33: Hán Việt lạ: 駐車場 → "TRú XA TRƯỜNG"
+  số 63: cách đọc không phải kana thuần: 土 → "ど/つち"
+  số 75: nghĩa từ ghép "目" ở file 1 ("Thứ (số thứ tự)") khác file 2 ("Mắt"); CSV dùng file 2
+  số 84: Hán Việt lạ: 祇園祭 → "VIÊN Tế"
+  số 87: cách đọc không phải kana thuần: 何 → "なん/なに"
+  số 89: cách đọc không phải kana thuần: 家 → "うち/いえ"
+  số 94: nghĩa từ ghép "回" ở file 1 ("lần") khác file 2 ("～lần"); CSV dùng file 2
+  số 101: nghĩa từ ghép "時間" ở file 1 ("Thời gian/tiếng") khác file 2 ("Thời gian/～tiếng"); CSV dùng file 2
+  số 101: nghĩa từ ghép "週間" ở file 1 ("tuần") khác file 2 ("～tuần"); CSV dùng file 2
+  số 116: Hán Việt lạ: 形勢 → "HÌNH THế"
+  số 143: cách đọc không phải kana thuần: 市場 → "しじょう/いちば"
+  số 148: nghĩa từ ghép "時間" ở file 1 ("Thời gian/tiếng") khác file 2 ("Thời gian/～tiếng"); CSV dùng file 2
+  số 155: nghĩa từ ghép "週間" ở file 1 ("tuần") khác file 2 ("～tuần"); CSV dùng file 2
+  số 159: Hán Việt lạ: 駐車場 → "TRú XA TRƯỜNG"
+  số 181: nghĩa từ ghép "台" ở file 1 ("cái, chiếc (xe, máy móc)") khác file 2 ("～cái, chiếc (xe, máy móc)"); CSV dùng file 2
+  số 204: Hán Việt lạ: 剣道 → "KIếm ĐẠO"
+  số 240: Hán Việt lạ: 世話 → "THế THOẠI"
+
+KUN BỊ CẮT (37):
+  4 円 (KUN thấy được: まる.い, まる, まど, まど.か, ま…)
+  7 下 (KUN thấy được: した, しも, もと, さ.げる, さ.が…)
+  17 空 (KUN thấy được: そら, あ.く, あ.き, あ.ける, か…)
+  36 出 (KUN thấy được: で.る, -で, だ.す, -だ.す, い.で…)
+  39 上 (KUN thấy được: うえ, -うえ, うわ-, かみ, あ.げ…)
+  44 生 (KUN thấy được: い.きる, い.かす, い.ける, う.…)
+  47 赤 (KUN thấy được: あか, あか-, あか.い, あか.らむ…)
+  51 早 (KUN thấy được: はや.い, はや, はや-, はや.まる…)
+  66 入 (KUN thấy được: い.る, -い.る, -い.り, い.れる, -…)
+  77 立 (KUN thấy được: た.つ, -た.つ, た.ち-, た.てる, -…)
+  81 引 (KUN thấy được: ひ.く, ひ.き, ひ.き-, -び.き, ひ.…)
+  92 画 (KUN thấy được: えが.く, かく.する, かぎ.る, は…)
+  94 回 (KUN thấy được: まわ.る, -まわ.る, -まわ.り, ま…)
+  97 外 (KUN thấy được: そと, ほか, はず.す, はず.れる, …)
+  105 帰 (KUN thấy được: かえ.る, かえ.す, おく.る, とつ…)
+  112 強 (KUN thấy được: つよ.い, つよ.まる, つよ.める, …)
+  124 後 (KUN thấy được: のち, うし.ろ, うしろ, あと, お…)
+  126 交 (KUN thấy được: まじ.わる, まじ.える, ま.じる, …)
+  130 広 (KUN thấy được: ひろ.い, ひろ.まる, ひろ.める, …)
+  132 行 (KUN thấy được: い.く, ゆ.く, -ゆ.き, -ゆき, -い.…)
+  133 高 (KUN thấy được: たか.い, たか, -だか, たか.まる…)
+  134 合 (KUN thấy được: あ.う, -あ.う, あ.い, あい-, -あ.…)
+  139 細 (KUN thấy được: ほそ.い, ほそ.る, こま.か, こま…)
+  145 止 (KUN thấy được: と.まる, -ど.まり, と.める, -と.…)
+  149 自 (KUN thấy được: みずか.ら, おの.ずから, おの.…)
+  152 弱 (KUN thấy được: よわ.い, よわ.る, よわ.まる, よ…)
+  163 新 (KUN thấy được: あたら.しい, あら.た, あら-, に…)
+  166 数 (KUN thấy được: かず, かぞ.える, しばしば, せ.…)
+  168 晴 (KUN thấy được: は.れる, は.れ, は.れ-, -ば.れ, …)
+  171 切 (KUN thấy được: き.る, -き.る, き.り, -き.り, -ぎ…)
+  191 直 (KUN thấy được: ただ.ちに, なお.す, -なお.す, …)
+  192 通 (KUN thấy được: とお.る, とお.り, -とお.り, -ど…)
+  195 点 (KUN thấy được: つ.ける, つ.く, た.てる, さ.す, …)
+  200 当 (KUN thấy được: あ.たる, あ.たり, あ.てる, あ.…)
+  217 分 (KUN thấy được: わ.ける, わ.け, わ.かれる, わ.…)
+  227 明 (KUN thấy được: あ.かり, あか.るい, あか.るむ, …)
+  237 来 (KUN thấy được: く.る, きた.る, きた.す, き.た…)
+
+HÁN VIỆT TỪ GHÉP: 1091 / 1091 từ ghép có kanji có hanviet
+Từ có kanji mà hanviet trống (0):
+  (không có)
+
+Quy ước: ON/KUN chép đúng PDF (PDF in âm ON bằng hiragana, giữ nguyên); ", " → "、", "." → "・"; "-" hoặc trống → trống. KUN bị cắt: bỏ mục cuối bị cắt dở và dấu …, không bổ sung (như dòng mẫu 安).
+compounds lấy từ file 2 theo thứ tự (bỏ [ ], bỏ ～ đầu từ); từ chỉ có ở file 1 thêm cuối với hanviet trống.

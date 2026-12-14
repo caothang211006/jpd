@@ -619,3 +619,10 @@ ruby { ruby-position: over; }
 .anki-wlist { margin: 10px 0 0; padding-left: 20px; font-size: 13.5px; line-height: 1.55; max-height: 360px; overflow: auto; overflow-wrap: anywhere; }
 .anki-wlist li { margin: 2px 0; }
 .anki-w-info { color: var(--ink-faint); }
+/* Ôn Anki, thẻ kanji (Prompt 3): Hán Việt + nghĩa, On/Kun, từ ghép, Hán Việt tách theo chữ */
+.anki-hvmean { font-size: 21px; line-height: 1.45; }
+.anki-hvmean .hanviet { font-weight: 700; letter-spacing: .03em; color: var(--gold); }
+.anki-onkun { font-size: 17px; color: var(--ink); line-height: 1.6; }
+.anki-comps { font-size: 16px; color: var(--ink-soft); line-height: 1.7; }
+.anki-hvsplit { font-size: 16px; font-weight: 600; letter-spacing: .02em; color: var(--gold); line-height: 1.6; }
+.anki-hvsplit .jp { font-family: var(--jp); font-weight: 500; color: var(--ink); letter-spacing: 0; }

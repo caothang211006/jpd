@@ -1,0 +1,95 @@
+Báo cáo N4-kanji (tạo từ KANJI_N4.pdf + TỪ VỰNG ĐI KÈM KANJI N4.pdf)
+
+Đã xuất: 402 / 402 (theo số thứ tự in trong PDF file 1)
+Số thứ tự thiếu: không có
+Nhóm file 2: 402 nhóm cho 402 chữ
+
+NGHI NGỜ (25):
+  số 16: nghĩa từ ghép "屋" ở file 1 ("Cửa hàng") khác file 2 ("Cửa hàng～"); CSV dùng file 2
+  số 20: Hán Việt lạ: 世界 → "THế GIỚI"
+  số 20: Hán Việt lạ: 世界中 → "THế GIỚI TRUNG"
+  số 20: Hán Việt lạ: 世界遺産 → "THế GIỚI DI SẢN"
+  số 20: Hán Việt lạ: 世界初 → "THế GIỚI SƠ"
+  số 59: Hán Việt lạ: 祭り → "Tế"
+  số 59: Hán Việt lạ: 祇園祭 → "VIÊN Tế"
+  số 59: Hán Việt lạ: お祭り → "Tế"
+  số 59: Hán Việt lạ: ひな祭り → "Tế"
+  số 59: Hán Việt lạ: 文化祭 → "VĂN HOÁ Tế"
+  số 105: Hán Việt lạ: 世界 → "THế GIỚI"
+  số 105: Hán Việt lạ: 世紀 → "THế KỈ"
+  số 105: Hán Việt lạ: 世界中 → "THế GIỚI TRUNG"
+  số 105: Hán Việt lạ: 世界遺産 → "THế GIỚI DI SẢN"
+  số 105: Hán Việt lạ: 世話 → "THế THOẠI"
+  số 108: nghĩa từ ghép "全然" ở file 1 ("Hoàn toànkhông") khác file 2 ("Hoàn toàn～không"); CSV dùng file 2
+  số 154: Hán Việt lạ: 駐車違反 → "TRú XA VI PHẢN"
+  số 165: Hán Việt lạ: 製品 → "CHế PHẨM"
+  số 168: Hán Việt lạ: 制服 → "CHế PHỤC"
+  số 262: Hán Việt lạ: 建築 → "KIẾN TRúC"
+  số 284: Hán Việt lạ: 世界遺産 → "THế GIỚI DI SẢN"
+  số 292: Hán Việt lạ: 世辞 → "THế TỪ"
+  số 300: Hán Việt lạ: 世界初 → "THế GIỚI SƠ"
+  số 321: nghĩa từ ghép "全然" ở file 1 ("Hoàn toànkhông") khác file 2 ("Hoàn toàn～không"); CSV dùng file 2
+  số 330: Hán Việt lạ: 世帯 → "THế ĐỚI"
+
+KUN BỊ CẮT (54):
+  1 悪 (KUN thấy được: わる.い, わる-, あ.し, にく.い, …)
+  2 安 (KUN thấy được: やす.い, やす.まる, やす, やす.…)
+  7 育 (KUN thấy được: そだ.つ, そだ.ち, そだ.てる, は…)
+  17 温 (KUN thấy được: あたた.か, あたた.かい, あたた…)
+  18 化 (KUN thấy được: ば.ける, ば.かす, ふ.ける, け.…)
+  21 開 (KUN thấy được: ひら.く, ひら.き, -びら.き, ひ…)
+  29 起 (KUN thấy được: お.きる, お.こる, お.こす, おこ…)
+  43 苦 (KUN thấy được: くる.しい, -ぐる.しい, くる.し…)
+  46 係 (KUN thấy được: かか.る, かかり, -がかり, かか.…)
+  54 向 (KUN thấy được: む.く, む.い, -む.き, む.ける, -…)
+  63 使 (KUN thấy được: つか.う, つか.い, -つか.い, -づ…)
+  78 守 (KUN thấy được: まも.る, まも.り, もり, -もり, …)
+  83 終 (KUN thấy được: お.わる, -お.わる, おわ.る, お.…)
+  87 重 (KUN thấy được: え, おも.い, おも.り, おも.なう…)
+  91 助 (KUN thấy được: たす.ける, たす.かる, す.ける, …)
+  92 勝 (KUN thấy được: か.つ, -が.ち, まさ.る, すぐ.れ…)
+  99 深 (KUN thấy được: ふか.い, -ぶか.い, ふか.まる, …)
+  113 速 (KUN thấy được: はや.い, はや-, はや.める, すみ…)
+  117 対 (KUN thấy được: あいて, こた.える, そろ.い, つ…)
+  119 代 (KUN thấy được: か.わる, かわ.る, かわ.り, か.…)
+  125 着 (KUN thấy được: き.る, -ぎ, き.せる, -き.せ, つ.…)
+  130 調 (KUN thấy được: しら.べる, しら.べ, ととの.う, …)
+  136 転 (KUN thấy được: ころ.がる, ころ.げる, ころ.が…)
+  153 発 (KUN thấy được: た.つ, あば.く, おこ.る, つか.…)
+  154 反 (KUN thấy được: そ.る, そ.らす, かえ.す, かえ.…)
+  162 表 (KUN thấy được: おもて, -おもて, あらわ.す, あ…)
+  172 返 (KUN thấy được: かえ.す, -かえ.す, かえ.る, -か…)
+  174 放 (KUN thấy được: はな.す, -っぱな.し, はな.つ, …)
+  192 流 (KUN thấy được: なが.れる, なが.れ, なが.す, -…)
+  200 和 (KUN thấy được: やわ.らぐ, やわ.らげる, なご.…)
+  201 愛 (KUN thấy được: いと.しい, かな.しい, め.でる, …)
+  209 栄 (KUN thấy được: さか.える, は.え, -ば.え, は.え…)
+  216 果 (KUN thấy được: は.たす, はた.す, -は.たす, は.…)
+  226 覚 (KUN thấy được: おぼ.える, さ.ます, さ.める, さ…)
+  232 関 (KUN thấy được: せき, -ぜき, かか.わる, からく…)
+  250 極 (KUN thấy được: きわ.める, きわ.まる, きわ.ま…)
+  256 径 (KUN thấy được: みち, こみち, さしわたし, ただ…)
+  264 固 (KUN thấy được: かた.める, かた.まる, かた.ま…)
+  283 散 (KUN thấy được: ち.る, ち.らす, -ち.らす, ち.ら…)
+  285 残 (KUN thấy được: のこ.る, のこ.す, そこな.う, の…)
+  291 治 (KUN thấy được: おさ.める, おさ.まる, なお.る, …)
+  300 初 (KUN thấy được: はじ.め, はじ.めて, はつ, はつ-…)
+  303 焼 (KUN thấy được: や.く, や.き, や.き-, -や.き, や.…)
+  312 静 (KUN thấy được: しず-, しず.か, しず.まる, しず…)
+  315 折 (KUN thấy được: お.る, おり, お.り, -お.り, お.…)
+  318 戦 (KUN thấy được: いくさ, たたか.う, おのの.く, …)
+  328 卒 (KUN thấy được: そっ.する, お.える, お.わる, つ…)
+  341 伝 (KUN thấy được: つた.わる, つた.える, つた.う, …)
+  344 灯 (KUN thấy được: ひ, ほ-, ともしび, とも.す, あ…)
+  363 付 (KUN thấy được: つ.ける, -つ.ける, -づ.ける, つ.…)
+  383 約 (KUN thấy được: つづ.まる, つづ.める, つづま.…)
+  398 冷 (KUN thấy được: つめ.たい, ひ.える, ひ.や, ひ.…)
+  399 連 (KUN thấy được: つら.なる, つら.ねる, つ.れる, …)
+  400 労 (KUN thấy được: ろう.する, いたわ.る, いた.ず…)
+
+HÁN VIỆT TỪ GHÉP: 1712 / 1712 từ ghép có kanji có hanviet
+Từ có kanji mà hanviet trống (0):
+  (không có)
+
+Quy ước: ON/KUN chép đúng PDF (PDF in âm ON bằng hiragana, giữ nguyên); ", " → "、", "." → "・"; "-" hoặc trống → trống. KUN bị cắt: bỏ mục cuối bị cắt dở và dấu …, không bổ sung (như dòng mẫu 安).
+compounds lấy từ file 2 theo thứ tự (bỏ [ ], bỏ ～ đầu từ); từ chỉ có ở file 1 thêm cuối với hanviet trống.

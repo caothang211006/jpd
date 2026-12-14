@@ -1,0 +1,385 @@
+char,on,kun,hanviet,meaning,compounds
+圧,あつ、えん、おう,お・す、へ・す、おさ・える,ÁP,áp chế,"圧力|あつりょく|Áp lực, sức ép|ÁP LỰC // 圧迫|あっぱく|Gây áp lực, đè|ÁP BÁCH // 圧倒的|あっとうてき|Áp đảo|ÁP ĐẢO ĐÍCH // 血圧|けつあつ|Huyết áp|HUYẾT ÁP // 圧縮|あっしゅく|Nén|ÁP SÚC"
+囲,い,かこ・む、かこ・う、かこ・い,VI,phạm vi,"範囲|はんい|Phạm vi|PHẠM VI // 囲む|かこむ|Bao quanh, vây hãm|VI // 雰囲気|ふんいき|Bầu không khí|PHÂN VI KHÍ // 周囲|しゅうい|Xung quanh|CHU VI // 囲碁|いご|Cờ vây|VI KÌ"
+易,えき、い,やさ・しい、やす・い,DỊCH,mậu dịch,"易しい|やさしい|Dễ|DỊCH // 安易|あんい|Dễ dàng, đơn giản|AN DỊCH // 難易度|なんいど|Độ khó|NAN DỊCH ĐỘ // 貿易|ぼうえき|Thương mại|MẬU DỊCH // 容易|ようい|Dễ dàng|DUNG DỊCH"
+移,い,うつ・る、うつ・す,DI,di chuyển,"移る|うつる|Di chuyển, lây|DI // 移動|いどう|Chuyển động, di chuyển|DI ĐỘNG // 移転|いてん|Di dời, chuyển địa điểm|DI CHUYỂN // 移行|いこう|Chuyển đổi|DI HÀNH // 推移|すいい|Biến động/Thay đổi|SUY DI"
+因,いん,よ・る、ちな・む,NHÂN,nguyên nhân,原因|げんいん|Nguyên nhân|NGUYÊN NHÂN // 要因|よういん|Nguyên nhân chủ yếu|YẾU NHÂN
+営,えい,いとな・む、いとな・み,DOANH,kinh doanh,営業|えいぎょう|Kinh doanh|DOANH NGHIỆP // 経営|けいえい|Kinh doanh|KINH DOANH // 営む|いとなむ|Kinh doanh/Điều hành|DOANH // 経営学|けいえいがく|Quản trị kinh doanh|KINH DOANH HỌC
+永,えい,なが・い,VĨNH,vĩnh cửu,永住|えいじゅう|Vĩnh trú/Định cư|VĨNH TRÚ // 永久|えいきゅう|Vĩnh viễn|VĨNH CỬU // 永遠|えいえん|Vĩnh viễn|VĨNH VIỄN
+衛,えい、え,,VỆ,"vệ tinh, phòng vệ",衛生|えいせい|Vệ sinh|VỆ SINH // 自衛隊|じえいたい|Lực lượng phòng vệ|TỰ VỆ ĐỘI // 衛星|えいせい|Vệ tinh|VỆ TINH // 防衛|ぼうえい|Phòng vệ|PHÒNG VỆ
+液,えき,,DỊCH,dung dịch,血液|けつえき|Máu|HUYẾT DỊCH // 血液型|けつえきがた|Nhóm máu|HUYẾT DỊCH HÌNH // 唾液|だえき|Nước bọt (y học)|THÓA DỊCH // 液体|えきたい|Chất lỏng|DỊCH THỂ // 溶液|ようえき|Dung dịch|DUNG DỊCH
+益,えき、やく,ま・す,ÍCH,lợi ích,"利益|りえき|Lợi ích, lợi nhuận|LỢI ÍCH // 有益|ゆうえき|Hữu ích|HỮU ÍCH"
+演,えん,,DIỄN,diễn xuất,講演会|こうえんかい|Buổi nói chuyện|GIẢNG DIỄN HỘI // 演奏|えんそう|Biểu diễn|DIỄN TẤU // 演劇|えんげき|Diễn kịch|DIỄN KỊCH // 演技|えんぎ|Diễn xuất|DIỄN KĨ // 演説|えんぜつ|Diễn thuyết|DIỄN THUYẾT
+往,おう,い・く、いにしえ、さき・に、ゆ・く,VÃNG,"dĩ vãng, đã qua",往復|おうふく|Khứ hồi|VÃNG PHỤC // 右往左往|うおうさおう|Chạy ngược chạy xuôi|HỮU VÃNG TẢ VÃNG
+応,おう、よう、-のう,あた・る、まさに、こた・える,ỨNG,phản ứng,"応援|おうえん|Cổ vũ|ỨNG VIỆN // 応用|おうよう|Ứng dụng|ỨNG DỤNG // 適応|てきおう|Thích ứng, thích nghi|THÍCH ỨNG // 対応|たいおう|Đối ứng, tương ứng|ĐỐI ỨNG // 相応|そうおう|Phù hợp|TƯƠNG ỨNG"
+仮,か、け,かり、かり-,GIẢ,"giả thuyết, giả định",平仮名|ひらがな|Chữ Hiragana|BÌNH GIẢ DANH // 片仮名|かたかな|Chữ Katakana|PHIẾN GIẢ DANH // 振り仮名|ふりがな|Furigana|CHẤN GIẢ DANH // 仮に|かりに|Giả sử|GIẢ // 仮定|かてい|Giả định|GIẢ ĐỊNH
+価,か、け,あたい,GIÁ,giá cả,"物価|ぶっか|Giá cả, vật giá|VẬT GIÁ // 定価|ていか|Giá niêm yết, giá cố định|ĐỊNH GIÁ // 価値|かち|Giá trị|GIÁ TRỊ // 評価|ひょうか|Đánh giá|BÌNH GIÁ // 高価|こうか|Đắt, giá cao|CAO GIÁ"
+可,か、こく,-べ・き、-べ・し,KHẢ,khả năng,"許可|きょか|Cho phép|HỨA KHẢ // 可愛い|かわいい|Dễ thương|KHẢ ÁI // 可能|かのう|Khả thi, có thể|KHẢ NĂNG // 不可能|ふかのう|Không thể|BẤT KHẢ NĂNG // 不可欠|ふかけつ|Không thể thiếu|BẤT KHẢ KHIẾM"
+河,か,かわ,HÀ,sông,氷河|ひょうが|Sông băng|BĂNG HÀ // 河|かわ|Sông lớn|HÀ // 運河|うんが|Kênh đào|VẬN HÀ
+過,か,す・ぎる、-す・ぎる、-す・ぎ,QUÁ,quá khứ,働き過ぎ|はたらきすぎ|Làm việc quá sức|ĐỘNG QUÁ // 過ち|あやまち|Lỗi lầm|QUÁ // 過剰|かじょう|Quá mức|QUÁ THẶNG // 通過|つうか|Đi qua|THÔNG QUÁ // 超過|ちょうか|Vượt quá|SIÊU QUÁ
+解,かい、げ,と・く、と・かす、と・ける,GIẢI,giải quyết,"解決|かいけつ|Giải quyết|GIẢI QUYẾT // 理解|りかい|Hiểu|LÝ GIẢI // 誤解|ごかい|Hiểu lầm|NGỘ GIẢI // 解く|とく|Gỡ, tháo, giải (đố)|GIẢI // 解答|かいとう|Đáp án, giải đáp|GIẢI ĐÁP"
+快,かい,こころよ・い,KHOÁI,khoái thích,"快適|かいてき|Thoải mái|KHOÁI THÍCH // 快い|こころよい|Vui lòng thoải mái|KHOÁI // 軽快|けいかい|Nhẹ nhàng, nhịp nhàng|KHINH KHOÁI // 快晴|かいせい|Trời quang đãng|KHOÁI TÌNH // 爽快|そうかい|Sảng khoái|SẢNG KHOÁI"
+格,かく、こう、きゃく、ごう,,CÁCH,tính cách,"合格|ごうかく|Thi đỗ, trúng tuyển|HỢP CÁCH // 性格|せいかく|Tính cách|TÍNH CÁCH // 失格|しっかく|Mất tư cách|THẤT CÁCH // 格差|かくさ|Khoảng cách, cách biệt|CÁCH SAI // 格別|かくべつ|Đặc biệt, ngoại lệ|CÁCH BIỆT"
+確,かく、こう,たし・か、たし・かめる,XÁC,xác nhận,"確認|かくにん|Xác nhận, xác minh|XÁC NHẬN // 確か|たしか|Chắc là|XÁC // 正確|せいかく|Chính xác|CHÍNH XÁC // 的確|てきかく|Rõ ràng, chính xác|ĐÍCH XÁC // 確実|かくじつ|Chính xác, chắc chắn|XÁC THỰC"
+額,がく,ひたい,NGẠCH,cái trán,金額|きんがく|Số tiền|KIM NGẠCH // 半額|はんがく|Nửa giá|BÁN NGẠCH // 額|ひたい|Trán|NGẠCH // 総額|そうがく|Tổng số tiền|TỔNG NGẠCH
+刊,かん,,SAN,tập san,"週刊誌|しゅうかんし|Tạp chí tuần|CHU SAN CHÍ // 週刊|しゅうかん|Tuần san|CHU SAN // 朝刊|ちょうかん|Báo buổi sáng|TRIỀU SAN // 発刊|はっかん|Phát hành (báo, sách)|PHÁT SAN // 月刊誌|げっかんし|Tạp chí hàng tháng|NGUYỆT SAN CHÍ"
+幹,かん,みき,CÁN,cán bộ,新幹線|しんかんせん|Tàu Shinkansen|TÂN CÁN TUYẾN // 幹事|かんじ|Người phụ trách tiệc|CÁN SỰ
+慣,かん,な・れる、な・らす,QUÁN,tập quán,"慣れる|なれる|Quen với|QUÁN // 習慣|しゅうかん|Thói quen, tập quán|TẬP QUÁN // 見慣れる|みなれる|Quen mắt, thân quen|KIẾN QUÁN"
+眼,がん、げん,まなこ、め,NHÃN,con mắt,眼鏡|めがね|Kính mắt|NHÃN KÍNH // 眼科|がんか|Nhãn khoa|NHÃN KHOA // 双眼鏡|そうがんきょう|Ống nhòm|SONG NHÃN KÍNH
+喜,き,よろこ・ぶ、よろこ・ばす,HỶ,hạnh phúc,喜ぶ|よろこぶ|Vui mừng/Hớn hở|HỶ // 喜怒哀楽|きどあいらく|Hỉ nộ ái ố/Cảm xúc|HỶ NỘ AI NHẠC/LẠC
+基,き,もと、もとい,CƠ,cơ bản,"基本的|きほんてき|Cơ bản|CƠ BẢN ĐÍCH // 基本|きほん|Cơ bản|CƠ BẢN // 基礎|きそ|Nền tảng, căn bản|CƠ SỞ // 基準|きじゅん|Tiêu chuẩn|CƠ CHUẨN // 基軸|きじく|Trục chính/Cơ sở|CƠ TRỤC"
+寄,き,よ・る、-よ・り、よ・せる,KÍ,"kí gửi, kí túc","寄る|よる|Ghé lại; đến gần|KÍ // 近寄る|ちかよる|Tiếp cận, tới gần|CẬN KÍ // 取り寄せる|とりよせる|Yêu cầu, gửi đi|THỦ KÍ // しわ寄せ|しわよせ|Áp lực, gánh nặng|KÍ // 押し寄せる|おしよせる|Ào ào kéo đến, ập đến|ÁP KÍ"
+紀,き,,KỈ,thế kỉ,世紀|せいき|Thế kỷ|THế KỈ
+規,き,,QUY,quy tắc,"規則|きそく|Quy tắc, kỷ luật|QUY TẮC // 規制|きせい|Quy chế|QUY CHế // 規模|きぼ|Quy mô|QUY MÔ // 規律|きりつ|Quy luật, quy tắc|QUY LUẬT // 定規|じょうぎ|Thước kẻ|ĐỊNH QUY"
+技,ぎ,わざ,KĨ,kĩ thuật,技|わざ|Kỹ thuật|KĨ // 特技|とくぎ|Kỹ năng đặc biệt|ĐẶC KĨ // 競技|きょうぎ|Thi đấu|CẠNH KĨ // 演技|えんぎ|Diễn xuất|DIỄN KĨ // 技術|ぎじゅつ|Kỹ thuật|KĨ THUẬT
+義,ぎ,,NGHĨA,chính nghĩa,講義|こうぎ|Bài giảng|GIẢNG NGHĨA // 義務|ぎむ|Nghĩa vụ|NGHĨA VỤ // 意義|いぎ|Ý nghĩa|Ý NGHĨA // 正義|せいぎ|Chính nghĩa|CHÍNH NGHĨA // 名義|めいぎ|Đứng tên/Danh nghĩa|DANH NGHĨA
+逆,ぎゃく、げき,さか、さか・さ、さか・らう,NGHỊCH,phản nghịch,"逆|ぎゃく|Đối nghịch, ngược lại|NGHỊCH // 逆転|ぎゃくてん|Lội ngược dòng/Đảo ngược|NGHỊCH CHUYỂN // 逆立ち|さかだち|Trồng cây chuối|NGHỊCH LẬP // 逆襲|ぎゃくしゅう|Phản công|NGHỊCH TẬP"
+久,きゅう、く,ひさ・しい,CỬU,vĩnh cửu,久しい|ひさしい|Đã lâu|CỬU // 永久|えいきゅう|Vĩnh viễn|VĨNH CỬU // 耐久|たいきゅう|Độ bền|NẠI CỬU // 悠久|ゆうきゅう|Lâu đời/Vĩnh cửu|DU CỬU
+救,きゅう,すく・う,CỨU,cấp cứu,救急車|きゅうきゅうしゃ|Xe cấp cứu|CỨU CẤP XA // 救う|すくう|Cứu giúp|CỨU // 救助|きゅうじょ|Cứu trợ/Cứu hộ|CỨU TRỢ // 救命艇|きゅうめいてい|Thuyền cứu hộ|CỨU MỆNH ĐĨNH
+旧,きゅう,ふる・い、もと,CỰU,kì cựu,復旧|ふっきゅう|Phục hồi/Khôi phục|PHỤC CỰU // 旧制度|きゅうせいど|Chế độ cũ|CỰU CHế ĐỘ // 旧暦|きゅうれき|Âm lịch|CỰU LỊCH
+居,きょ、こ,い・る、-い、お・る,CƯ,"cư trú, định cư","居る|いる|Có (người/động vật), ở|CƯ // 居間|いま|Phòng khách (kiểu Nhật)|CƯ GIAN // 居酒屋|いざかや|Quán rượu|CƯ TỬU ỐC // 居眠り|いねむり|Ngủ gật|CƯ MIÊN // 居場所|いばしょ|Nơi ở/Chỗ đứng|CƯ TRƯỜNG SỞ"
+許,きょ,ゆる・す、もと,HỨA,cho phép,"許可|きょか|Cho phép|HỨA KHẢ // 免許|めんきょ|Giấy phép, sự cho phép|MIỄN HỨA // 許す|ゆるす|Cho phép, tha thứ|HỨA // 許容|きょよう|Cho phép, chấp nhận|HỨA DUNG // 心を許す|こころをゆるす|Tin tưởng/Mở lòng|TÂM HỨA"
+境,きょう、けい,さかい,CẢNH,hoàn cảnh,"環境|かんきょう|Môi trường|HOÀN CẢNH // 境|さかい|Biên giới, ranh giới|CẢNH // 国境|こっきょう|Biên giới|QUỐC CẢNH // 境遇|きょうぐう|Cảnh ngộ|CẢNH NGỘ"
+興,こう、きょう,おこ・る、おこ・す,HƯNG,hưng thịnh,興味|きょうみ|Hứng thú|HƯNG VỊ // 興奮|こうふん|Hưng phấn|HƯNG PHẤN // 復興|ふっこう|Phục hưng/Khôi phục|PHỤC HƯNG // 興じる|きょうじる|Hứng thú/Vui vẻ|HƯNG
+均,きん,なら・す,QUÂN,bình quân,"平均|へいきん|Trung bình|BÌNH QUÂN // 均衡|きんこう|Cán cân, cân bằng|QUÂN HÀNH // 均等|きんとう|Cân đối/Đồng đều|QUÂN ĐẲNG"
+禁,きん,,CẤM,nghiêm cấm,禁煙|きんえん|Cấm hút thuốc|CẤM YÊN // 使用禁止|しようきんし|Cấm sử dụng|SỬ DỤNG CẤM CHỈ // 立入禁止|たちいりきんし|Cấm vào|LẬP NHẬP CẤM CHỈ // 禁止|きんし|Cấm|CẤM CHỈ // 禁じる|きんじる|Cấm|CẤM
+句,く,,CÚ,câu cú,"文句|もんく|Câu văn, phàn nàn|VĂN CÚ // 俳句|はいく|Thơ Haiku|BÀI CÚ"
+型,けい,かた、-がた,HÌNH,địa hình,型|かた|Kiểu|HÌNH // 典型|てんけい|Điển hình|ĐIỂN HÌNH // 血液型|けつえきがた|Nhóm máu|HUYẾT DỊCH HÌNH // 大型|おおがた|Cỡ lớn|ĐẠI HÌNH // 典型的|てんけいてき|Điển hình|ĐIỂN HÌNH ĐÍCH
+経,けい、きょう、きん,へ・る、た・つ、たていと,KINH,kinh tế,"経済|けいざい|Kinh tế|KINH Tế // 経験|けいけん|Kinh nghiệm|KINH NGHIỆM // 経つ|たつ|Trải qua, trôi qua|KINH // 経歴|けいれき|Lí lịch|KINH LỊCH // 経営|けいえい|Kinh doanh|KINH DOANH"
+潔,けつ,いさぎよ・い,KHIẾT,thanh khiết,"清潔|せいけつ|Sạch sẽ, trong sạch|THANH KHIẾT // 簡潔|かんけつ|Ngắn gọn|GIẢN KHIẾT // 潔い|いさぎよい|Chơi đẹp/Dứt khoát|KHIẾT // 不潔|ふけつ|Bẩn thỉu|BẤT KHIẾT"
+件,けん,くだん,KIỆN,sự kiện,事件|じけん|Vụ việc|SỰ KIỆN // 条件|じょうけん|Điều kiện|ĐIỀU KIỆN // 件名|けんめい|Tiêu đề|KIỆN DANH // 件|けん|Vụ/Việc|KIỆN // 物件|ぶっけん|Nhà đất/Bất động sản|VẬT KIỆN
+検,けん,しら・べる,KIỂM,kiểm tra,"検査|けんさ|Kiểm tra|KIỂM TRA // 検討|けんとう|Xem xét, cân nhắc|KIỂM THẢO // 検索|けんさく|Tìm kiếm, tra cứu|KIỂM TÁC // 点検|てんけん|Kiểm tra|ĐIỂM KIỂM // 検閲|けんえつ|Kiểm duyệt|KIỂM DUYỆT"
+険,けん,けわ・しい,HIỂM,nguy hiểm,"健康保険証|けんこうほけんしょう|Thẻ bảo hiểm y tế|KIỆN KHANG BẢO HIỂM CHỨNG // 危険|きけん|Nguy hiểm|NGUY HIỂM // 険しい|けわしい|Khắc nghiệt, hiểm trở|HIỂM // 保険|ほけん|Bảo hiểm|BẢO HIỂM // 保険証|ほけんしょう|Thẻ bảo hiểm|BẢO HIỂM CHỨNG"
+減,げん,へ・る、へ・らす,GIẢM,giảm thiểu,減る|へる|Giảm|GIẢM // 削減|さくげん|Cắt giảm|TƯỚC GIẢM // いい加減|いいかげん|Cẩu thả|GIA GIẢM // 減少|げんしょう|Giảm đi|GIẢM THIỂU // 軽減|けいげん|Giảm nhẹ|KHINH GIẢM
+現,げん,あらわ・れる、あらわ・す,HIỆN,hiện thực,"現金|げんきん|Tiền mặt|HIỆN KIM // 表現|ひょうげん|Biểu hiện|BIỂU HIỆN // 現代|げんだい|Hiện đại, ngày nay|HIỆN ĐẠI // 現す|あらわす|Làm hiện ra|HIỆN // 現在|げんざい|Hiện tại|HIỆN TẠI"
+限,げん,かぎ・る、かぎ・り、-かぎ・り,HẠN,giới hạn,"期限|きげん|Kì hạn, thời hạn|KÌ HẠN // 限る|かぎる|Giới hạn|HẠN // 制限|せいげん|Giới hạn|CHế HẠN // 限度|げんど|Giới hạn, hạn mức|HẠN ĐỘ // 限界|げんかい|Giới hạn|HẠN GIỚI"
+個,こ、か,,CÁ,cá nhân,"個性|こせい|Tính cách, cá tính|CÁ TÍNH // 個別|こべつ|Cá biệt/Riêng lẻ|CÁ BIỆT // 個人|こじん|Cá nhân|CÁ NHÂN // 個人的|こじんてき|Mang tính cá nhân|CÁ NHÂN ĐÍCH // 個|こ|~cái, ~cục (đếm vật nhỏ)|CÁ"
+故,こ,ゆえ、ふる・い、もと,CỐ,sự cố,"故障|こしょう|Hỏng, sự cố|CỐ CHƯỚNG // 事故|じこ|Tai nạn|SỰ CỐ // 故郷|こきょう|Quê hương|CỐ HƯƠNG // 故障箇所|こしょうかしょ|Vị trí hỏng hóc, chỗ hỏng|CỐ CHƯỚNG CÁ SỞ"
+護,ご,まも・る,HỘ,bảo vệ,"弁護士|べんごし|Luật sư|BIỆN HỘ SĨ // 保護|ほご|Bảo tồn, bảo vệ, bảo hộ|BẢO HỘ // 介護|かいご|Chăm sóc, điều dưỡng|GIỚI HỘ // 擁護|ようご|Sự bảo vệ, bảo hộ|ỦNG HỘ // 看護|かんご|Chăm sóc (bệnh nhân)|KHÁN HỘ"
+効,こう,き・く、ききめ、なら・う,HIỆU,hiệu quả,効く|きく|Có hiệu quả|HIỆU // 効果|こうか|Hiệu quả|HIỆU QUẢ // 有効期限|ゆうこうきげん|Hạn sử dụng|HỮU HIỆU KÌ HẠN // 効率的|こうりつてき|Hiệu quả|HIỆU SUẤT ĐÍCH // 有効|ゆうこう|Có hiệu lực|HỮU HIỆU
+厚,こう,あつ・い、あか,HẬU,bề dày,"厚い|あつい|Dày|HẬU // 重厚|じゅうこう|Trang nghiêm, đồ sộ|TRỌNG HẬU // 温厚|おんこう|Hiền hòa|ÔN HẬU // 濃厚|のうこう|Đậm đặc|NỒNG HẬU // 分厚い|ぶあつい|Dày|PHÂN HẬU"
+構,こう,かま・える、かま・う,CẤU,cấu tạo,"結構|けっこう|Tốt, đủ, ổn|KẾT CẤU // 構成|こうせい|Cấu thành, cấu trúc|CẤU THÀNH // 心構え|こころがまえ|Chuẩn bị, sẵn sàng|TÂM CẤU // 構う|かまう|Bận tâm|CẤU // 構造|こうぞう|Cấu trúc|CẤU TẠO"
+耕,こう,たがや・す,CANH,canh tác,"耕す|たがやす|Cày, xới (đất)|CANH // 農耕|のうこう|Canh tác nông nghiệp|NÔNG CANH"
+航,こう,,HÀNG,hàng hải,航空便|こうくうびん|Gửi đường hàng không|HÀNG KHÔNG TIỆN // 航空|こうくう|Hàng không|HÀNG KHÔNG // 航海|こうかい|Hàng hải|HÀNG HẢI
+講,こう,,GIẢNG,cắt nghĩa,講義|こうぎ|Bài giảng|GIẢNG NGHĨA // 講演会|こうえんかい|Buổi nói chuyện|GIẢNG DIỄN HỘI // 補講|ほこう|Học bù|BỔ GIẢNG // 受講|じゅこう|Theo học|THỤ GIẢNG // 休講|きゅうこう|Nghỉ dạy|HƯU GIẢNG
+鉱,こう,あらがね,KHOÁNG,khoáng sản,鉱物|こうぶつ|Khoáng vật|KHOÁNG VẬT // 炭鉱|たんこう|Mỏ than|THAN KHOÁNG
+告,こく,つ・げる,CÁO,quảng cáo,広告|こうこく|Quảng cáo|QUẢNG CÁO // 報告|ほうこく|Báo cáo|BÁO CÁO // 告げる|つげる|Thông báo|CÁO // 告白|こくはく|Tỏ tình/Thú nhận|CÁO BẠCH // 告知|こくち|Thông báo (bệnh tình)|CÁO TRI
+混,こん,ま・じる、-ま・じり、ま・ざる,HỖN,hỗn loạn,"混む|こむ|Đông đúc|HỖN // 混雑|こんざつ|Đông đúc, hỗn loạn|HỖN TẠP // 混乱|こんらん|Hỗn loạn|HỖN LOẠN // 混同|こんどう|Lẫn lộn|HỖN ĐỒNG // かき混ぜる|かきまぜる|Khuấy đều, trộn đều|HỖN"
+査,さ,,TRA,điều tra,"調査|ちょうさ|Điều tra, khảo sát|ĐIỀU TRA // 市場調査|しじょうちょうさ|Điều tra thị trường|THỊ TRƯỜNG ĐIỀU TRA // 検査|けんさ|Kiểm tra|KIỂM TRA // 捜査|そうさ|Điều tra|SƯU TRA // 審査|しんさ|Thẩm tra/Xét duyệt|THẨM TRA"
+再,さい、さ,ふたた・び,TÁI,"làm lại, tái tạo","再来週|さらいしゅう|Tuần sau nữa|TÁI LAI CHU // 再来月|さらいげつ|Tháng sau nữa|TÁI LAI NGUYỆT // 再来年|さらいねん|Năm sau nữa|TÁI LAI NIÊN // 再び|ふたたび|Lại, thêm lần nữa|TÁI // 再会|さいかい|Gặp lại|TÁI HỘI"
+妻,さい,つま,THÊ,vợ,妻|つま|Vợ (của mình)|THÊ // 夫妻|ふさい|Vợ chồng|PHU THÊ
+採,さい,と・る,THÁI,"hái, chọn nhặt","採る|とる|Hái|THÁI // 採用|さいよう|Tuyển dụng, áp dụng|THÁI DỤNG // 採点|さいてん|Chấm điểm|THÁI ĐIỂM // 伐採|ばっさい|Chặt cây|PHẠT THÁI // 仮採用|かりさいよう|Tuyển tạm|GIẢ THÁI DỤNG"
+災,さい,わざわ・い,TAI,tai họa,"災害|さいがい|Thảm họa, tai họa|TAI HẠI // 火災|かさい|Hỏa hoạn|HỎA TAI // 災い|わざわい|Tai họa|TAI // 被災|ひさい|Gặp thiên tai|BỊ TAI // 災禍|さいか|Tai họa|TAI HỌA"
+際,さい,きわ、-ぎわ,TẾ,quốc tế,"国際|こくさい|Quốc tế|QUỐC TẾ // 国際的|こくさいてき|Tính quốc tế|QUỐC TẾ ĐÍCH // 間際|まぎわ|Sát, ngay trước|GIAN TẾ // 際立つ|きわだつ|Nổi bật, nổi trội|TẾ LẬP // 交際費|こうさいひ|Phí giao tiếp|GIAO TẾ PHÍ"
+在,ざい,あ・る,TẠI,tồn tại,"現在|げんざい|Hiện tại|HIỆN TẠI // 滞在|たいざい|Lưu lại, tạm trú|TRỆ TẠI // 存在|そんざい|Tồn tại|TỒN TẠI // 健在|けんざい|Khỏe mạnh|KIỆN TẠI // 在庫|ざいこ|Tồn kho|TẠI KHỐ"
+罪,ざい,つみ,TỘI,tội lỗi,犯罪|はんざい|Tội phạm|PHẠM TỘI // 有罪|ゆうざい|Có tội|HỮU TỘI // 罪|つみ|Tội lỗi|TỘI
+財,ざい、さい、ぞく,たから,TÀI,"tài chính, tiền tài",財布|さいふ|Ví|TÀI BỐ // 財政|ざいせい|Tài chính|TÀI CHÍNH // 財閥|ざいばつ|Tài phiệt|TÀI PHIỆT // 財産|ざいさん|Tài sản|TÀI SẢN
+桜,おう、よう,さくら,ANH,anh đào,桜|さくら|Hoa anh đào|ANH
+殺,さつ、さい、せつ,ころ・す、-ごろ・し、そ・ぐ,SÁT,sát nhân,"殺す|ころす|Giết, sát hại|SÁT // 自殺|じさつ|Tự sát|TỰ SÁT // 殺人|さつじん|Sát nhân|SÁT NHÂN // 殺到|さっとう|Ùn ùn kéo đến, chen lấn|SÁT ĐÁO // 殺菌|さっきん|Sát khuẩn|SÁT KHUẨN"
+雑,ざつ、ぞう,まじ・える、まじ・る,TẠP,"phức tạp, tạp chí","雑誌|ざっし|Tạp chí|TẠP CHÍ // 複雑|ふくざつ|Phức tạp|PHỨC TẠP // 混雑|こんざつ|Đông đúc, hỗn loạn|HỖN TẠP // 雑|ざつ|Qua loa/Tạp nham|TẠP // 雑談|ざつだん|Tán gẫu|TẠP ĐÀM"
+賛,さん,たす・ける、たた・える,TÁN,tán thành,"賛成|さんせい|Tán thành, đồng ý|TÁN THÀNH // 賛否|さんぴ|Tán thành và phản đối|TÁN PHỦ // 賛美|さんび|Tán dương, ca ngợi|TÁN MỸ"
+酸,さん,す・い,TOAN,"chua, axit",酸っぱい|すっぱい|Chua|TOAN // 硝酸|しょうさん|Axit nitric|TIÊU TOAN // 硫酸|りゅうさん|Axit sunfuric|LƯU TOAN // 酸素|さんそ|Oxy|TOAN TỐ
+史,し,,SỬ,lịch sử,歴史|れきし|Lịch sử|LỊCH SỬ // 日本史|にほんし|Lịch sử Nhật Bản|NHẬT BẢN SỬ
+士,し,さむらい,SĨ,kẻ sĩ,富士山|ふじさん|Núi Phú Sĩ|PHÚ SĨ SƠN // 宇宙飛行士|うちゅうひこうし|Nhà du hành vũ trụ|VŨ TRỤ PHI HÀNH SĨ // 弁護士|べんごし|Luật sư|BIỆN HỘ SĨ // 紳士服|しんしふく|Quần áo nam|THÂN SĨ PHỤC // 同士|どうし|Cùng là/Đồng chí|ĐỒNG SĨ
+師,し,いくさ,SƯ,thầy giáo,教師|きょうし|Giáo viên|GIÁO SƯ // 講師|こうし|Giảng viên|GIẢNG SƯ // 医師|いし|Bác sĩ|Y SƯ // 恩師|おんし|Ân sư/Thầy dạy cũ|ÂN SƯ // 漁師|りょうし|Ngư dân|NGƯ SƯ
+志,し,シリング、こころざ・す,CHÍ,ý chí,意志|いし|Ý chí|Ý CHÍ // 志す|こころざす|Quyết chí|CHÍ // 志望|しぼう|Nguyện vọng|CHÍ VỌNG
+支,し,ささ・える、つか・える、か・う,CHI,chi nhánh,"支店|してん|Chi nhánh|CHI ĐIẾM // 支度|したく|Chuẩn bị|CHI ĐỘ // 支出|ししゅつ|Chi tiêu, chi phí|CHI XUẤT // 支払う|しはらう|Thanh toán|CHI PHẤT // 支持|しじ|Ủng hộ|CHI TRÌ"
+枝,し,えだ,CHI,cành cây,枝|えだ|Cành cây|CHI
+資,し,,TƯ,"đầu tư, của cải","資料|しりょう|Tài liệu|TƯ LIỆU // 資源|しげん|Tài nguyên|TƯ NGUYÊN // 物資|ぶっし|Vật phẩm, hàng hóa|VẬT TƯ // 資本|しほん|Vốn|TƯ BẢN // 融資|ゆうし|Cấp vốn/Cho vay|DUNG TƯ"
+飼,し,か・う,TỰ,nuôi,飼う|かう|Nuôi [thú cưng]|TỰ // 飼い主|かいぬし|Chủ nuôi|TỰ CHỦ
+似,じ,に・る、ひ・る,TỰ,tương tự,"似る|にる|Giống|TỰ // 似合う|にあう|Hợp, vừa|TỰ HỢP // 真似|まね|Bắt chước|CHÂN TỰ // 似通う|にかよう|Tương tự/Giống nhau|TỰ THÔNG // 類似|るいじ|Tương tự|LOẠI TỰ"
+示,じ、し,しめ・す,THỊ,biểu thị,"指示|しじ|Chỉ thị|CHỈ THỊ // 暗示|あんじ|Gợi ý, ám thị|ÁM THỊ // 表示|ひょうじ|Hiển thị/Nhãn mác|BIỂU THỊ // 示唆|しさ|Gợi ý/Ám chỉ|THỊ TOA // 明示|めいじ|Chỉ rõ, minh thị|MINH THỊ"
+識,しき,し・る、しる・す,THỨC,tri thức,"知識|ちしき|Kiến thức|TRI THỨC // 意識|いしき|Ý thức, nhận thức|Ý THỨC // 常識|じょうしき|Kiến thức thông thường|THƯỜNG THỨC // 認識|にんしき|Nhận thức, nhận diện|NHẬN THỨC // 意識不明|いしきふめい|Bất tỉnh|Ý THỨC BẤT MINH"
+質,しつ、しち、ち,たち、ただ・す、もと、わりふ,CHẤT,"hỏi, chất vấn","質問|しつもん|Câu hỏi, việc hỏi|CHẤT VẤN // 性質|せいしつ|Tính chất, bản chất|TÍNH CHẤT // 質|しつ|Chất lượng|CHẤT // 素質|そしつ|Tố chất, năng khiếu|TỐ CHẤT // 品質|ひんしつ|Chất lượng|PHẨM CHẤT"
+舎,しゃ、せき,やど・る,XÁ,phố xá,"田舎|いなか|Quê, nông thôn|ĐIỀN XÁ // 校舎|こうしゃ|Khu học xá|HIỆU XÁ // 宿舎|しゅくしゃ|Ký túc xá|TÚC XÁ"
+謝,しゃ,あやま・る,TẠ,cảm tạ,謝る|あやまる|Xin lỗi|TẠ // 感謝|かんしゃ|Cảm ơn|CẢM TẠ
+授,じゅ,さず・ける、さず・かる,THỤ,"truyền đi, trao đi",授業|じゅぎょう|Giờ học|THỤ NGHIỆP // 教授|きょうじゅ|Giáo sư|GIÁO THỤ // 授かる|さずかる|Được ban cho (con cái)|THỤ // 准教授|じゅんきょうじゅ|Phó giáo sư|CHUẨN GIÁO THỤ // 授受|じゅじゅ|Trao nhận|THỤ THỤ
+修,しゅう、しゅ,おさ・める、おさ・まる,TU,"tu sửa, tu nghiệp",修理|しゅうり|Sửa chữa|TU LÝ // 修正|しゅうせい|Sửa chữa|TU CHÍNH // 研修|けんしゅう|Đào tạo|NGHIÊN TU // 修了|しゅうりょう|Hoàn thành (khóa học)|TU LIỄU // 修復|しゅうふく|Tu sửa/Phục hồi|TU PHỤC
+術,じゅつ,すべ,THUẬT,kỹ thuật,美術館|びじゅつかん|Bảo tàng mỹ thuật|MỸ THUẬT QUÁN // 美術|びじゅつ|Mỹ thuật|MỸ THUẬT // 芸術|げいじゅつ|Nghệ thuật|NGHỆ THUẬT // 手術|しゅじゅつ|Phẫu thuật|THỦ THUẬT // 芸術家|げいじゅつか|Nghệ sĩ|NGHỆ THUẬT GIA
+述,じゅつ,の・べる,THUẬT,"nêu ra, thuật ra",述べる|のべる|Trình bày|THUẬT // 記述|きじゅつ|Viết/Mô tả|KÝ THUẬT // 陳述|ちんじゅつ|Thuật lại|TRẦN THUẬT // 叙述|じょじゅつ|Tường thuật/Mô tả|TỰ THUẬT
+準,じゅん,じゅん・じる、じゅん・ずる,CHUẨN,chuẩn bị,"準備|じゅんび|Chuẩn bị|CHUẨN BỊ // 基準|きじゅん|Tiêu chuẩn|CƠ CHUẨN // 標準|ひょうじゅん|Hạn mức, tiêu chuẩn|TIÊU CHUẨN // 高水準|こうすいじゅん|Tiêu chuẩn cao|CAO THỦY CHUẨN // 準決勝|じゅんけっしょう|Bán kết|CHUẨN QUYẾT THẮNG"
+序,じょ,つい・で、ついで,TỰ,"thứ tự, tựa đề",順序|じゅんじょ|Thứ tự|THUẬN TỰ // 秩序|ちつじょ|Trật tự|TRẬT TỰ // 序文|じょぶん|Lời mở đầu|TỰ VĂN
+招,しょう,まね・く,CHIÊU,"mời, vẫy","招待|しょうたい|Mời|CHIÊU ĐÃI // 招く|まねく|Mời, chiêu đãi, gây ra|CHIÊU // 招待状|しょうたいじょう|Thiệp mời|CHIÊU ĐÃI TRẠNG"
+証,しょう,あかし,CHỨNG,chứng minh,"暗証番号|あんしょうばんごう|Mật khẩu, mã PIN|ÁM CHỨNG PHIÊN HIỆU // 健康保険証|けんこうほけんしょう|Thẻ bảo hiểm y tế|KIỆN KHANG BẢO HIỂM CHỨNG // 保証書|ほしょうしょ|Giấy bảo hành|BẢO CHỨNG THƯ // 証明|しょうめい|Chứng minh|CHỨNG MINH // 保証|ほしょう|Bảo đảm|BẢO CHỨNG"
+象,しょう、ぞう,かたど・る,TƯỢNG,con voi,象|ぞう|Voi|TƯỢNG // 印象|いんしょう|Ấn tượng|ẤN TƯỢNG // 抽象的|ちゅうしょうてき|Trừu tượng|TRỪU TƯỢNG ĐÍCH // 対象|たいしょう|Đối tượng|ĐỐI TƯỢNG // 気象庁|きしょうちょう|Cục khí tượng|KHÍ TƯỢNG SẢNH
+賞,しょう,ほ・める,THƯỞNG,tán thưởng,"受賞|じゅしょう|Việc nhận giải thưởng|THỤ THƯỞNG // ノーベル賞|ノーベルしょう|Giải Nobel|THƯỞNG // 賞金|しょうきん|Tiền thưởng|THƯỞNG KIM // 賞味期限|しょうみきげん|Hạn sử dụng|THƯỞNG VỊ KÌ HẠN // 鑑賞|かんしょう|Thưởng thức, thưởng lãm|GIÁM THƯỞNG"
+常,じょう,つね、とこ-,THƯỜNG,bình thường,非常袋|ひじょうぶくろ|Túi khẩn cấp|PHI THƯỜNG ĐẠI // 非常時|ひじょうじ|Trường hợp khẩn cấp|PHI THƯỜNG THỜI // 非常口|ひじょうぐち|Cửa thoát hiểm|PHI THƯỜNG KHẨU // 非常|ひじょう|Khẩn cấp|PHI THƯỜNG // 日常|にちじょう|Hằng ngày|NHẬT THƯỜNG
+情,じょう、せい,なさ・け,TÌNH,tình cảm,"情報|じょうほう|Thông tin, tin tức|TÌNH BÁO // 表情|ひょうじょう|Diện mạo, biểu cảm|BIỂU TÌNH // 感情|かんじょう|Tình cảm, cảm xúc|CẢM TÌNH // 同情|どうじょう|Đồng cảm|ĐỒNG TÌNH // 事情|じじょう|Lí do, tình hình|SỰ TÌNH"
+条,じょう、ちょう、でき,えだ、すじ,ĐIỀU,điều kiện,条件|じょうけん|Điều kiện|ĐIỀU KIỆN // 条例|じょうれい|Điều lệ/Quy định|ĐIỀU LỆ // 悪条件|あくじょうけん|Điều kiện xấu|ÁC ĐIỀU KIỆN // 第五条|だいごじょう|Điều thứ 5|ĐỆ NGŨ ĐIỀU // 無条件|むじょうけん|Vô điều kiện|VÔ ĐIỀU KIỆN
+状,じょう,,TRẠNG,trạng thái,年賀状|ねんがじょう|Thiệp mừng năm mới|NIÊN HẠ TRẠNG // 症状|しょうじょう|Triệu chứng|CHỨNG TRẠNG // 状態|じょうたい|Trạng thái|TRẠNG THÁI // 状況|じょうきょう|Tình hình|TRẠNG HUỐNG // 現状|げんじょう|Tình trạng hiện tại|HIỆN TRẠNG
+織,しょく、しき,お・る、お・り、おり、-おり、-お・り,CHỨC,dệt vải,組織|そしき|Tổ chức|TỔ CHỨC // 織る|おる|Dệt|CHỨC
+職,しょく、そく,,CHỨC,chức vụ,就職|しゅうしょく|Xin việc|TỰU CHỨC // 退職|たいしょく|Nghỉ việc|THOÁI CHỨC // 職場|しょくば|Nơi làm việc|CHỨC TRƯỜNG // 殉職|じゅんしょく|Hy sinh khi làm nhiệm vụ|TUẪN CHỨC // 就職率|しゅうしょくりつ|Tỷ lệ có việc|TỰU CHỨC SUẤT
+制,せい,,CHẾ,chế độ,"制服|せいふく|Đồng phục|CHế PHỤC // 制作|せいさく|Chế tác (nghệ thuật)|CHế TÁC // 制限|せいげん|Giới hạn|CHế HẠN // 制度|せいど|Chế độ, hệ thống|CHế ĐỘ // 強制|きょうせい|Ép buộc|CƯỜNG CHế"
+勢,せい、ぜい,いきお・い、はずみ,THẾ,thế lực,"大勢|おおぜい|Nhiều người|ĐẠI THế // 勢い|いきおい|Đà, khí thế|THế // 姿勢|しせい|Tư thế, thái độ|TƯ THế // 形勢|けいせい|Tình thế|HÌNH THế // 大勢の～|おおぜいの～|Nhiều~ (dùng cho người)|ĐẠI THế"
+性,せい、しょう,さが,TÍNH,tính cách,"性格|せいかく|Tính cách|TÍNH CÁCH // 女性|じょせい|Nữ giới, phụ nữ|NỮ TÍNH // 男性|だんせい|Nam giới, đàn ông|NAM TÍNH // 性質|せいしつ|Tính chất, bản chất|TÍNH CHẤT // 個性|こせい|Tính cách, cá tính|CÁ TÍNH"
+政,せい、しょう,まつりごと、まん,CHÍNH,"chính sách, chính trị",政治|せいじ|Chính trị|CHÍNH TRỊ // 政治家|せいじか|Chính trị gia|CHÍNH TRỊ GIA // 政府|せいふ|Chính phủ|CHÍNH PHỦ // 政策|せいさく|Chính sách|CHÍNH SÁCH // 政党|せいとう|Đảng phái|CHÍNH ĐẢNG
+精,せい、しょう,しら・げる、くわ・しい,TINH,tinh luyện,"精神|せいしん|Tinh thần, tư tưởng|TINH THẦN // 精密|せいみつ|Chính xác|TINH MẬT // 精算|せいさん|Thanh toán|TINH TOÁN // 精一杯|せいいっぱい|Hết sức|TINH NHẤT BÔI // 精神的|せいしんてき|Về tinh thần|TINH THẦN ĐÍCH"
+製,せい,,CHẾ,"chế tạo, chế phẩm","製品|せいひん|Sản phẩm|CHế PHẨM // 製|せい|Sản xuất tại ~ (hậu tố)|CHế // 製作|せいさく|Chế tạo, làm|CHế TÁC // 製造|せいぞう|Sản xuất|CHế TẠO // 特製|とくせい|Đặc chế|ĐẶC CHế"
+税,ぜい,,THUẾ,tiền thuế,税金|ぜいきん|Thuế|THUẾ KIM // 税込|ぜいこみ|Có thuế|THUẾ NHẬP // 消費税|しょうひぜい|Thuế tiêu dùng|TIÊU PHÍ THUẾ // 租税|そぜい|Tô thuế|TÔ THUẾ // 免税|めんぜい|Miễn thuế|MIỄN THUẾ
+績,せき,,TÍCH,thành tích,成績|せいせき|Thành tích|THÀNH TÍCH // 業績|ぎょうせき|Thành tích kinh doanh|NGHIỆP TÍCH // 実績|じっせき|Thành tích thực tế|THỰC TÍCH // 紡績|ぼうせき|Dệt sợi|PHƯỞNG TÍCH
+責,せき,せ・める,TRÁCH,trách nhiệm,責任|せきにん|Trách nhiệm|TRÁCH NHIỆM // 責める|せめる|Chỉ trích|TRÁCH // 無責任|むせきにん|Vô trách nhiệm|VÔ TRÁCH NHIỆM // 叱責|しっせき|Khiển trách|SẤT TRÁCH // 責任感|せきにんかん|Tinh thần trách nhiệm|TRÁCH NHIỆM CẢM
+接,せつ、しょう,つ・ぐ,TIẾP,tiếp xúc,"直接|ちょくせつ|Trực tiếp|TRỰC TIẾP // 面接|めんせつ|Phỏng vấn|DIỆN TIẾP // 接ぐ|つぐ|Tiếp tục, kế tục, ghép|TIẾP // 密接|みっせつ|Mật thiết, chặt chẽ|MẬT TIẾP // 接触|せっしょく|Tiếp xúc, chạm|TIẾP XÚC"
+設,せつ,もう・ける,THIẾT,thiết lập,"設備|せつび|Trang thiết bị|THIẾT BỊ // 設計|せっけい|Thiết kế|THIẾT KẾ // 設置|せっち|Lắp đặt, thành lập|THIẾT TRÍ // 設定|せってい|Thiết lập, cài đặt|THIẾT ĐỊNH // 施設|しせつ|Cơ sở vật chất|THI THIẾT"
+絶,ぜつ,た・える、た・やす、た・つ,TUYỆT,cự tuyệt,"絶対|ぜったい|Chắc chắn, tuyệt đối|TUYỆT ĐỐI // 絶つ|たつ|Cắt, chấm dứt|TUYỆT // 途絶える|とだえる|Dừng, ngừng|ĐỒ TUYỆT // 絶望|ぜつぼう|Tuyệt vọng|TUYỆT VỌNG // 絶滅|ぜつめつ|Tuyệt chủng|TUYỆT DIỆT"
+祖,そ,,TỔ,tổ tiên,祖父|そふ|Ông (của mình)|TỔ PHỤ // 祖母|そぼ|Bà (của mình)|TỔ MẪU // 祖先|そせん|Tổ tiên|TỔ TIÊN // 先祖|せんぞ|Tổ tiên|TIÊN TỔ
+素,そ、す,もと,TỐ,"yếu tố, nguyên tố","素敵|すてき|Đẹp, hay|TỐ ĐỊCH // 素晴らしい|すばらしい|Tuyệt vời|TỐ TÌNH // 素直|すなお|Ngoan ngoãn, chân thành|TỐ TRỰC // 素質|そしつ|Tố chất, năng khiếu|TỐ CHẤT // 素朴|そぼく|Đơn giản, giản dị|TỐ PHÁC"
+総,そう,す・べて、すべ・て、ふさ,TỔNG,tổng hợp,総合|そうごう|Tổng hợp|TỔNG HỢP // 総数|そうすう|Tổng số|TỔNG SỐ // 総額|そうがく|Tổng số tiền|TỔNG NGẠCH // 総人口|そうじんこう|Tổng dân số|TỔNG NHÂN KHẨU // 総売上|そううりあげ|Tổng doanh thu|TỔNG MẠI THƯỢNG
+像,ぞう,,TƯỢNG,hình tượng,想像|そうぞう|Tưởng tượng|TƯỞNG TƯỢNG // 映像|えいぞう|Hình ảnh|ÁNH TƯỢNG // 銅像|どうぞう|Tượng đồng|ĐỒNG TƯỢNG // 肖像|しょうぞう|Chân dung|TIÊU TƯỢNG // 画像|がぞう|Hình ảnh|HỌA/ HOẠCH TƯỢNG
+増,ぞう,ま・す、ま・し、ふ・える、ふ・やす,TĂNG,tăng lên,"増す|ます|Tăng lên|TĂNG // 増加|ぞうか|Tăng lên|TĂNG GIA // 増殖|ぞうしょく|Sinh sôi/Tăng lên|TĂNG THỰC // 増大|ぞうだい|Tăng lên, phình to|TĂNG ĐẠI // 急増|きゅうぞう|Tăng đột biến|CẤP TĂNG"
+造,ぞう,つく・る、つく・り、-づく・り,TẠO,chế tạo,"製造|せいぞう|Sản xuất|CHế TẠO // 無造作|むぞうさ|Thản nhiên, vô tình|VÔ TẠO TÁC // 創造|そうぞう|Sáng tạo|SÁNG TẠO // 偽造|ぎぞう|Làm giả|NGỤY TẠO // 鋳造|ちゅうぞう|Đúc (kim loại)|CHÚ TẠO"
+則,そく,のっと・る,TẮC,quy tắc,"規則|きそく|Quy tắc, kỷ luật|QUY TẮC // 原則|げんそく|Nguyên tắc|NGUYÊN TẮC // 法則|ほうそく|Quy tắc|PHÁP TẮC // 反則|はんそく|Phạm luật|PHẢN TẮC // 不規則|ふきそく|Không quy tắc|BẤT QUY TẮC"
+測,そく,はか・る,TRẮC,đo lường,"測る|はかる|Đo (chiều dài, diện tích)|TRẮC // 観測|かんそく|Quan sát|QUAN TRẮC // 予測|よそく|Dự đoán|DỰ TRẮC // 推測|すいそく|Phỏng đoán|SUY TRẮC // 測定|そくてい|Đo lường|TRẮC ĐỊNH"
+属,ぞく、しょく,さかん、つく、やから,THUỘC,phụ thuộc,"付属|ふぞく|Đi kèm, phụ thuộc|PHÓ THUỘC // 属する|ぞくする|Thuộc về|THUỘC // 附属|ふぞく|Trực thuộc/Phụ thuộc|PHỤ THUỘC // 専属|せんぞく|Chuyên thuộc về|CHUYÊN THUỘC // 金属|きんぞく|Kim loại|KIM THUỘC"
+損,そん,そこ・なう、そこな・う,TỔN,tổn hại,"損|そん|Tổn thất|TỔN // 損害|そんがい|Thiệt hại|TỔN HẠI // 見損なう|みそこなう|Bỏ lỡ, đánh giá nhầm|KIẾN TỔN // 損得|そんとく|Lợi và hại|TỔN ĐẮC // 損失|そんしつ|Tổn thất|TỔN THẤT"
+態,たい,わざ・と,THÁI,trạng thái,"態度|たいど|Thái độ|THÁI ĐỘ // 状態|じょうたい|Trạng thái|TRẠNG THÁI // 事態|じたい|Tình hình|SỰ THÁI // 実態|じったい|Thực tế, thực trạng|THỰC THÁI // 生態系|せいたいけい|Hệ sinh thái|SINH THÁI HỆ"
+貸,たい,か・す、か・し-、かし-,THẢI,cho mượn,貸す|かす|Cho mượn|THẢI // 貸し出し|かしだし|Cho mượn|THẢI XUẤT // 賃貸|ちんたい|Cho thuê|NHẪM THẢI // 手を貸す|てをかす|Giúp đỡ|THỦ THẢI // 耳を貸す|みみをかす|Chịu lắng nghe|NHĨ THẢI
+団,だん、とん,かたまり、まる・い,ĐOÀN,đoàn thể,"布団|ふとん|Chăn, đệm|BỐ ĐOÀN // 団体|だんたい|Tập thể|ĐOÀN THỂ // 団らん|だんらん|Tụ họp gia đình|ĐOÀN // 応援団|おうえんだん|Đội cổ vũ|ỨNG VIỆN ĐOÀN // 集団|しゅうだん|Tập thể|TẬP ĐOÀN"
+断,だん,た・つ、ことわ・る、さだ・める,ĐOẠN,đoạn tuyệt,"断る|ことわる|Từ chối|ĐOẠN // 判断|はんだん|Phán đoán|PHÁN ĐOẠN // 中断|ちゅうだん|Gián đoạn|TRUNG ĐOẠN // 決断|けつだん|Quyết định|QUYẾT ĐOẠN // 油断|ゆだん|Bất cẩn, lơ là|DU ĐOẠN"
+築,ちく,きず・く,TRÚC,kiến trúc,建築|けんちく|Xây dựng|KIẾN TRúC // 築く|きずく|Xây dựng|TRúC // 新築|しんちく|Xây mới|TÂN TRúC
+貯,ちょ,た・める、たくわ・える,TRỮ,tích trữ,"貯金|ちょきん|Tiền tiết kiệm|TRỮ KIM // 貯める|ためる|Tiết kiệm|TRỮ // 貯水率|ちょすいりつ|Tỷ lệ trữ nước|TRỮ THỦY SUẤT // 貯蔵|ちょぞう|Lưu trữ|TRỮ TÀNG // 貯蓄|ちょちく|Tích trữ (tiền, tài sản)|TRỮ SÚC"
+張,ちょう,は・る、-は・り、-ば・り,TRƯƠNG,kéo dài,"出張|しゅっちょう|Chuyến công tác|XUẤT TRƯƠNG // 頑張る|がんばる|Cố gắng|NGOAN TRƯƠNG // 緊張|きんちょう|Lo lắng, căng thẳng|KHẨN TRƯƠNG // 張る|はる|Dán, căng ra|TRƯƠNG // 張り切る|はりきる|Hăng hái|TRƯƠNG THIẾT"
+停,てい,と・める、と・まる,ĐÌNH,dừng lại,"バス停|バスてい|Bến xe bus|ĐÌNH // 停電|ていでん|Mất điện|ĐÌNH ĐIỆN // 停止|ていし|Dừng lại, đình chỉ|ĐÌNH CHỈ // 停滞|ていたい|Kẹt, đình trệ|ĐÌNH TRỆ // 各駅停車|かくえきていしゃ|Tàu thường (dừng các ga)|CÁC DỊCH ĐÌNH XA"
+提,てい、ちょう、だい,さ・げる,ĐỀ,đề cử,"提案|ていあん|Đề xuất|ĐỀ ÁN // 提げる|さげる|Đeo, mang (cặp)|ĐỀ // 提出|ていしゅつ|Nộp|ĐỀ XUẤT // 提供|ていきょう|Cung cấp|ĐỀ CUNG // 再提出|さいていしゅつ|Nộp lại|TÁI ĐỀ XUẤT"
+程,てい,ほど、-ほど,TRÌNH,trình độ,"日程|にってい|Lịch trình|NHẬT TRÌNH // 程度|ていど|Mức độ, trình độ|TRÌNH ĐỘ // 過程|かてい|Quá trình|QUÁ TRÌNH // 課程|かてい|Khóa học/Chương trình|KHÓA TRÌNH"
+適,てき,かな・う,THÍCH,thích hợp,"適当|てきとう|Phù hợp/qua loa|THÍCH ĐƯƠNG // 適度|てきど|Vừa phải|THÍCH ĐỘ // 快適|かいてき|Thoải mái|KHOÁI THÍCH // 適する|てきする|Thích hợp|THÍCH // 適応|てきおう|Thích ứng, thích nghi|THÍCH ỨNG"
+統,とう,す・べる、ほび・る,THỐNG,truyền thống,"大統領|だいとうりょう|Tổng thống|ĐẠI THỐNG LÃNH // 統一|とういつ|Thống nhất|THỐNG NHẤT // 統計|とうけい|Thống kê|THỐNG KẾ // 統率|とうそつ|Sự lãnh đạo, dẫn đầu|THỐNG SUẤT // 統帥|とうすい|Thống soái/Chỉ huy|THỐNG SÚY"
+堂,どう,,ĐƯỜNG,thực đường,食堂|しょくどう|Nhà ăn|THỰC ĐƯỜNG // 国会議事堂|こっかいぎじどう|Tòa nhà quốc hội|QUỐC HỘI NGHỊ SỰ ĐƯỜNG // 講堂|こうどう|Giảng đường|GIẢNG ĐƯỜNG
+導,どう,みちび・く,ĐẠO,chỉ đạo,"導く|みちびく|Dẫn dắt|ĐẠO // 指導|しどう|Chỉ đạo, hướng dẫn|CHỈ ĐẠO // 導入|どうにゅう|Đưa vào|ĐẠO NHẬP // 誘導|ゆうどう|Dẫn đường/Dẫn dắt|DỤ ĐẠO"
+銅,どう,あかがね,ĐỒNG,chất đồng,銅|どう|Đồng|ĐỒNG // 銅像|どうぞう|Tượng đồng|ĐỒNG TƯỢNG
+得,とく,え・る、う・る,ĐẮC,đắc ý,"得意|とくい|Giỏi, tự hào, tự mãn|ĐẮC Ý // 得|とく|Lời, lợi|ĐẮC // 納得|なっとく|Đồng ý, thấu hiểu|NẠP ĐẮC // 所得|しょとく|Thu nhập|SỞ ĐẮC // 獲得|かくとく|Đạt được, giành được|HOẠCH ĐẮC"
+毒,どく,,ĐỘC,độc dược,"気の毒|きのどく|Tội nghiệp|KHÍ ĐỘC // 毒|どく|Độc, có hại|ĐỘC // 中毒|ちゅうどく|Ngộ độc/Nghiện|TRUNG ĐỘC // 毒舌|どくぜつ|Lời cay độc|ĐỘC THIỆT"
+独,どく、とく,ひと・り,ĐỘC,độc thân,"独身|どくしん|Độc thân|ĐỘC THÂN // 独立|どくりつ|Độc lập|ĐỘC LẬP // 独特|どくとく|Độc đáo|ĐỘC ĐẶC // 独占|どくせん|Độc quyền, độc chiếm|ĐỘC CHIẾM // 独り言|ひとりごと|Nói một mình|ĐỘC NGÔN"
+任,にん,まか・せる、まか・す,NHIỆM,trách nhiệm,責任|せきにん|Trách nhiệm|TRÁCH NHIỆM // 任せる|まかせる|Giao phó|NHIỆM // 赴任|ふにん|Nhận chức (ở nơi khác)|PHÓ NHIỆM // 担任|たんにん|Chủ nhiệm|ĐẢM NHIỆM // 無責任|むせきにん|Vô trách nhiệm|VÔ TRÁCH NHIỆM
+燃,ねん,も・える、も・やす、も・す,NHIÊN,nhiên liệu,燃える|もえる|Cháy|NHIÊN // 可燃ごみ|かねんごみ|Rác cháy được|KHẢ NHIÊN // 燃料|ねんりょう|Nhiên liệu|NHIÊN LIỆU
+能,のう,よ・く,NĂNG,năng lực,"可能|かのう|Khả thi, có thể|KHẢ NĂNG // 不可能|ふかのう|Không thể|BẤT KHẢ NĂNG // 才能|さいのう|Tài năng|TÀI NĂNG // 能力|のうりょく|Khả năng, năng lực|NĂNG LỰC // 能率|のうりつ|Năng suất, hiệu quả|NĂNG SUẤT"
+破,は,やぶ・る、やぶ・れる、わ・れる,PHÁ,xé rách,"破る|やぶる|Làm rách, phá vỡ|PHÁ // 破壊|はかい|Phá hủy, phá hoại|PHÁ HOẠI // 破棄|はき|Hủy, phá vỡ, xé|PHÁ KHÍ // 突破|とっぱ|Vượt qua, vượt quá|ĐỘT PHÁ // 破綻|はたん|Đổ vỡ/Phá sản|PHÁ TRÁN"
+判,はん、ばん,わか・る,PHÁN,phán đoán,"判子|はんこ|Con dấu|PHÁN TỬ // 判|はん|Con dấu|PHÁN // 審判|しんぱん|Trọng tài, phán quyết|THẨM PHÁN // 判断|はんだん|Phán đoán|PHÁN ĐOẠN // 評判|ひょうばん|Danh tiếng|BÌNH PHÁN"
+版,はん,,BẢN,xuất bản,"出版|しゅっぱん|Xuất bản|XUẤT BẢN // 出版社|しゅっぱんしゃ|Nhà xuất bản|XUẤT BẢN XÃ // 版画|はんが|Tranh khắc (gỗ, đá...)|BẢN HỌA/ HOẠCH"
+犯,はん、ぼん,おか・す,PHẠM,tội phạm,"犯人|はんにん|Thủ phạm, tội phạm|PHẠM NHÂN // 犯す|おかす|Vi phạm, xâm phạm|PHẠM // 犯罪|はんざい|Tội phạm|PHẠM TỘI // 防犯|ぼうはん|Chống tội phạm|PHÒNG PHẠM"
+比,ひ,くら・べる,TỶ,tỷ đối,比べる|くらべる|So sánh|TỶ // 対比|たいひ|Sự đối chiếu|ĐỐI TỶ // 比較|ひかく|So sánh|TỶ GIẢO // 比喩|ひゆ|Ẩn dụ/Ví von|TỶ DỤ // 比較的|ひかくてき|Tương đối|TỶ GIẢO ĐÍCH
+肥,ひ,こ・える、こえ、こ・やす,PHÌ,màu mỡ,口が肥える|くちがこえる|Sành ăn|KHẨU PHÌ // 目が肥える|めがこえる|Sành sỏi/Có mắt nhìn|MỤC PHÌ // 肥沃|ひよく|Phì nhiêu/Màu mỡ|PHÌ ỐC // 肥料|ひりょう|Phân bón|PHÌ LIỆU // 肥満|ひまん|Béo phì|PHÌ MÃN
+費,ひ,つい・やす、つい・える,PHÍ,tiêu phí,"消費|しょうひ|Tiêu dùng|TIÊU PHÍ // 費用|ひよう|Chi phí|PHÍ DỤNG // 経費|けいひ|Kinh phí|KINH PHÍ // 費やす|ついやす|Dùng, tiêu tốn|PHÍ // 出費|しゅっぴ|Chi phí, chi tiêu|XUẤT PHÍ"
+非,ひ,あら・ず,PHI,phi thường,是非|ぜひ|Sự đúng sai|THỊ PHI // 非常袋|ひじょうぶくろ|Túi khẩn cấp|PHI THƯỜNG ĐẠI // 非常時|ひじょうじ|Trường hợp khẩn cấp|PHI THƯỜNG THỜI // 非常口|ひじょうぐち|Cửa thoát hiểm|PHI THƯỜNG KHẨU // 非常|ひじょう|Khẩn cấp|PHI THƯỜNG
+備,び,そな・える、そな・わる、つぶさ・に,BỊ,chuẩn bị,"準備|じゅんび|Chuẩn bị|CHUẨN BỊ // 設備|せつび|Trang thiết bị|THIẾT BỊ // 備える|そなえる|Chuẩn bị, trang bị|BỊ // 予備|よび|Dự phòng, dự bị|DỰ BỊ // 備え付ける|そなえつける|Trang bị|BỊ PHÓ"
+評,ひょう,,BÌNH,bình luận,評価|ひょうか|Đánh giá|BÌNH GIÁ // 評判|ひょうばん|Danh tiếng|BÌNH PHÁN // 批評|ひひょう|Phê bình|PHÊ BÌNH // 風評|ふうひょう|Tin đồn (xấu)|PHONG BÌNH
+貧,ひん、びん,まず・しい,BẦN,nghèo đói,"貧しい|まずしい|Nghèo|BẦN // 貧弱|ひんじゃく|Nghèo nàn, kém|BẦN NHƯỢC // 貧乏|びんぼう|Nghèo|BẦN PHẠP // 貧血|ひんけつ|Thiếu máu|BẦN HUYẾT // 貧富|ひんぷ|Giàu nghèo|BẦN PHÚ"
+婦,ふ,よめ,PHỤ,phụ nữ,天婦羅|てんぷら|Tempura (đồ chiên)|THIÊN PHỤ LA // 夫婦|ふうふ|Vợ chồng|PHU PHỤ // 婦人服|ふじんふく|Quần áo nữ|PHỤ NHÂN PHỤC // 主婦|しゅふ|Vợ/Nội trợ|CHỦ PHỤ // 婦人|ふじん|Phụ nữ|PHỤ NHÂN
+布,ふ,ぬの,BỐ,vải,"布団|ふとん|Chăn, đệm|BỐ ĐOÀN // 財布|さいふ|Ví|TÀI BỐ // 配布|はいふ|Phát, phân phát|PHỐI BỐ // 分布|ぶんぷ|Phân bố|PHÂN BỐ // 昆布|こんぶ|Tảo bẹ (Kombu)|CÔN BỐ"
+武,ぶ、む,たけ、たけ・し,VŨ,vũ khí,武道|ぶどう|Võ đạo|VŨ ĐẠO // 武器|ぶき|Vũ khí|VŨ KHÍ // 武士|ぶし|Võ sĩ|VŨ SĨ
+復,ふく,また,PHỤC,phục hồi,復習|ふくしゅう|Sự ôn tập|PHỤC TẬP // 回復|かいふく|Phục hồi|HỒI PHỤC // 往復|おうふく|Khứ hồi|VÃNG PHỤC // 復興|ふっこう|Phục hưng/Khôi phục|PHỤC HƯNG // 修復|しゅうふく|Tu sửa/Phục hồi|TU PHỤC
+複,ふく,,PHỨC,phức tạp,複雑|ふくざつ|Phức tạp|PHỨC TẠP // 複数|ふくすう|Số nhiều|PHỨC SỐ
+仏,ぶつ、ふつ,ほとけ,PHẬT,phật giáo,大仏|だいぶつ|Tượng phật lớn|ĐẠI PHẬT // 仏教|ぶっきょう|Phật giáo|PHẬT GIÁO // 仏像|ぶつぞう|Tượng phật|PHẬT TƯỢNG
+粉,ふん,デシメートル、こ、こな,PHẤN,phấn hoa,花粉症|かふんしょう|Dị ứng phấn hoa|HOA PHẤN CHỨNG // 粉|こな|Bột|PHẤN // 花粉|かふん|Phấn hoa|HOA PHẤN // 小麦粉|こむぎこ|Bột mì|TIỂU MẠCH PHẤN // 粉砕|ふんさい|Nghiền nát|PHẤN TOÁI
+編,へん,あ・む、-あ・み,BIÊN,biên tập,"編む|あむ|Đan, bện|BIÊN // 短編|たんぺん|Truyện ngắn|ĐOẢN BIÊN // 編集|へんしゅう|Chỉnh sửa|BIÊN TẬP // 編集局|へんしゅうきょく|Ban biên tập, tòa soạn|BIÊN TẬP CỤC"
+弁,べん、へん,かんむり、わきま・える,BIỆN,biện luận,"弁当|べんとう|Cơm hộp|BIỆN ĐƯƠNG // お弁当|おべんとう|Cơm hộp|BIỆN ĐƯƠNG // 弁護士|べんごし|Luật sư|BIỆN HỘ SĨ // 弁償|べんしょう|Bồi thường|BIỆN THƯỜNG // 弁解|べんかい|Ra lý lẽ, bào chữa|BIỆN GIẢI"
+保,ほ、ほう,たも・つ,BẢO,bảo đảm,"健康保険証|けんこうほけんしょう|Thẻ bảo hiểm y tế|KIỆN KHANG BẢO HIỂM CHỨNG // 保証書|ほしょうしょ|Giấy bảo hành|BẢO CHỨNG THƯ // 保存|ほぞん|Bảo quản, lưu (file)|BẢO TỒN // 保護|ほご|Bảo tồn, bảo vệ, bảo hộ|BẢO HỘ // 保険|ほけん|Bảo hiểm|BẢO HIỂM"
+墓,ぼ,はか,MỘ,mộ phần,墓|はか|Mộ|MỘ // 墓地|ぼち|Nghĩa trang|MỘ ĐỊA
+報,ほう,むく・いる,BÁO,báo cáo,"天気予報|てんきよほう|Dự báo thời tiết|THIÊN KHÍ DỰ BÁO // 情報|じょうほう|Thông tin, tin tức|TÌNH BÁO // 報告|ほうこく|Báo cáo|BÁO CÁO // 報道|ほうどう|Thông báo, báo cáo|BÁO ĐẠO // 報酬|ほうしゅう|Sự trả công, thù lao|BÁO THÙ"
+豊,ほう、ぶ,ゆた・か、とよ,PHONG,phong phú,"豊か|ゆたか|Giàu có, phong phú|PHONG // 豊作|ほうさく|Mùa màng bội thu|PHONG TÁC // 豊富|ほうふ|Phong phú, dồi dào|PHONG PHÚ"
+暴,ぼう、ばく,あば・く、あば・れる,BẠO,bạo lộ,"暴れる|あばれる|Nổi khùng, làm loạn lên|BẠO // 乱暴|らんぼう|Thô bạo|LOẠN BẠO // 暴力|ぼうりょく|Bạo lực|BẠO LỰC // 暴動|ぼうどう|Bạo động|BẠO ĐỘNG // 暴風雨|ぼうふうう|Mưa bão|BẠO PHONG VŨ"
+貿,ぼう,,MẬU,mậu dịch,貿易|ぼうえき|Thương mại|MẬU DỊCH
+防,ぼう,ふせ・ぐ,PHÒNG,phòng chống,予防|よぼう|Đề phòng|DỰ PHÒNG // 防ぐ|ふせぐ|Phòng tránh|PHÒNG // 防犯|ぼうはん|Chống tội phạm|PHÒNG PHẠM // 防止|ぼうし|Phòng chống|PHÒNG CHỈ // 消防車|しょうぼうしゃ|Xe cứu hỏa|TIÊU PHÒNG XA
+脈,みゃく,すじ,MẠCH,huyết mạch,文脈|ぶんみゃく|Văn cảnh/Mạch văn|VĂN MẠCH // 山脈|さんみゃく|Dãy núi|SƠN MẠCH
+務,む,つと・める,VỤ,sự vụ,"事務所|じむしょ|Văn phòng|SỰ VỤ SỞ // 務まる|つとまる|Đảm nhiệm, gánh vác|VỤ // 義務|ぎむ|Nghĩa vụ|NGHĨA VỤ // 勤務|きんむ|Công tác, làm việc|CẦN VỤ // 事務|じむ|Việc văn phòng|SỰ VỤ"
+夢,む、ぼう,ゆめ、ゆめ・みる、くら・い,MỘNG,giấc mơ,"夢|ゆめ|Giấc mơ, ước mơ|MỘNG // 夢を見る|ゆめをみる|Mơ|MỘNG KIẾN // 夢中|むちゅう|Say sưa, miệt mài|MỘNG TRUNG // 無我夢中|むがむちゅう|Say sưa/Quên mình|VÔ NGÃ MỘNG TRUNG // 悪夢|あくむ|Ác mộng|ÁC MỘNG"
+迷,めい,まよ・う,MÊ,"lạc, mê cung","迷惑|めいわく|Làm phiền, quấy rầy|MÊ HOẶC // 迷う|まよう|Lạc đường, lúng túng|MÊ // 迷子|まいご|Trẻ lạc|MÊ TỬ // 迷信|めいしん|Mê tín|MÊ TÍN"
+綿,めん,わた,MIÊN,bông vải,綿|めん|Bông/Cotton|MIÊN // 木綿|もめん|Vải bông/Cotton|MỘC MIÊN
+輸,ゆ、しゅ,,THÂU,nhập khẩu,輸出|ゆしゅつ|Việc xuất khẩu|THÂU XUẤT // 輸入|ゆにゅう|Việc nhập khẩu|THÂU NHẬP // 輸送|ゆそう|Vận chuyển|THÂU TỐNG // 輸入車|ゆにゅうしゃ|Xe nhập khẩu|THÂU NHẬP XA // 輸出量|ゆしゅつりょう|Sản lượng xuất khẩu|THÂU XUẤT LƯỢNG
+余,よ,あま・る、あま・り、あま・す,DƯ,dư thừa,"余る|あまる|Dư, thừa|DƯ // 余暇|よか|Thời gian rảnh|DƯ HẠ // 余裕|よゆう|Khoản dư, rảnh rỗi|DƯ DỤ // 余計|よけい|Dư thừa, không cần thiết|DƯ KẾ // 余分|よぶん|Dư thừa, thừa|DƯ PHÂN"
+容,よう,い・れる,DUNG,nội dung,"美容院|びよういん|Thẩm mĩ viện|MỸ DUNG VIỆN // 内容|ないよう|Nội dung|NỘI DUNG // 包容力|ほうようりょく|Tính bao dung|BAO DUNG LỰC // 許容|きょよう|Cho phép, chấp nhận|HỨA DUNG // 容器|ようき|Đồ đựng, vật chứa|DUNG KHÍ"
+率,そつ、りつ、しゅつ,ひき・いる,SUẤT,năng suất,"率直|そっちょく|Thẳng thắn, thành thật|SUẤT TRỰC // 能率|のうりつ|Năng suất, hiệu quả|NĂNG SUẤT // 軽率|けいそつ|Thiếu suy nghĩ, hấp tấp|KHINH SUẤT // 統率|とうそつ|Sự lãnh đạo, dẫn đầu|THỐNG SUẤT // 効率的|こうりつてき|Hiệu quả|HIỆU SUẤT ĐÍCH"
+略,りゃく,ほぼ、はぶ・く、おか・す,LƯỢC,sơ lược,"省略|しょうりゃく|Lược bỏ|TỈNH LƯỢC // 略す|りゃくす|Lược bỏ|LƯỢC // 簡略|かんりゃく|Giản lược, ngắn gọn|GIẢN LƯỢC // 略奪|りゃくだつ|Cướp bóc|LƯỢC ĐOẠT"
+留,りゅう、る,と・める、と・まる、とど・める,LƯU,"lưu lại, lưu trú",留学生|りゅうがくせい|Du học sinh|LƯU HỌC SINH // 留学|りゅうがく|Việc du học|LƯU HỌC // 留守|るす|Sự vắng nhà|LƯU THỦ // 書き留める|かきとめる|Ghi lại|THƯ LƯU // 保留|ほりゅう|Bảo lưu/Hoãn|BẢO LƯU
+領,りょう,えり,LÃNH,lãnh đạo,"大統領|だいとうりょう|Tổng thống|ĐẠI THỐNG LÃNH // 領収書|りょうしゅうしょ|Biên lai (đã thu tiền)|LÃNH THU THƯ // 要領|ようりょう|Điểm quan trọng, mấu chốt|YẾU LÃNH // 領土|りょうど|Lãnh thổ|LÃNH THỔ // 占領|せんりょう|Chiếm lĩnh|CHIẾM LÃNH"
+歴,れき、れっき,,LỊCH,lý lịch,歴史|れきし|Lịch sử|LỊCH SỬ // 経歴|けいれき|Lí lịch|KINH LỊCH // 履歴|りれき|Lý lịch|LÍ LỊCH // 履歴書|りれきしょ|Sơ yếu lý lịch|LÍ LỊCH THƯ // 歴然と|れきぜんと|Hiển nhiên/Rõ rệt|LỊCH NHIÊN
+異,い,こと、こと・なる、け,DỊ,khác thường,異常|いじょう|Bất thường|DỊ THƯỜNG // 異なる|ことなる|Khác nhau|DỊ // 驚異|きょうい|Điều kỳ diệu|KINH DỊ // 異性|いせい|Khác giới|DỊ TÍNH // 異国|いこく|Nước lạ/Xứ người|DỊ QUỐC
+胃,い,,VỊ,dạ dày,胃|い|Dạ dày|VỊ // 胃腸|いちょう|Dạ dày và ruột|VỊ TRƯỜNG
+遺,い、ゆい,のこ・す,DI,di chúc,"世界遺産|せかいいさん|Di sản thế giới|THế GIỚI DI SẢN // 遺伝|いでん|Di truyền|DI TRUYỀN // 遺産|いさん|Di sản, tài sản để lại|DI SẢN // 遺憾|いかん|Đáng tiếc|DI HÁM // 遺言|ゆいごん|Di chúc|DI NGÔN"
+域,いき,,VỰC,khu vực,地域|ちいき|Khu vực|ĐỊA VỰC // 区域|くいき|Khu vực|KHU VỰC
+宇,う,,VŨ,vũ trụ,宇宙|うちゅう|Vũ trụ|VŨ TRỤ // 宇宙船|うちゅうせん|Tàu vũ trụ|VŨ TRỤ THUYỀN // 宇宙飛行士|うちゅうひこうし|Nhà du hành vũ trụ|VŨ TRỤ PHI HÀNH SĨ
+映,えい,うつ・る、うつ・す、は・える、-ば・え,ÁNH,phản ánh,"映画|えいが|Phim, điện ảnh|ÁNH HỌA/ HOẠCH // 映画館|えいがかん|Rạp chiếu phim|ÁNH HỌA/ HOẠCH QUÁN // 映像|えいぞう|Hình ảnh|ÁNH TƯỢNG // 映る|うつる|Phản chiếu|ÁNH // 反映|はんえい|Phản ánh|PHẢN ÁNH"
+延,えん,の・びる、の・べる、の・べ、の・ばす,DUYÊN,kéo dài,延べ|のべ|Tổng|DUYÊN // 延期|えんき|Trì hoãn|DUYÊN KÌ // 延長|えんちょう|Gia hạn|DUYÊN TRƯỜNG // 引き延ばす|ひきのばす|Trì hoãn|DẪN DUYÊN // 延々|えんえん|Mãi không dứt/Lê thê|DUYÊN
+沿,えん,そ・う、-ぞ・い,DUYÊN,dọc theo,沿線|えんせん|Dọc tuyến đường|DUYÊN TUYẾN // 線路沿い|せんろぞい|Dọc đường ray|TUYẾN LỘ DUYÊN
+恩,おん,,ÂN,ân nhân,恩師|おんし|Ân sư/Thầy dạy cũ|ÂN SƯ // 恩|おん|Ơn nghĩa|ÂN // 恩恵|おんけい|Ân huệ|ÂN HUỆ
+我,が,われ、わ、わ・が-、わが-,NGÃ,bản ngã,"怪我|けが|Vết thương|QUÁI NGÃ // 我慢|がまん|Chịu đựng|NGÃ MẠN // 我慢強い|がまんづよい|Kiên trì, nhẫn nại|NGÃ MẠN CƯỜNG // 我|われ|Ta/Bản thân|NGÃ // 我が家|わがや|Nhà tôi/Gia đình tôi|NGÃ GIA"
+灰,かい,はい,HÔI,tro,"灰|はい|Tàn, tro|HÔI // 灰色|はいいろ|Màu xám|HÔI SẮC // 灰皿|はいざら|Gạt tàn|HÔI MÃNH"
+拡,かく、こう,ひろ・がる、ひろ・げる、ひろ・める,KHUẾCH,khuếch tán,"拡大|かくだい|Mở rộng|KHUẾCH ĐẠI // 拡充|かくじゅう|Mở rộng, tăng cường|KHUẾCH SUNG // 拡張|かくちょう|Mở rộng|KHUẾCH TRƯƠNG"
+閣,かく,,CÁC,nội các,内閣|ないかく|Nội các|NỘI CÁC
+革,かく,かわ,CÁCH,cải cách,革新|かくしん|Cải cách|CÁCH TÂN // 革命|かくめい|Cách mạng|CÁCH MỆNH // 革靴|かわぐつ|Giày da|CÁCH NGOA // 革|かわ|Da (động vật đã thuộc)|CÁCH // 改革|かいかく|Cải cách|CẢI CÁCH
+割,かつ,わ・る、わり、わ・り、わ・れる、さ・く,CÁT,"đập, phân chia","割る|わる|Làm vỡ, chia|CÁT // 割引|わりびき|Giảm giá|CÁT DẪN // 割合|わりあい|Tỉ lệ|CÁT HỢP // 役割|やくわり|Vai trò, phận sự|DỊCH CÁT // 割り当てる|わりあてる|Phân chia|CÁT ĐƯƠNG"
+株,しゅ,かぶ,CHU,gốc cây,株|かぶ|Cổ phiếu|CHU // 株式会社|かぶしきがいしゃ|Công ty cổ phần|CHU THỨC HỘI XÃ
+巻,かん、けん,ま・く、まき、ま・き,QUYỂN,quyển sách,"巻く|まく|Quấn, bọc|QUYỂN // 取り巻く|とりまく|Bao quanh|THỦ QUYỂN // 竜巻|たつまき|Vòi rồng/Lốc xoáy|LONG QUYỂN // 巻尺|まきじゃく|Thước dây|QUYỂN XÍCH // 鉢巻|はちまき|Băng quấn đầu|BÁT QUYỂN"
+干,かん,ほ・す、ほ・し-、-ぼ・し、ひ・る,CAN,khô,"若干|じゃっかん|Một chút, ít nhiều|NHƯỢC CAN // 物干し|ものほし|Chỗ phơi đồ|VẬT CAN // 干す|ほす|Phơi|CAN // 干物|ひもの|Đồ khô (cá khô)|CAN VẬT"
+看,かん,み・る,KHÁN,"trông coi, giữ gìn",看病|かんびょう|Chăm bệnh|KHÁN BỆNH // 看護|かんご|Chăm sóc (bệnh nhân)|KHÁN HỘ // 看護師|かんごし|Y tá|KHÁN HỘ SƯ // 看板|かんばん|Biển hiệu|KHÁN BẢN
+簡,かん、けん,えら・ぶ、ふだ,GIẢN,đơn giản,"簡単|かんたん|Đơn giản, dễ|GIẢN ĐƠN // 簡潔|かんけつ|Ngắn gọn|GIẢN KHIẾT // 簡略|かんりゃく|Giản lược, ngắn gọn|GIẢN LƯỢC"
+危,き,あぶ・ない、あや・うい、あや・ぶむ,NGUY,nguy hiểm,危ない|あぶない|Nguy hiểm|NGUY // 危険|きけん|Nguy hiểm|NGUY HIỂM // 危機|きき|Nguy cơ|NGUY CƠ // 危篤|きとく|Hấp hối/Nguy kịch|NGUY ĐỐC // 危惧|きぐ|Sợ hãi/Lo âu|NGUY CỤ
+揮,き,ふる・う,HUY,chỉ huy,発揮|はっき|Phát huy|PHÁT HUY // 指揮|しき|Chỉ huy|CHỈ HUY
+机,き,つくえ,KỶ,cái bàn,机|つくえ|Bàn|KỶ
+貴,き,たっと・い、とうと・い,QUÝ,quý tộc,貴方|あなた|Bạn|QUÝ PHƯƠNG // 貴重|きちょう|Quý giá|QUÝ TRỌNG // 貴社|きしゃ|Quý công ty|QUÝ XÃ // 貴校|きこう|Quý trường|QUÝ HIỆU // 貴族|きぞく|Quý tộc|QUÝ TỘC
+疑,ぎ,うたが・う,NGHI,nghi vấn,"疑う|うたがう|Nghi ngờ|NGHI // 疑問|ぎもん|Thắc mắc|NGHI VẤN // 疑惑|ぎわく|Sự nghi ngờ, sự nghi hoặc|NGHI HOẶC // 目を疑う|めをうたがう|Không tin vào mắt|MỤC NGHI // 耳を疑う|みみをうたがう|Không tin vào tai|NHĨ NGHI"
+吸,きゅう,す・う,HẤP,"hấp thụ, hô hấp",吸う|すう|Hút [thuốc lá]|HẤP // 吸収|きゅうしゅう|Hấp thụ|HẤP THU // 呼吸|こきゅう|Hô hấp|HÔ HẤP // 阿吽の呼吸|あうんのこきゅう|Sự phối hợp ăn ý|A HÔ HẤP
+供,きょう、く、くう、ぐ,そな・える、とも、-ども,CUNG,cung cấp,子供|こども|Con cái|TỬ CUNG // 子供達|こどもたち|Bọn trẻ|TỬ CUNG ĐẠT // 供給|きょうきゅう|Cung cấp|CUNG CẤP // 子供の日|こどものひ|Ngày thiếu nhi|TỬ CUNG NHẬT // 提供|ていきょう|Cung cấp|ĐỀ CUNG
+胸,きょう,むね、むな-,HUNG,ngực,胸が痛む|むねがいたむ|Đau lòng|HUNG THỐNG // 胸襟|きょうきん|Tấm lòng/Tâm can|HUNG KHÂM // 胸|むね|Ngực/Lồng ngực|HUNG
+郷,きょう、ごう,さと,HƯƠNG,quê hương,故郷|こきょう|Quê hương|CỐ HƯƠNG // 郷愁|きょうしゅう|Nỗi nhớ quê|HƯƠNG SẦU
+勤,きん、ごん,つと・める、-づと・め、つと・まる,CẦN,cần cù,転勤|てんきん|Chuyển công tác|CHUYỂN CẦN // 勤める|つとめる|Làm việc|CẦN // 通勤|つうきん|Đi làm (sự di chuyển)|THÔNG CẦN // 出勤|しゅっきん|Đi làm|XUẤT CẦN // 勤勉|きんべん|Chăm chỉ|CẦN MIỄN
+筋,きん,すじ,CÂN,bắp thịt,筋肉|きんにく|Cơ bắp|CÂN NHỤC // 一筋|ひとすじ|Một lòng một dạ|NHẤT CÂN // 腹筋|ふっきん|Cơ bụng|PHÚC CÂN // 心筋梗塞|しんきんこうそく|Nhồi máu cơ tim|TÂM CÂN NGẠNH TẮC
+敬,けい、きょう,うやま・う,KÍNH,tôn kính,尊敬|そんけい|Kính trọng|TÔN KÍNH // 敬う|うやまう|Tôn kính|KÍNH // 敬老の日|けいろうのひ|Ngày kính lão|KÍNH LÃO NHẬT // 敬意|けいい|Sự tôn trọng|KÍNH Ý // 畏敬|いけい|Kính sợ/Nể phục|ÚY KÍNH
+系,けい,,HỆ,hệ thống,文系|ぶんけい|Khối Xã hội|VĂN HỆ // 理系|りけい|Khối Tự nhiên|LÝ HỆ // 家系|かけい|Dòng dõi/Gia phả|GIA HỆ // 日系企業|にっけいきぎょう|Doanh nghiệp Nhật Bản|NHẬT HỆ XÍ NGHIỆP // 生態系|せいたいけい|Hệ sinh thái|SINH THÁI HỆ
+警,けい,いまし・める,CẢNH,cảnh sát,"警察|けいさつ|Cảnh sát|CẢNH SÁT // 警官|けいかん|Cảnh sát|CẢNH QUAN // 警戒|けいかい|Cảnh giác|CẢNH GIỚI // 警備|けいび|Canh gác, bảo vệ|CẢNH BỊ // 警報|けいほう|Cảnh báo|CẢNH BÁO"
+劇,げき,,KỊCH,vở kịch,演劇|えんげき|Diễn kịch|DIỄN KỊCH // 劇場|げきじょう|Nhà hát|KỊCH TRƯỜNG // 悲劇|ひげき|Bi kịch|BI KỊCH // 劇的|げきてき|Kịch tính|KỊCH ĐÍCH
+激,げき,はげ・しい,KHÍCH / KÍCH,cảm kích,"激しい|はげしい|Mãnh liệt|KHÍCH/ KÍCH // 感激|かんげき|Cảm kích, cảm động|CẢM KHÍCH/ KÍCH // 刺激|しげき|Kích thích|THÍCH KHÍCH/ KÍCH // 急激|きゅうげき|Đột ngột|CẤP KHÍCH/ KÍCH // 激励|げきれい|Khuyến khích, động viên|KHÍCH/ KÍCH LỆ"
+穴,けつ,あな,HUYỆT,cái hố,穴|あな|Lỗ|HUYỆT // 穴場|あなば|Chỗ hay ít người biết|HUYỆT TRƯỜNG
+券,けん,,KHOÁN,chứng khoán,券|けん|Vé|KHOÁN // 定期券|ていきけん|Vé tháng|ĐỊNH KÌ KHOÁN // 乗車券|じょうしゃけん|Vé xe|THỪA XA KHOÁN // 入場券|にゅうじょうけん|Vé vào cửa|NHẬP TRƯỜNG KHOÁN // 割引券|わりびきけん|Phiếu giảm giá|CÁT DẪN KHOÁN
+憲,けん,,HIẾN,hiến pháp,憲法|けんぽう|Hiến pháp|HIẾN PHÁP
+権,けん、ごん,おもり、かり、はか・る,QUYỀN,quyền lợi,"権利|けんり|Quyền lợi|QUYỀN LỢI // 権力|けんりょく|Quyền lực|QUYỀN LỰC // 権威|けんい|Quyền uy, quyền hành|QUYỀN UY // 棄権|きけん|Bỏ phiếu trắng/Bỏ cuộc|KHÍ QUYỀN // 決定権|けっていけん|Quyền quyết định|QUYẾT ĐỊNH QUYỀN"
+絹,けん,きぬ,QUYÊN,lụa,絹|きぬ|Lụa|QUYÊN
+厳,げん、ごん,おごそ・か、きび・しい,NGHIÊM,nghiêm khắc,"厳か|おごそか|Trang trọng, uy nghiêm|NGHIÊM // 厳重|げんじゅう|Nghiêm ngặt|NGHIÊM TRỌNG // 厳粛|げんしゅく|Nghiêm trang/Trang trọng|NGHIÊM TÚC // 荘厳|そうごん|Trang nghiêm/Uy nghi|TRANG NGHIÊM"
+源,げん,みなもと,NGUYÊN,nguyên thủy,"電源|でんげん|Nguồn điện, công tắc điện|ĐIỆN NGUYÊN // 資源|しげん|Tài nguyên|TƯ NGUYÊN // 起源|きげん|Nguồn gốc|KHỞI NGUYÊN // 震源地|しんげんち|Tâm chấn|CHẤN NGUYÊN ĐỊA"
+呼,こ,よ・ぶ,HÔ,hô hấp,"呼ぶ|よぶ|Gọi|HÔ // 呼び出す|よびだす|Gọi đến, triệu hồi|HÔ XUẤT // 呼び止める|よびとめる|Gọi lại|HÔ CHỈ // 呼吸|こきゅう|Hô hấp|HÔ HẤP // 呼び捨て|よびすて|Gọi trống không (tên)|HÔ XẢ"
+己,こ、き,おのれ、つちのと、な,KỶ,bản thân,"利己的|りこてき|Ích kỉ, vị kỉ|LỢI KỶ ĐÍCH // 自己紹介|じこしょうかい|Tự giới thiệu|TỰ KỶ THIỆU GIỚI // 自己|じこ|Bản thân/Tự mình|TỰ KỶ"
+誤,ご,あやま・る、-あやま・る,NGỘ,ngộ nhận,"誤解|ごかい|Hiểu lầm|NGỘ GIẢI // 誤る|あやまる|Mắc lỗi, nhầm|NGỘ // 試行錯誤|しこうさくご|Thử sai/Mò mẫm|THÍ HÀNH THÁC NGỘ"
+后,こう、ご,きさき,HẬU,hoàng hậu,皇后|こうごう|Hoàng hậu|HOÀNG HẬU // 皇太后|こうたいごう|Hoàng thái hậu|HOÀNG THÁI HẬU
+孝,こう、きょう,,HIẾU,hiếu thảo,親孝行|おやこうこう|Hiếu thảo|THÂN HIẾU HÀNH
+皇,こう、おう,,HOÀNG,hoàng đế,皇后|こうごう|Hoàng hậu|HOÀNG HẬU // 皇太后|こうたいごう|Hoàng thái hậu|HOÀNG THÁI HẬU // 天皇|てんのう|Thiên hoàng|THIÊN HOÀNG // 皇居|こうきょ|Hoàng cung|HOÀNG CƯ // 皇帝|こうてい|Hoàng đế|HOÀNG ĐẾ
+紅,こう、く,べに、くれない、あか・い,HỒNG,màu đỏ,紅茶|こうちゃ|Trà đen|HỒNG TRÀ // 紅葉|もみじ|Lá đỏ|HỒNG DIỆP // 口紅|くちべに|Son môi|KHẨU HỒNG // 紅葉狩り|もみじがり|Ngắm lá đỏ|HỒNG DIỆP THÚ
+鋼,こう,はがね,CƯƠNG,thép,鉄鋼|てっこう|Sắt thép|THIẾT CƯƠNG
+降,こう、ご,お・りる、お・ろす、ふ・る、ふ・り,GIÁNG,"rơi, xuống xe","降りる|おりる|Xuống [xe, tàu]|GIÁNG // 飛び降りる|とびおりる|Nhảy xuống|PHI GIÁNG // 以降|いこう|Sau đó/Từ sau|DĨ GIÁNG // 降水量|こうすいりょう|Lượng mưa|GIÁNG THỦY LƯỢNG // 下降|かこう|Giảm xuống|HẠ GIÁNG"
+刻,こく,きざ・む、きざ・み,KHẮC,điêu khắc,"時刻表|じこくひょう|Bảng giờ tàu|THỜI KHẮC BIỂU // 彫刻|ちょうこく|Điêu khắc|ĐIÊU KHẮC // 遅刻|ちこく|Đến muộn|TRÌ KHẮC // 刻む|きざむ|Thái, khắc, ghi nhớ|KHẮC // 深刻|しんこく|Nghiêm trọng|THÂM KHẮC"
+穀,こく,,CỐC,ngũ cốc,穀物|こくもつ|Ngũ cốc|CỐC VẬT
+骨,こつ,ほね,CỐT,xương,"露骨|ろこつ|Thẳng thắn, rõ ràng|LỘ CỐT // 骨折|こっせつ|Gãy xương|CỐT CHIẾT // 骨髄|こつずい|Tủy xương|CỐT TỦY // 頭蓋骨|ずがいこつ|Hộp sọ|ĐẦU CÁI CỐT // 背骨|せぼね|Xương sống|BỐI CỐT"
+困,こん,こま・る,KHỐN,khó khăn,困る|こまる|Khó khăn|KHỐN // 困り切る|こまりきる|Khốn đốn|KHỐN THIẾT // 困難|こんなん|Khó khăn|KHỐN NAN // 困窮|こんきゅう|Khốn cùng/Túng quẫn|KHỐN CÙNG
+砂,さ、しゃ,すな,SA,cát,砂糖|さとう|Đường|SA ĐƯỜNG // 砂|すな|Cát|SA // 砂漠|さばく|Sa mạc|SA MẠC // 土砂|どしゃ|Đất đá|THỔ SA // 砂浜|すなはま|Bãi cát|SA TÂN
+座,ざ,すわ・る,TỌA,ngồi,座る|すわる|Ngồi|TỌA // 牡牛座|おうしざ|Sao Kim Ngưu|NGƯU TỌA // 即座に|そくざに|Ngay lập tức|TỨC TỌA // 口座|こうざ|Tài khoản|KHẨU TỌA // 座席|ざせき|Chỗ ngồi|TỌA TỊCH
+済,さい、せい,す・む、-ず・み、-ずみ、す・まない,TẾ,kinh tế,"経済|けいざい|Kinh tế|KINH Tế // 済む|すむ|Kết thúc, xong|Tế // 返済|へんさい|Trả nợ|PHẢN Tế // 気が済む|きがすむ|Thỏa lòng/An tâm|KHÍ Tế // 経済通|けいざいつう|Người am hiểu kinh tế|KINH Tế THÔNG"
+裁,さい,た・つ、さば・く,TÀI,"trọng tài, phán xét","体裁|ていさい|Thể diện, tác phong|THỂ TÀI // 裁判|さいばん|Xét xử|TÀI PHÁN // 裁く|さばく|Xét xử/Định đoạt|TÀI // 裁縫|さいほう|Khâu vá|TÀI PHÙNG"
+策,さく,,SÁCH,sách lược,"対策|たいさく|Biện pháp, đối sách|ĐỐI SÁCH // 政策|せいさく|Chính sách|CHÍNH SÁCH"
+冊,さつ、さく,ふみ,SÁCH,quyển sách,"冊|さつ|Quyển, cuốn (đếm sách)|SÁCH // 冊数|さっすう|Số cuốn|SÁCH SỐ // 冊|さつ|Cuốn/Quyển (đơn vị đếm)|SÁCH"
+蚕,さん、てん,かいこ、こ,TÀM,con tằm,蚕|かいこ|Con tằm|TÀM
+姿,し,すがた,TƯ,tư thế,"姿|すがた|Tư thế, dáng, điệu bộ|TƯ // 姿勢|しせい|Tư thế, thái độ|TƯ THế // 容姿|ようし|Ngoại hình|DUNG TƯ"
+私,し,わたくし、わたし,TƯ,riêng tư,"私|わたし|Tôi|TƯ // 私達|わたしたち|Chúng tôi, chúng ta|TƯ ĐẠT // 私鉄|してつ|Đường sắt tư nhân|TƯ THIẾT // 私立|しりつ|Tư thục|TƯ LẬP // 公私|こうし|Công tư|CÔNG TƯ"
+至,し,いた・る,CHÍ,đến,"至急|しきゅう|Khẩn cấp, gấp|CHÍ CẤP // 至る|いたる|Đi đến|CHÍ"
+視,し,み・る,THỊ,thị sát,"無視|むし|Phớt lờ, xem thường|VÔ THỊ // 重視|じゅうし|Coi trọng, chú trọng|TRỌNG THỊ // 視線|しせん|Ánh nhìn|THỊ TUYẾN // 視野|しや|Tầm nhìn|THỊ DÃ // 視点|してん|Tầm nhìn, quan điểm|THỊ ĐIỂM"
+詞,し,ことば,TỪ,từ ngữ,歌詞|かし|Lời bài hát|CA TỪ // 動詞|どうし|Động từ|ĐỘNG TỪ // 名詞|めいし|Danh từ|DANH TỪ // 助詞|じょし|Trợ từ|TRỢ TỪ
+誌,し,,CHÍ,tạp chí,雑誌|ざっし|Tạp chí|TẠP CHÍ // 週刊誌|しゅうかんし|Tạp chí tuần|CHU SAN CHÍ // 月刊誌|げっかんし|Tạp chí hàng tháng|NGUYỆT SAN CHÍ
+磁,じ,,TỪ,từ trường,磁石|じしゃく|Nam châm|TỪ THẠCH
+射,しゃ,い・る、さ・す、う・つ,XẠ,bắn,注射|ちゅうしゃ|Tiêm|CHÚ XẠ // 発射|はっしゃ|Phóng|PHÁT XẠ // 反射|はんしゃ|Phản xạ|PHẢN XẠ
+捨,しゃ,す・てる,XẢ,vứt,"捨てる|すてる|Vứt, bỏ|XẢ // 使い捨て|つかいすて|Dùng một lần|SỬ XẢ // 呼び捨て|よびすて|Gọi trống không (tên)|HÔ XẢ // 四捨五入|ししゃごにゅう|Làm tròn số|TỨ XẢ NGŨ NHẬP // 投げ捨てる|なげすてる|Vứt bỏ, ném đi|ĐẦU XẢ"
+尺,しゃく,,XÍCH,đơn vị đo,縮尺|しゅくしゃく|Tỷ lệ thu nhỏ (bản đồ)|SÚC XÍCH // 巻尺|まきじゃく|Thước dây|QUYỂN XÍCH
+若,じゃく、にゃく、にゃ,わか・い、わか-、も・しくわ,NHƯỢC,trẻ,"若い|わかい|Trẻ|NHƯỢC // 若々しい|わかわかしい|Trẻ trung|NHƯỢC // 若干|じゃっかん|Một chút, ít nhiều|NHƯỢC CAN // 若者|わかもの|Giới trẻ|NHƯỢC GIẢ"
+樹,じゅ,き,THỤ,cổ thụ,"樹立|じゅりつ|Sự thành lập, thiết lập|THỤ LẬP // 樹木|じゅもく|Cây cối|THỤ MỘC // 植樹|しょくじゅ|Trồng cây|THỰC THỤ"
+収,しゅう,おさ・める、おさ・まる,THU,thu nhập,領収書|りょうしゅうしょ|Biên lai (đã thu tiền)|LÃNH THU THƯ // 収入|しゅうにゅう|Thu nhập|THU NHẬP // 収穫|しゅうかく|Thu hoạch|THU HOẠCH // 収集|しゅうしゅう|Thu thập|THU TẬP // 吸収|きゅうしゅう|Hấp thụ|HẤP THU
+宗,しゅう、そう,むね,TÔNG,tôn giáo,宗教|しゅうきょう|Tôn giáo|TÔNG GIÁO
+就,しゅう、じゅ,つ・く、つ・ける,TỰU,thành tựu,就職|しゅうしょく|Xin việc|TỰU CHỨC // 就職率|しゅうしょくりつ|Tỷ lệ có việc|TỰU CHỨC SUẤT
+衆,しゅう、しゅ,おお・い,CHÚNG,quần chúng,"公衆|こうしゅう|Công chúng, công cộng|CÔNG CHÚNG // 衆寡|しゅうか|Đông và ít (lực lượng)|CHÚNG QUẢ // 群衆|ぐんしゅう|Quần chúng/Đám đông|QUẦN CHÚNG // 大衆|たいしゅう|Đại chúng|ĐẠI CHÚNG // 観衆|かんしゅう|Khán giả/Quần chúng|QUAN CHÚNG"
+従,じゅう、しょう、じゅ,したが・う、したが・える、より,TÒNG,làm theo,従う|したがう|Tuân theo|TÒNG // 従業員|じゅうぎょういん|Nhân viên|TÒNG NGHIỆP VIÊN
+縦,じゅう,たて,TUNG,trục tung,"操縦|そうじゅう|Điều khiển, thao tác, lái|THAO TUNG // 縦|たて|Chiều dọc|TUNG"
+縮,しゅく,ちぢ・む、ちぢ・まる、ちぢ・める,SÚC,co lại,"縮む|ちぢむ|Co lại, thu nhỏ|SÚC // 短縮|たんしゅく|Rút ngắn|ĐOẢN SÚC // 縮小|しゅくしょう|Thu nhỏ|SÚC TIỂU // 圧縮|あっしゅく|Nén|ÁP SÚC // 縮尺|しゅくしゃく|Tỷ lệ thu nhỏ (bản đồ)|SÚC XÍCH"
+熟,じゅく,う・れる,THỤC,thành thục,熟語|じゅくご|Thành ngữ|THỤC NGỮ
+純,じゅん,,THUẦN,đơn thuần,単純|たんじゅん|Đơn giản|ĐƠN THUẦN
+処,しょ,ところ、-こ、お・る,XỬ,xử lý,"処置|しょち|Xử lý, sơ cứu|XỬ TRÍ // 処分|しょぶん|Vứt bỏ, xử phạt|XỬ PHÂN // 処理|しょり|Xử lý|XỬ LÝ // 対処|たいしょ|Đối phó, ứng phó|ĐỐI XỬ // 処方箋|しょほうせん|Đơn thuốc|XỬ PHƯƠNG TIÊN"
+署,しょ,,THỰ,dinh thự,署名|しょめい|Chữ ký|THỰ DANH // 消防署|しょうぼうしょ|Trạm cứu hỏa|TIÊU PHÒNG THỰ // 警察署|けいさつしょ|Đồn cảnh sát|CẢNH SÁT THỰ
+諸,しょ,もろ,CHƯ,chư hầu,諸国|しょこく|Các nước|CHƯ QUỐC // 諸侯|しょこう|Chư hầu|CHƯ HẦU // 諸手続き|しょてつづき|Các thủ tục|CHƯ THỦ TỤC // 諸外国|しょがいこく|Các nước ngoài|CHƯ NGOẠI QUỐC // 諸問題|しょもんだい|Nhiều vấn đề|CHƯ VẤN ĐỀ
+除,じょ、じ,のぞ・く、-よ・け,TRỪ,trừ bỏ,"掃除|そうじ|Việc dọn dẹp|TẢO TRỪ // 除く|のぞく|Loại trừ|TRỪ // 取り除く|とりのぞく|Lấy ra, loại ra|THỦ TRỪ // 除外|じょがい|Sự loại trừ|TRỪ NGOẠI // 免除|めんじょ|Miễn trừ|MIỄN TRỪ"
+傷,しょう,きず、いた・む、いた・める,THƯƠNG,vết thương,火傷|やけど|Bỏng|HỎA THƯƠNG // 傷|きず|Vết thương|THƯƠNG // 負傷|ふしょう|Bị thương|PHỤ THƯƠNG // 傷跡|きずあと|Vết sẹo|THƯƠNG TÍCH // 傷痕|きずあと|Vết sẹo|THƯƠNG NGÂN
+将,しょう、そう,まさ・に、はた、まさ、ひきい・る,TƯƠNG,tương lai,将来|しょうらい|Tương lai|TƯƠNG LAI // 将棋|しょうぎ|Cờ tướng (Nhật)|TƯƠNG KÌ // 将軍|しょうぐん|Tướng quân|TƯƠNG QUÂN
+承,しょう、じょう,うけたまわ・る、う・ける,THỪA,thừa nhận,"承る|うけたまわる|Tiếp nhận, nghe|THỪA // 承諾|しょうだく|Đồng ý, nhận lời|THỪA NẶC // 承認|しょうにん|Chấp nhận|THỪA NHẬN // 了承|りょうしょう|Thông cảm/Chấp thuận|LIỄU THỪA"
+障,しょう,さわ・る,CHƯỚNG,chướng ngại,"故障|こしょう|Hỏng, sự cố|CỐ CHƯỚNG // 障害|しょうがい|Trở ngại, khuyết tật|CHƯỚNG HẠI // 保障|ほしょう|Sự bảo đảm, bảo hiểm|BẢO CHƯỚNG // 障る|さわる|Ảnh hưởng, có hại|CHƯỚNG // 気に障る|きにさわる|Mếch lòng/Khó chịu|KHÍ CHƯỚNG"
+蒸,じょう、せい,む・す、む・れる、む・らす,CHƯNG,chưng cất,蒸し暑い|むしあつい|Oi bức|CHƯNG THỬ // 蒸す|むす|Hấp (đồ ăn)|CHƯNG // 蒸気|じょうき|Hơi nước|CHƯNG KHÍ // 蒸発|じょうはつ|Bốc hơi|CHƯNG PHÁT
+針,しん,はり,CHÂM,"cái kim, phương châm","針|はり|Kim, cây kim|CHÂM // 方針|ほうしん|Phương châm|PHƯƠNG CHÂM // 羅針盤|らしんばん|La bàn|LA CHÂM BÀN"
+仁,じん、に、にん,,NHÂN,nhân nghĩa,仁義|じんぎ|Nhân nghĩa|NHÂN NGHĨA
+垂,すい,た・れる、た・らす、た・れ、-た・れ,THÙY,rủ xuống,"垂れる|たれる|Chảy (máu), rũ xuống|THÙY // 垂直|すいちょく|Thẳng đứng|THÙY TRỰC"
+推,すい,お・す,SUY,suy tính,"推測|すいそく|Phỏng đoán|SUY TRẮC // 推薦|すいせん|Giới thiệu, tiến cử|SUY TIẾN // 推理|すいり|Suy luận, suy ra|SUY LÝ // 推進|すいしん|Đẩy, xúc tiến|SUY TIẾN // 推移|すいい|Biến động/Thay đổi|SUY DI"
+寸,すん,,THỐN,đơn vị đo,寸法|すんぽう|Kích thước/Số đo|THỐN PHÁP
+盛,せい、じょう,も・る、さか・る、さか・ん,THỊNH,thịnh vượng,"盛ん|さかん|Thịnh vượng, phổ biến|THỊNH // 盛大|せいだい|Hùng vĩ, hoành tráng|THỊNH ĐẠI // 旺盛|おうせい|Mãnh liệt, tột độ|VƯỢNG THỊNH // 盛り上がる|もりあがる|Sôi nổi|THỊNH THƯỢNG // 盛り付ける|もりつける|Bày biện|THỊNH PHÓ"
+聖,せい、しょう,ひじり,THÁNH,thần thánh,聖徳太子|しょうとくたいし|Thái tử Shotoku|THÁNH ĐỨC THÁI TỬ // 聖書|せいしょ|Kinh thánh|THÁNH THƯ // 神聖|しんせい|Thần thánh|THẦN THÁNH
+誠,せい,まこと,THÀNH,thành thục,"誠実|せいじつ|Thành thật|THÀNH THỰC // 誠に|まことに|Thực sự, chân thành|THÀNH"
+舌,ぜつ,した,THIỆT,cái lưỡi,舌|した|Cái lưỡi|THIỆT // 毒舌|どくぜつ|Lời cay độc|ĐỘC THIỆT
+宣,せん,のたま・う,TUYÊN,tuyên truyền,"宣伝|せんでん|Quảng cáo, tuyên truyền|TUYÊN TRUYỀN // 宣言|せんげん|Tuyên ngôn|TUYÊN NGÔN"
+専,せん,もっぱ・ら,CHUYÊN,chuyên môn,"専門|せんもん|Chuyên môn|CHUYÊN MÔN // 専攻|せんこう|Chuyên ngành|CHUYÊN CÔNG // 専念|せんねん|Chuyên tâm|CHUYÊN NIỆM // 専ら|もっぱら|Hầu hết, chủ yếu|CHUYÊN // 専用|せんよう|Dùng riêng|CHUYÊN DỤNG"
+泉,せん,いずみ,TUYỀN,dòng suối,温泉|おんせん|Suối nước nóng|ÔN TUYỀN // 泉|いずみ|Suối|TUYỀN
+洗,せん,あら・う,TIỂN,tẩy rửa,"お手洗い|おてあらい|Nhà vệ sinh|THỦ TIỂN // 洗う|あらう|Rửa, giặt|TIỂN // 洗濯|せんたく|Việc giặt giũ|TIỂN TRẠC // 洗濯物|せんたくもの|Đồ giặt|TIỂN TRẠC VẬT // 手洗い|てあらい|Rửa tay|THỦ TIỂN"
+染,せん,そ・める、-ぞ・め、-ぞめ、そ・まる,NHIỄM,ô nghiễm,"染み|しみ|Vết ố, vết bẩn|NHIỄM // 汚染|おせん|Ô nhiễm|Ô NHIỄM // 伝染|でんせん|Truyền nhiễm, lây nhiễm|TRUYỀN NHIỄM // 感染|かんせん|Lây nhiễm|CẢM NHIỄM"
+銭,せん、ぜん,ぜに、すき,TIỀN,tiền bạc,小銭|こぜに|Tiền lẻ|TIỂU TIỀN // 銭湯|せんとう|Nhà tắm công cộng|TIỀN THANG
+善,ぜん,よ・い、い・い、よ・く、よし・とする,THIỆN,cải thiện,改善|かいぜん|Cải thiện|CẢI THIỆN // 善し悪し|よしあし|Tốt xấu|THIỆN ÁC // 善悪|ぜんあく|Thiện ác/Đúng sai|THIỆN ÁC // 慈善|じぜん|Từ thiện|TỪ THIỆN // 善良|ぜんりょう|Lương thiện|THIỆN LƯƠNG
+創,そう、しょう,つく・る、はじ・める、きず,SÁNG,sáng tạo,創立|そうりつ|Sáng lập|SÁNG LẬP // 創造|そうぞう|Sáng tạo|SÁNG TẠO // 創作|そうさく|Sáng tác|SÁNG TÁC
+奏,そう,かな・でる,TẤU,diễn tấu,演奏|えんそう|Biểu diễn|DIỄN TẤU
+層,そう,,TẦNG,cao tầng,一層|いっそう|Hơn nữa|NHẤT TẦNG // 高層ビル|こうそうビル|Nhà cao tầng|CAO TẦNG // オゾン層|オゾンそう|Tầng Ozon|TẦNG // 高層|こうそう|Cao tầng|CAO TẦNG // 地層|ちそう|Tầng địa chất|ĐỊA TẦNG
+操,そう、さん,みさお、あやつ・る,THAO,thao tác,"操作|そうさ|Thao tác|THAO TÁC // 操縦|そうじゅう|Điều khiển, thao tác, lái|THAO TUNG // 操る|あやつる|Điều khiển, kiểm soát|THAO // 体操|たいそう|Thể dục|THỂ THAO // 貞操|ていそう|Trinh tiết|TRINH THAO"
+窓,そう、す,まど、てんまど、けむだし,SONG,cửa sổ,窓|まど|Cửa sổ|SONG // 窓口|まどぐち|Quầy giao dịch|SONG KHẨU // 舷窓|げんそう|Cửa sổ mạn tàu|HUYỀN SONG // 同窓会|どうそうかい|Họp lớp|ĐỒNG SONG HỘI
+装,そう、しょう,よそお・う、よそお・い,TRANG,trang sức,"服装|ふくそう|Trang phục|PHỤC TRANG // 改装|かいそう|Cải tạo/Tu sửa|CẢI TRANG // 舗装|ほそう|Lát đường (nhựa)|PHỐ TRANG // 衣装|いしょう|Trang phục biểu diễn|Y TRANG // 装置|そうち|Thiết bị, máy móc|TRANG TRÍ"
+臓,ぞう,はらわた,TẠNG,nội tạng,心臓|しんぞう|Trái tim|TÂM TẠNG // 腎臓|じんぞう|Thận|THẬN TẠNG // 内臓|ないぞう|Nội tạng|NỘI TẠNG // 肝臓|かんぞう|Gan|CAN TẠNG
+蔵,ぞう、そう,くら、おさ・める、かく・れる,TÀNG,tàng trữ,冷蔵庫|れいぞうこ|Tủ lạnh|LÃNH TÀNG KHỐ // 貯蔵|ちょぞう|Lưu trữ|TRỮ TÀNG
+存,そん、ぞん,ながら・える、あ・る、たも・つ,TỒN,tồn tại,"ご存知|ごぞんじ|Biết (kính ngữ)|TỒN TRI // 存じる|ぞんじる|Biết (khiêm nhường ngữ)|TỒN // 保存|ほぞん|Bảo quản, lưu (file)|BẢO TỒN // 存在|そんざい|Tồn tại|TỒN TẠI // 依存|いぞん・いそん|Phụ thuộc|Ỷ TỒN"
+尊,そん,たっと・い、とうと・い,TÔN,tôn kính,尊敬|そんけい|Kính trọng|TÔN KÍNH // 尊重|そんちょう|Tôn trọng|TÔN TRỌNG
+退,たい,しりぞ・く、しりぞ・ける、ひ・く,THOÁI,rút lui,"退院|たいいん|Xuất viện|THOÁI VIỆN // 退学|たいがく|Sự bỏ học|THOÁI HỌC // 退職|たいしょく|Nghỉ việc|THOÁI CHỨC // 退屈|たいくつ|Chán, buồn tẻ|THOÁI KHUẤT // 早退|そうたい|Về sớm|TẢO THOÁI"
+宅,たく,,TRẠCH,nhà riêng,お宅|おたく|Nhà (kính ngữ)|TRẠCH // 宅配便|たくはいびん|Dịch vụ giao hàng tận nhà|TRẠCH PHỐI TIỆN // 帰宅|きたく|Về nhà|QUY TRẠCH // 住宅|じゅうたく|Nhà ở|TRÚ TRẠCH // 住宅街|じゅうたくがい|Khu dân cư|TRÚ TRẠCH NHAI
+担,たん,かつ・ぐ、にな・う,ĐẢM,đảm nhận,"分担|ぶんたん|Phân chia công việc|PHÂN ĐẢM // 負担|ふたん|Gánh nặng|PHỤ ĐẢM // 担ぐ|かつぐ|Vác, khiêng, mê tín|ĐẢM // 担任|たんにん|Chủ nhiệm|ĐẢM NHIỆM // 担当者|たんとうしゃ|Người phụ trách|ĐẢM ĐƯƠNG GIẢ"
+探,たん,さぐ・る、さが・す,THÁM,tìm kiếm,"探す|さがす|Tìm, tìm kiếm|THÁM // 探偵|たんてい|Thám tử|THÁM TRINH // 探検|たんけん|Thám hiểm|THÁM KIỂM"
+誕,たん,,ĐẢN,sinh ra,誕生日|たんじょうび|Sinh nhật|ĐẢN SINH NHẬT // 誕生|たんじょう|Sự ra đời|ĐẢN SINH
+暖,だん、のん,あたた・か、あたた・かい,NOÃN,ấm,暖かい|あたたかい|Ấm (thời tiết)|NOÃN // 暖冬|だんとう|Mùa đông ấm|NOÃN ĐÔNG // 温暖化|おんだんか|Sự nóng lên|ÔN NOÃN HOÁ // 暖炉|だんろ|Lò sưởi|NOÃN LÔ // 温暖|おんだん|Ấm áp|ÔN NOÃN
+段,だん、たん,,ĐOẠN,giai đoạn,"階段|かいだん|Cầu thang|GIAI ĐOẠN // 段々|だんだん|Dần dần|ĐOẠN // 値段|ねだん|Giá cả|TRỊ ĐOẠN // 手段|しゅだん|Cách thức, phương pháp|THỦ ĐOẠN // 一段と|いちだんと|Hơn nhiều|NHẤT ĐOẠN"
+値,ち,ね、あたい,TRỊ,giá trị,値段|ねだん|Giá cả|TRỊ ĐOẠN // 値上がり|ねあがり|Tăng giá|TRỊ THƯỢNG // 価値|かち|Giá trị|GIÁ TRỊ // 値引き|ねびき|Giảm giá|TRỊ DẪN // 値打ち|ねうち|Giá trị|TRỊ ĐẢ
+宙,ちゅう,,TRỤ,vũ trụ,宇宙|うちゅう|Vũ trụ|VŨ TRỤ // 宇宙船|うちゅうせん|Tàu vũ trụ|VŨ TRỤ THUYỀN // 宇宙飛行士|うちゅうひこうし|Nhà du hành vũ trụ|VŨ TRỤ PHI HÀNH SĨ
+忠,ちゅう,,TRUNG,trung thực,"忠実|ちゅうじつ|Trung thành, trung thực|TRUNG THỰC"
+著,ちょ、ちゃく,あらわ・す、いちじる・しい,TRỨ,trứ danh,"著しい|いちじるしい|Rõ rệt, đáng kể|TRỨ // 顕著|けんちょ|Nổi bật, đáng kể|HIỂN TRỨ // 著者|ちょしゃ|Tác giả|TRỨ GIẢ // 著名|ちょめい|Nổi tiếng|TRỨ DANH"
+庁,ちょう、てい,やくしょ,SẢNH,đại sảnh,県庁|けんちょう|Trụ sở chính quyền tỉnh|HUYỆN SẢNH // 気象庁|きしょうちょう|Cục khí tượng|KHÍ TƯỢNG SẢNH // 官庁|かんちょう|Cơ quan chính phủ|QUAN SẢNH
+潮,ちょう,しお、うしお,TRIỀU,thủy triều,"風潮|ふうちょう|Trào lưu, xu hướng|PHONG TRIỀU // 潮|しお|Thủy triều|TRIỀU"
+腸,ちょう,はらわた、わた,TRƯỜNG,ruột,胃腸|いちょう|Dạ dày và ruột|VỊ TRƯỜNG
+頂,ちょう,いただ・く、いただき,ĐỈNH,đỉnh cao,"頂く|いただく|Nhận (khiêm nhường ngữ)|ĐỈNH // 頂点|ちょうてん|Đỉnh|ĐỈNH ĐIỂM // 頂戴する|ちょうだいする|Xin, nhận, hãy (làm giúp)|ĐỈNH ĐÁI // 頂上|ちょうじょう|Đỉnh|ĐỈNH THƯỢNG"
+賃,ちん,,NHẪM,thuê,家賃|やちん|Tiền nhà|GIA NHẪM // 賃貸|ちんたい|Cho thuê|NHẪM THẢI // 運賃|うんちん|Cước phí|VẬN NHẪM // 電車賃|でんしゃちん|Tiền tàu điện|ĐIỆN XA NHẪM // 賃金|ちんぎん|Tiền công|NHẪM KIM
+痛,つう,いた・い、いた・む、いた・ましい,THỐNG,đau,痛い|いたい|Đau|THỐNG // 痛感|つうかん|Thấm thía|THỐNG CẢM // 痛切|つうせつ|Sâu sắc|THỐNG THIẾT // 頭痛|ずつう|Đau đầu|ĐẦU THỐNG // 腹痛|ふくつう|Đau bụng|PHÚC THỐNG
+敵,てき,かたき、あだ、かな・う,ĐỊCH,địch thủ,"素敵|すてき|Đẹp, hay|TỐ ĐỊCH // 敵|てき|Kẻ thù|ĐỊCH // 匹敵|ひってき|Ngang tầm/Sánh với|THẤT ĐỊCH"
+展,てん,,TRIỂN,phát triển,展覧会|てんらんかい|Triển lãm|TRIỂN LÃM HỘI // 発展|はってん|Phát triển|PHÁT TRIỂN // 展開|てんかい|Triển khai|TRIỂN KHAI // 展示|てんじ|Trưng bày|TRIỂN THỊ
+党,とう,なかま、むら,ĐẢNG,đảng phái,政党|せいとう|Đảng phái|CHÍNH ĐẢNG // 辛党|からとう|Dân nhậu/Thích cay|TÂN ĐẢNG // 甘党|あまとう|Người thích đồ ngọt|CAM ĐẢNG
+糖,とう,,ĐƯỜNG,chất đường,砂糖|さとう|Đường|SA ĐƯỜNG // 糖尿病|とうにょうびょう|Bệnh tiểu đường|ĐƯỜNG NIỆU BỆNH
+討,とう,う・つ,THẢO,thảo luận,"検討|けんとう|Xem xét, cân nhắc|KIỂM THẢO // 討論|とうろん|Thảo luận|THẢO LUẬN"
+届,かい,とど・ける、-とど・け、とど・く,GIỚI,gửi đến,届く|とどく|Được gửi đến/ chạm tới|GIỚI // 目が届く|めがとどく|Trong tầm mắt/Giám sát kỹ|MỤC GIỚI
+難,なん,かた・い、-がた・い、むずか・しい,NAN,gian nan,"難しい|むずかしい|Khó|NAN // 有難い|ありがたい|Cảm kích, biết ơn|HỮU NAN // 遭難|そうなん|Thảm họa, đắm thuyền|TAO NAN // 無難|ぶなん|An toàn|VÔ NAN // 避難|ひなん|Lánh nạn|TỴ NAN"
+乳,にゅう,ちち、ち,NHŨ,sữa,牛乳|ぎゅうにゅう|Sữa bò|NGƯU NHŨ // 乳製品|にゅうせいひん|Sản phẩm sữa|NHŨ CHế PHẨM // 哺乳類|ほにゅうるい|Động vật có vú|BỘ NHŨ LOẠI // 母乳|ぼにゅう|Sữa mẹ|MẪU NHŨ
+認,にん,みと・める、したた・める,NHẬN,xác nhận,"確認|かくにん|Xác nhận, xác minh|XÁC NHẬN // 認める|みとめる|Công nhận|NHẬN // 認識|にんしき|Nhận thức, nhận diện|NHẬN THỨC // 承認|しょうにん|Chấp nhận|THỪA NHẬN // 認知症|にんちしょう|Chứng mất trí nhớ|NHẬN TRI CHỨNG"
+納,のう、なっ、な、なん、とう,おさ・める、-おさ・める、おさ・まる,NẠP,nộp,"納得|なっとく|Đồng ý, thấu hiểu|NẠP ĐẮC // 納まる|おさまる|Vừa, lắng xuống, yên bình|NẠP // 滞納|たいのう|Nợ/Chậm thanh toán|TRỆ NẠP // 納豆|なっとう|Món Natto|NẠP ĐẬU // 納棺|のうかん|Nhập quan|NẠP QUAN"
+脳,のう、どう,のうずる,NÃO,bộ não,首脳|しゅのう|Lãnh đạo|THỦ NÃO // 脳梗塞|のうこうそく|Nhồi máu não|NÃO NGẠNH TẮC // 頭脳|ずのう|Đầu óc/Trí tuệ|ĐẦU NÃO
+派,は,,PHÁI,đảng phái,"立派|りっぱ|Tuyệt vời, đáng nể|LẬP PHÁI // 派遣|はけん|Phái cử|PHÁI KHIỂN // 派遣社員|はけんしゃいん|Nhân viên phái cử|PHÁI KHIỂN XÃ VIÊN // 派閥|はばつ|Phe phái|PHÁI PHIỆT"
+俳,はい,,BÀI,nghệ sĩ,俳句|はいく|Thơ Haiku|BÀI CÚ // 俳優|はいゆう|Diễn viên|BÀI ƯU // 俳諧|はいかい|Thơ Haikai|BÀI HÀI
+拝,はい,おが・む、おろが・む,BÁI,khấn bái,拝む|おがむ|Chắp tay cầu nguyện|BÁI // 崇拝|すうはい|Sùng bái|SÙNG BÁI // 拝謁|はいえつ|Bái kiến (vua chúa)|BÁI YẾT
+背,はい,せ、せい、そむ・く、そむ・ける,BỐI,cái lưng,"背|せ|Lưng, chiều cao|BỐI // 背景|はいけい|Bối cảnh, phông nền|BỐI CẢNH // 背負う|せおう|Đeo, cõng, gánh vác|BỐI PHỤ // 背伸び|せのび|Nhón chân lên, rướn lên|BỐI THÂN // 背骨|せぼね|Xương sống|BỐI CỐT"
+肺,はい,,PHẾ,phổi,肺炎|はいえん|Viêm phổi|PHẾ VIÊM // 肺|はい|Phổi|PHẾ
+班,はん,,BAN,nhóm,班|はん|Nhóm/Tổ|BAN // 班長|はんちょう|Tổ trưởng|BAN TRƯỜNG
+晩,ばん,,VÃN,buổi tối,晩|ばん|Tối|VÃN // 今晩|こんばん|Tối nay|KIM VÃN // 毎晩|まいばん|Hàng tối|MỖI VÃN // 晩ご飯|ばんごはん|Cơm tối|VÃN PHẠN // 晩酌|ばんしゃく|Uống rượu tối|VÃN CHƯỚC
+否,ひ,いな、いや,PHỦ,phủ nhận,拒否|きょひ|Từ chối|CỰ PHỦ // 賛否|さんぴ|Tán thành và phản đối|TÁN PHỦ // 否定|ひてい|Phủ định|PHỦ ĐỊNH
+批,ひ,,PHÊ,phê bình,批評|ひひょう|Phê bình|PHÊ BÌNH // 批准|ひじゅん|Phê chuẩn|PHÊ CHUẨN // 批判|ひはん|Chỉ trích|PHÊ PHÁN
+秘,ひ,ひ・める、ひそ・か、かく・す,BÍ,bí mật,"秘密|ひみつ|Bí mật|BÍ MẬT // 神秘|しんぴ|Thần bí, bí ẩn|THẦN BÍ // 便秘|べんぴ|Táo bón|TIỆN BÍ // 秘訣|ひけつ|Bí quyết|BÍ QUYẾT // 秘書|ひしょ|Thư ký|BÍ THƯ"
+俵,ひょう,たわら,BIỂU,"bao, túi",俵|たわら|Bao rơm/Bao gạo|BIỂU
+腹,ふく,はら,PHÚC,cái bụng,お腹|おなか|Bụng|PHÚC // 腹痛|ふくつう|Đau bụng|PHÚC THỐNG // 腹が立つ|はらがたつ|Tức giận|PHÚC LẬP // 腹を抱える|はらをかかえる|Cười ôm bụng|PHÚC BÃO // 立腹|りっぷく|Nổi giận|LẬP PHÚC
+奮,ふん,ふる・う,PHẤN,hưng phấn,興奮|こうふん|Hưng phấn|HƯNG PHẤN // 奮闘|ふんとう|Phấn đấu|PHẤN ĐẤU
+並,へい、ほう,な・み、なみ、なら・べる,TỊNH,xếp hàng,"並|み|Bình thường, tầm thường|TỊNH // 人並み|ひとなみ|Như người thường|NHÂN TỊNH // 月並み|つきなみ|Tầm thường/Thông thường|NGUYỆT TỊNH // 肩を並べる|かたをならべる|Sánh vai/Ngang hàng|KIÊN TỊNH // 並木|なみき|Hàng cây|TỊNH MỘC"
+閉,へい,と・じる、と・ざす、し・める,BẾ,đóng,閉める|しめる|Đóng [cửa]|BẾ // 閉鎖|へいさ|Phong tỏa/Đóng cửa|BẾ TỎA // 閉塞|へいそく|Bế tắc/Tắc nghẽn|BẾ TẮC // 密閉|みっぺい|Bịt kín|MẬT BẾ // 閉会|へいかい|Bế mạc|BẾ HỘI
+陛,へい,,BỆ,bệ hạ,陛下|へいか|Bệ hạ|BỆ HẠ
+片,へん,かた-、かた,PHIẾN,"mảnh, tấm",片仮名|かたかな|Chữ Katakana|PHIẾN GIẢ DANH // 片付く|かたづく|Được dọn dẹp|PHIẾN PHÓ // 片づける|かたづける|Dọn dẹp|PHIẾN // 片道|かたみち|Một chiều|PHIẾN ĐẠO // 片方|かたほう|Một bên|PHIẾN PHƯƠNG
+補,ほ,おぎな・う,BỔ,bổ sung,"候補|こうほ|Ứng cử|HẬU BỔ // 補う|おぎなう|Bổ sung, bù đắp|BỔ // 補償|ほしょう|Sự đền bù, bồi thường|BỔ THƯỜNG // 補足|ほそく|Bổ sung|BỔ TÚC // 補給|ほきゅう|Sự cung cấp, bổ sung|BỔ CẤP"
+暮,ぼ,く・れる、く・らす,MỘ,trời tối,暮れ|くれ|Cuối (cuối năm)|MỘ // 一人暮らし|ひとりぐらし|Sống một mình|NHẤT NHÂN MỘ // 夕暮れ|ゆうぐれ|Hoàng hôn/Chiều tà|TỊCH MỘ // 歳暮|せいぼ|Quà biếu cuối năm|TUẾ MỘ
+宝,ほう,たから,BẢO,quý hiếm,"宝くじ|たからくじ|Vé số, xổ số|BẢO // 重宝|ちょうほう|Tiện lợi, hữu ích|TRỌNG BẢO // 宝石|ほうせき|Đá quý|BẢO THẠCH // 宝物|たからもの|Báu vật|BẢO VẬT"
+訪,ほう,おとず・れる、たず・ねる、と・う,PHỎNG,viếng thăm,訪ねる|たずねる|Thăm|PHỎNG // 訪問|ほうもん|Thăm hỏi|PHỎNG VẤN
+亡,ぼう、もう,な・い、な・き-、ほろ・びる,VONG,tử vong,"亡くす|なくす|Mất (người thân)|VONG // 死亡|しぼう|Chết|TỬ VONG // 逃亡|とうぼう|Trốn chạy, đào tẩu|ĐÀO VONG // 亡霊|ぼうれい|Vong linh|VONG LINH"
+忘,ぼう,わす・れる,VONG,quên,忘れる|わすれる|Quên|VONG // 忘れ物|わすれもの|Đồ bỏ quên|VONG VẬT // 忘年会|ぼうねんかい|Tiệc tất niên|VONG NIÊN HỘI // 度忘れ|どわすれ|Bỗng nhiên quên|ĐỘ VONG // 物忘れ|ものわすれ|Hay quên|VẬT VONG
+棒,ぼう,,BỔNG,cái gậy,泥棒|どろぼう|Kẻ trộm|NÊ BỔNG // 棒|ぼう|Cái gậy|BỔNG
+枚,まい、ばい,,MAI,đếm vật mỏng,"枚|まい|～tờ, tấm (vật mỏng)|MAI // 枚|まい|Tờ/Tấm (đếm vật mỏng)|MAI // 枚数|まいすう|Số tờ|MAI SỐ"
+幕,まく、ばく,とばり,MẠC,"cái rèm, khai mạc","幕開け|まくあけ|Sự mở đầu, khai mạc|MẠC KHAI // 開幕|かいまく|Khai mạc|KHAI MẠC // 字幕|じまく|Phụ đề|TỰ MẠC"
+密,みつ,ひそ・か,MẬT,bí mật,"秘密|ひみつ|Bí mật|BÍ MẬT // 精密|せいみつ|Chính xác|TINH MẬT // 密接|みっせつ|Mật thiết, chặt chẽ|MẬT TIẾP // 緻密|ちみつ|Tỉ mỉ, chính xác|TRÍ MẬT // 密か|ひそか|Thầm kín/Bí mật|MẬT"
+盟,めい,,MINH,đồng mình,同盟|どうめい|Đồng minh|ĐỒNG MINH // 加盟|かめい|Gia nhập|GIA MINH
+模,も、ぼ,,MÔ,mô hình,"規模|きぼ|Quy mô|QUY MÔ // 模範的|もはんてき|Gương mẫu, mẫu|MÔ PHẠM ĐÍCH // 模索|もさく|Tìm kiếm, thăm dò|MÔ TÁC // 模倣|もほう|Sự sao chép, bắt chước|MÔ PHỎNG // 模様|もよう|Hoa văn|MÔ DẠNG"
+訳,やく,わけ,DỊCH,phiên dịch,"翻訳|ほんやく|Biên dịch|PHIÊN DỊCH // 通訳|つうやく|Phiên dịch|THÔNG DỊCH // 訳|わけ|Lý do, ý nghĩa|DỊCH // 言い訳|いいわけ|Biện minh|NGÔN DỊCH // 申し訳ない|もうしわけない|Xin lỗi|THÂN DỊCH"
+優,ゆう、う,やさ・しい、すぐ・れる、まさ・る,ƯU,ưu tú,"優しい|やさしい|Hiền lành, tốt bụng|ƯU // 優勝|ゆうしょう|Vô địch|ƯU THẮNG // 優先|ゆうせん|Ưu tiên|ƯU TIÊN // 優雅|ゆうが|Thanh lịch, tao nhã|ƯU NHÃ // 優先席|ゆうせんせき|Ghế ưu tiên|ƯU TIÊN TỊCH"
+郵,ゆう,,BƯU,bưu cục,郵便局|ゆうびんきょく|Bưu điện|BƯU TIỆN CỤC // 郵送|ゆうそう|Gửi qua bưu điện|BƯU TỐNG
+預,よ,あず・ける、あず・かる,DỰ,gửi,預かる|あずかる|Giữ hộ|DỰ // 預金|よきん|Tiền gửi|DỰ KIM
+幼,よう,おさな・い,ẤU,ấu thơ,"幼稚園|ようちえん|Trường mẫu giáo|ẤU TRĨ VIÊN // 幼い|おさない|Nhỏ tuổi, non nớt|ẤU // 幼稚|ようち|Ấu trĩ|ẤU TRĨ // 幼児|ようじ|Trẻ thơ|ẤU NHI"
+欲,よく,ほっ・する、ほ・しい,DỤC,dục vọng,欲|よく|Ham muốn|DỤC // 食欲|しょくよく|Sự thèm ăn|THỰC DỤC // 意欲|いよく|Ý chí|Ý DỤC // 欲張り|よくばり|Tham lam|DỤC TRƯƠNG // 貪欲|どんよく|Tham lam|THAM DỤC
+翌,よく,,DỰC,ngày mai,翌日|よくじつ|Ngày hôm sau|DỰC NHẬT // 翌年|よくねん|Năm sau đó|DỰC NIÊN // 翌月|よくげつ|Tháng sau|DỰC NGUYỆT // 翌朝|よくあさ|Sáng hôm sau|DỰC TRIỀU
+乱,らん、ろん,みだ・れる、みだ・る、みだ・す,LOẠN,rối loạn,混乱|こんらん|Hỗn loạn|HỖN LOẠN // 乱れる|みだれる|Rối loạn|LOẠN // 乱暴|らんぼう|Thô bạo|LOẠN BẠO
+卵,らん,たまご,NOÃN,trứng,卵|たまご|Trứng|NOÃN
+覧,らん,み・る,LÃM,triển lãm,展覧会|てんらんかい|Triển lãm|TRIỂN LÃM HỘI // 回覧|かいらん|Tập thông báo|HỒI LÃM // ご覧になる|ごらんになる|Xem (kính ngữ)|LÃM
+裏,り,うら,LÝ,mặt trái,"裏|うら|Phía sau, mặt sau|LÝ // 裏返す|うらがえす|Lật ngược|LÝ PHẢN // 裏切る|うらぎる|Phản bội|LÝ THIẾT // 裏付ける|うらづける|Chứng minh, hỗ trợ|LÝ PHÓ // 裏口|うらぐち|Cửa sau|LÝ KHẨU"
+律,りつ、りち、れつ,,LUẬT,luật pháp,"法律|ほうりつ|Pháp luật|PHÁP LUẬT // 規律|きりつ|Quy luật, quy tắc|QUY LUẬT // 一律|いちりつ|Đồng loạt|NHẤT LUẬT // 旋律|せんりつ|Giai điệu|TOÀN LUẬT"
+臨,りん,のぞ・む,LÂM,lâm thời,臨時|りんじ|Tạm thời|LÂM THỜI
+朗,ろう,ほが・らか、あき・らか,LÃNG,chiếu sáng,朗報|ろうほう|Tin vui|LÃNG BÁO // 朗らか|ほがらか|Tươi tắn/Cởi mở|LÃNG
+論,ろん,,LUẬN,thảo luận,"論文|ろんぶん|Luận văn|LUẬN VĂN // 結論|けつろん|Kết luận|KẾT LUẬN // 世論|よろん|Dư luận|THế LUẬN // 論理|ろんり|Logic, lý luận|LUẬN LÝ // 論理的|ろんりてき|Logic|LUẬN LÝ ĐÍCH"

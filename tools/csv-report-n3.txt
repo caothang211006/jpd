@@ -1,0 +1,85 @@
+Báo cáo N3-kanji (tạo từ KANJI_N3.pdf + TỪ VỰNG ĐI KÈM KANJI N3.pdf)
+
+Đã xuất: 384 / 384 (theo số thứ tự in trong PDF file 1)
+Số thứ tự thiếu: không có
+Nhóm file 2: 384 nhóm cho 384 chữ
+
+NGHI NGỜ (34):
+  số 31: Hán Việt lạ: 世紀 → "THế KỈ"
+  số 32: Hán Việt lạ: 規制 → "QUY CHế"
+  số 38: Hán Việt lạ: 旧制度 → "CỰU CHế ĐỘ"
+  số 47: Hán Việt lạ: 経済 → "KINH Tế"
+  số 54: Hán Việt lạ: 制限 → "CHế HẠN"
+  số 111: Hán Việt lạ: 制服 → "CHế PHỤC"
+  số 111: Hán Việt lạ: 制作 → "CHế TÁC"
+  số 111: Hán Việt lạ: 制限 → "CHế HẠN"
+  số 111: Hán Việt lạ: 制度 → "CHế ĐỘ"
+  số 111: Hán Việt lạ: 強制 → "CƯỜNG CHế"
+  số 112: Hán Việt lạ: 大勢 → "ĐẠI THế"
+  số 112: Hán Việt lạ: 勢い → "THế"
+  số 112: Hán Việt lạ: 姿勢 → "TƯ THế"
+  số 112: Hán Việt lạ: 形勢 → "HÌNH THế"
+  số 112: Hán Việt lạ: 大勢の～ → "ĐẠI THế"
+  số 116: Hán Việt lạ: 製品 → "CHế PHẨM"
+  số 116: Hán Việt lạ: 製 → "CHế"
+  số 116: Hán Việt lạ: 製作 → "CHế TÁC"
+  số 116: Hán Việt lạ: 製造 → "CHế TẠO"
+  số 116: Hán Việt lạ: 特製 → "ĐẶC CHế"
+  số 128: Hán Việt lạ: 製造 → "CHế TẠO"
+  số 137: Hán Việt lạ: 建築 → "KIẾN TRúC"
+  số 137: Hán Việt lạ: 築く → "TRúC"
+  số 137: Hán Việt lạ: 新築 → "TÂN TRúC"
+  số 196: Hán Việt lạ: 世界遺産 → "THế GIỚI DI SẢN"
+  số 252: Hán Việt lạ: 経済 → "KINH Tế"
+  số 252: Hán Việt lạ: 済む → "Tế"
+  số 252: Hán Việt lạ: 返済 → "PHẢN Tế"
+  số 252: Hán Việt lạ: 気が済む → "KHÍ Tế"
+  số 252: Hán Việt lạ: 経済通 → "KINH Tế THÔNG"
+  số 257: Hán Việt lạ: 姿勢 → "TƯ THế"
+  số 337: Hán Việt lạ: 乳製品 → "NHŨ CHế PHẨM"
+  số 365: nghĩa từ ghép "枚" ở file 1 ("tờ, tấm (vật mỏng)") khác file 2 ("～tờ, tấm (vật mỏng)"); CSV dùng file 2
+  số 384: Hán Việt lạ: 世論 → "THế LUẬN"
+
+KUN BỊ CẮT (35):
+  1 圧 (KUN thấy được: お.す, へ.す, おさ.える, お.さ…)
+  18 過 (KUN thấy được: す.ぎる, -す.ぎる, -す.ぎ, す.ご…)
+  19 解 (KUN thấy được: と.く, と.かす, と.ける, ほど.…)
+  47 経 (KUN thấy được: へ.る, た.つ, たていと, はか.る…)
+  53 現 (KUN thấy được: あらわ.れる, あらわ.す, うつつ…)
+  66 混 (KUN thấy được: ま.じる, -ま.じり, ま.ざる, ま.…)
+  84 志 (KUN thấy được: シリング, こころざ.す, こころ…)
+  99 準 (KUN thấy được: じゅん.じる, じゅん.ずる, なぞ…)
+  132 損 (KUN thấy được: そこ.なう, そこな.う, -そこ.な…)
+  159 肥 (KUN thấy được: こ.える, こえ, こ.やす, こ.やし…)
+  173 弁 (KUN thấy được: かんむり, わきま.える, わ.ける…)
+  187 余 (KUN thấy được: あま.る, あま.り, あま.す, あん…)
+  190 略 (KUN thấy được: ほぼ, はぶ.く, おか.す, おさ.め…)
+  191 留 (KUN thấy được: と.める, と.まる, とど.める, と…)
+  217 貴 (KUN thấy được: たっと.い, とうと.い, たっと.…)
+  223 勤 (KUN thấy được: つと.める, -づと.め, つと.まる,…)
+  235 厳 (KUN thấy được: おごそ.か, きび.しい, いか.め…)
+  245 降 (KUN thấy được: お.りる, お.ろす, ふ.る, ふ.り, …)
+  252 済 (KUN thấy được: す.む, -ず.み, -ずみ, す.まない,…)
+  267 若 (KUN thấy được: わか.い, わか-, も.しくわ, も.…)
+  275 縮 (KUN thấy được: ちぢ.む, ちぢ.まる, ちぢ.める, …)
+  283 将 (KUN thấy được: まさ.に, はた, まさ, ひきい.る, …)
+  289 垂 (KUN thấy được: た.れる, た.らす, た.れ, -た.れ, …)
+  300 染 (KUN thấy được: そ.める, -ぞ.め, -ぞめ, そ.まる,…)
+  303 創 (KUN thấy được: つく.る, はじ.める, きず, けず.…)
+  311 存 (KUN thấy được: ながら.える, あ.る, たも.つ, と…)
+  312 尊 (KUN thấy được: たっと.い, とうと.い, たっと.…)
+  313 退 (KUN thấy được: しりぞ.く, しりぞ.ける, ひ.く, …)
+  318 暖 (KUN thấy được: あたた.か, あたた.かい, あたた…)
+  329 痛 (KUN thấy được: いた.い, いた.む, いた.ましい, …)
+  336 難 (KUN thấy được: かた.い, -がた.い, むずか.しい,…)
+  354 並 (KUN thấy được: な.み, なみ, なら.べる, なら.ぶ…)
+  355 閉 (KUN thấy được: と.じる, と.ざす, し.める, し.…)
+  362 亡 (KUN thấy được: な.い, な.き-, ほろ.びる, ほろ.…)
+  377 乱 (KUN thấy được: みだ.れる, みだ.る, みだ.す, み…)
+
+HÁN VIỆT TỪ GHÉP: 1503 / 1503 từ ghép có kanji có hanviet
+Từ có kanji mà hanviet trống (0):
+  (không có)
+
+Quy ước: ON/KUN chép đúng PDF (PDF in âm ON bằng hiragana, giữ nguyên); ", " → "、", "." → "・"; "-" hoặc trống → trống. KUN bị cắt: bỏ mục cuối bị cắt dở và dấu …, không bổ sung (như dòng mẫu 安).
+compounds lấy từ file 2 theo thứ tự (bỏ [ ], bỏ ～ đầu từ); từ chỉ có ở file 1 thêm cuối với hanviet trống.

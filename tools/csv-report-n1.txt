@@ -1,0 +1,71 @@
+Báo cáo N1-kanji (tạo từ KANJI_N1.pdf + TỪ VỰNG ĐI KÈM KANJI N1.pdf)
+
+Đã xuất: 606 / 606 (theo số thứ tự in trong PDF file 1)
+Số thứ tự thiếu: không có
+Nhóm file 2: 589 nhóm cho 606 chữ
+
+NGHI NGỜ (23):
+  số 64: Hán Việt lạ: 薫製 → "HUÂN CHế"
+  số 73: Hán Việt lạ: 謙虚 → "KHIÊM Hư"
+  số 102: không có nhóm ở file 2; chữ "賜" đọc từ hình trang 21, từ ghép lấy từ file 1, hanviet trống
+  số 103: không có nhóm ở file 2; chữ "璽" đọc từ hình trang 21, từ ghép lấy từ file 1, hanviet trống
+  số 120: không có nhóm ở file 2; chữ "叔" đọc từ hình trang 24, từ ghép lấy từ file 1, hanviet trống
+  số 123: không có nhóm ở file 2; chữ "塾" đọc từ hình trang 25, từ ghép lấy từ file 1, hanviet trống
+  số 205: không có nhóm ở file 2; chữ "衷" đọc từ hình trang 41, từ ghép lấy từ file 1, hanviet trống
+  số 215: không có nhóm ở file 2; chữ "坪" đọc từ hình trang 43, từ ghép lấy từ file 1, hanviet trống
+  số 228: không có nhóm ở file 2; chữ "迭" đọc từ hình trang 46, từ ghép lấy từ file 1, hanviet trống
+  số 238: Hán Việt lạ: 駐屯 → "TRú ĐỒN"
+  số 246: Hán Việt lạ: 制覇 → "CHế BÁ"
+  số 344: không có nhóm ở file 2; chữ "俺" đọc từ hình trang 69, từ ghép lấy từ file 1, hanviet trống
+  số 359: không có nhóm ở file 2; chữ "畿" đọc từ hình trang 72, từ ghép lấy từ file 1, hanviet trống
+  số 409: không có nhóm ở file 2; chữ "曽" đọc từ hình trang 82, từ ghép lấy từ file 1, hanviet trống
+  số 411: không có nhóm ở file 2; chữ "遡" đọc từ hình trang 83, từ ghép lấy từ file 1, hanviet trống
+  số 419: không có nhóm ở file 2; chữ "堆" đọc từ hình trang 84, từ ghép lấy từ file 1, hanviet trống
+  số 459: cách đọc không phải kana thuần: 頬 → "ほお/ほほ"
+  số 465: không có nhóm ở file 2; chữ "冥" đọc từ hình trang 93, từ ghép lấy từ file 1, hanviet trống
+  số 469: không có nhóm ở file 2; chữ "弥" đọc từ hình trang 94, từ ghép lấy từ file 1, hanviet trống
+  số 491: không có nhóm ở file 2; chữ "毀" đọc từ hình trang 99, từ ghép lấy từ file 1, hanviet trống
+  số 500: không có nhóm ở file 2; chữ "楷" đọc từ hình trang 100, từ ghép lấy từ file 1, hanviet trống
+  số 513: Hán Việt lạ: 剝製 → "BÁC CHế"
+  số 548: không có nhóm ở file 2; chữ "汲" đọc từ hình trang 110, từ ghép lấy từ file 1, hanviet trống
+
+KUN BỊ CẮT (32):
+  17 懐 (KUN thấy được: ふところ, なつ.かしい, なつ.か…)
+  31 堪 (KUN thấy được: た.える, たま.る, こら.える, こ…)
+  47 窮 (KUN thấy được: きわ.める, きわ.まる, きわ.ま…)
+  52 挟 (KUN thấy được: はさ.む, はさ.まる, わきばさ.…)
+  60 虞 (KUN thấy được: おそれ, おもんぱか.る, はか.る…)
+  96 斎 (KUN thấy được: とき, つつし.む, ものいみ, い.…)
+  113 臭 (KUN thấy được: くさ.い, -くさ.い, にお.う, に…)
+  142 祥 (KUN thấy được: さいわ.い, きざ.し, よ.い, つま…)
+  168 斉 (KUN thấy được: そろ.う, ひと.しい, ひと.しく, …)
+  179 漸 (KUN thấy được: ようや.く, やや, ようよ.う, す…)
+  257 煩 (KUN thấy được: わずら.う, わずら.わす, うるさ…)
+  322 涼 (KUN thấy được: すず.しい, すず.む, すず.やか, …)
+  333 畏 (KUN thấy được: おそ.れる, かしこま.る, かしこ…)
+  334 萎 (KUN thấy được: な, しお.れる, しな.びる, しぼ.…)
+  336 淫 (KUN thấy được: ひた.す, ほしいまま, みだ.ら, …)
+  341 艶 (KUN thấy được: つや, なま.めかしい, あで.やか…)
+  345 苛 (KUN thấy được: いじ.める, さいな.む, いらだ.…)
+  348 蓋 (KUN thấy được: ふた, けだ.し, おお.う, かさ, か…)
+  368 詣 (KUN thấy được: けい.する, まい.る, いた.る, も…)
+  386 柵 (KUN thấy được: しがら.む, しがらみ, とりで, …)
+  391 腫 (KUN thấy được: は.れる, は.れ, は.らす, く.む, …)
+  392 呪 (KUN thấy được: まじな.う, のろ.い, まじな.い, …)
+  398 須 (KUN thấy được: すべから.く, すべし, ひげ, まつ…)
+  422 旦 (KUN thấy được: あき.らか, あきら, ただし, あ…)
+  434 妬 (KUN thấy được: ねた.む, そね.む, つも.る, ふさ…)
+  439 頓 (KUN thấy được: にわか.に, とん.と, つまず.く, …)
+  445 捻 (KUN thấy được: ね.じる, ねじ.る, ひね.くる, ひ…)
+  447 剥 (KUN thấy được: へ.ぐ, へず.る, む.く, む.ける, …)
+  456 蔑 (KUN thấy được: ないがしろ, なみ.する, くらい,…)
+  481 弄 (KUN thấy được: いじく.る, ろう.する, いじ.る, …)
+  491 毀 (KUN thấy được: こぼ.つ, こわ.す, こぼ.れる, こ…)
+  514 塡 (KUN thấy được: はま.る, うず.める, は.める, ふ…)
+
+HÁN VIỆT TỪ GHÉP: 1017 / 1017 từ ghép có kanji có hanviet
+Từ có kanji mà hanviet trống (0):
+  (không có)
+
+Quy ước: ON/KUN chép đúng PDF (PDF in âm ON bằng hiragana, giữ nguyên); ", " → "、", "." → "・"; "-" hoặc trống → trống. KUN bị cắt: bỏ mục cuối bị cắt dở và dấu …, không bổ sung (như dòng mẫu 安).
+compounds lấy từ file 2 theo thứ tự (bỏ [ ], bỏ ～ đầu từ); từ chỉ có ở file 1 thêm cuối với hanviet trống.

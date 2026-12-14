@@ -20,6 +20,8 @@
 (function (root) {
   'use strict';
 
+  var MAX_COMPOUNDS = 4;      // số từ ghép tối đa ở mặt sau thẻ kanji đơn
+
   /* ------------------------------------------------------------ normKey */
   /* NFKC đổi （）［］～ thành ( ) [ ] ~ nên các regex dưới viết theo dạng sau
      chuẩn hóa. Giữ dấu ～ trong khóa (本 ≠ ～本); không bỏ します, [ある]. */
@@ -156,6 +158,7 @@
     if (a.type === 'H') {
       n = { key: key, type: 'H', w: a.c, on: a.on || '', kun: a.kun || '',
             hv: a.hv || '', m: over.m !== undefined && over.m !== null ? over.m : (a.m || ''), lessons: lessons,
+            comps: mergeComps(g),
             line: a.line, note: a.note || '' };
     } else {
       var spl = over.m !== undefined && over.m !== null ? splitExample(over.m) : sp;
@@ -167,6 +170,13 @@
             tag: a.tag || '', note: a.note || '', line: a.line, lessons: lessons };
     }
     return n;
+  }
+  function mergeComps(g) {
+    var seen = {}, out = [];
+    g.forEach(function (x) {
+      (x.it.comps || []).forEach(function (c) { var k = c.w + '|' + c.k; if (!seen[k]) { seen[k] = 1; out.push(c); } });
+    });
+    return out;
   }
   function cardOf(n, dir) {
     var c = {};
@@ -198,7 +208,8 @@
       }
       (L.kanji || []).forEach(function (k) {
         var sp = splitKanjiMeaning(k.m);
-        items.push({ type: 'H', c: k.c, on: k.on || '', kun: k.kun || '', hv: sp.hv, m: sp.m, lesson: L.id, noDash: sp.noDash });
+        items.push({ type: 'H', c: k.c, on: k.on || '', kun: k.kun || '', hv: sp.hv, m: sp.m, lesson: L.id, noDash: sp.noDash,
+                     comps: (k.w || []).map(function (x) { return { w: x.jp, k: x.k || '' }; }) });
         (k.w || []).forEach(function (x) {
           items.push({ type: 'C', w: x.jp, k: x.k || '', m: x.vi, hv: x.hv || '', lesson: L.id, tag: 'từ ghép của ' + k.c });
         });
@@ -323,11 +334,15 @@
     f.hasKanji = !!(c.k && c.k !== c.w);
     function opt(list, part, cond) { if (cond) list.push(part); }
     if (c.type === 'H') {
+      // mặt sau: "HÁN VIỆT: nghĩa" / "On: … / Kun: …" / tối đa MAX_COMPOUNDS từ ghép "学生(がくせい)"
+      f.on = c.on || ''; f.kun = c.kun || '';
+      f.comps = (c.comps || []).slice(0, MAX_COMPOUNDS);
       f.front = ['kanji'];
-      opt(f.back, 'onkun', f.onkun); f.back.push('vi');
+      f.back = ['hvMean']; opt(f.back, 'onkunLine', f.on || f.kun); opt(f.back, 'compsLine', f.comps.length);
     } else if (c.type === 'C') {
-      if (c.dir === 'vi2jp') { f.front = ['vi']; f.back = ['word']; opt(f.back, 'reading', f.reading); }
-      else { f.front = ['word']; opt(f.back, 'reading', f.reading); f.back.push('vi'); }
+      f.hvParts = splitHanViet(c.w, c.hv);           // null = không tách được → hiện cả từ
+      if (c.dir === 'vi2jp') { f.front = ['vi']; f.back = ['word']; opt(f.back, 'reading', f.reading); opt(f.back, 'hvLine', f.hv); }
+      else { f.front = ['word']; opt(f.back, 'reading', f.reading); f.back.push('mean'); opt(f.back, 'hvLine', f.hv); }
       opt(f.back, 'tag', f.tag);
     } else if (c.dir === 'vi2jp') {
       f.front = ['vi'];
@@ -338,6 +353,19 @@
     }
     opt(f.back, 'note', f.note);
     return f;
+  }
+
+  /* Tách Hán Việt của từ ghép theo chữ: đếm chữ kanji (theo code point, bỏ kana)
+     và số âm (tách theo khoảng trắng); bằng nhau thì ghép đôi theo thứ tự
+     → [{c:'大', hv:'ĐẠI'}, …]. Không khớp hoặc không có hv → null. */
+  var KANJI_CP = /^(?:[\u3400-\u9fff\uf900-\ufaff\u3005\u3006]|[\ud840-\ud87f][\udc00-\udfff])$/;
+  function splitHanViet(word, hv) {
+    hv = String(hv || '').trim();
+    if (!hv) return null;
+    var ks = Array.from(String(word || '')).filter(function (ch) { return KANJI_CP.test(ch); });
+    var syl = hv.split(/\s+/);
+    if (!ks.length || ks.length !== syl.length) return null;
+    return ks.map(function (ch, i) { return { c: ch, hv: syl[i] }; });
   }
 
   /* ------------------------------------------------- deck từ CSV (N5–N1) */
@@ -372,13 +400,15 @@
       if (Array.from(c).length !== 1) warn(line, 'char "' + c + '" không phải đúng 1 chữ');
       if (!r.meaning) warn(line, 'thiếu meaning');
       items.push({ type: 'H', c: c, on: r.on || '', kun: r.kun || '', hv: r.hanviet || '', m: r.meaning || '',
-                   note: r.note || '', lesson: decl.id, line: line });
+                   note: r.note || '', lesson: decl.id, line: line, comps: [] });
+      var hItem = items[items.length - 1];
       String(r.compounds || '').split('//').forEach(function (one) {
         one = one.trim();
         if (!one) return;
         var p = one.split('|').map(function (x) { return x.trim(); });
         if (p.length < 3 || p.length > 4 || !p[0] || !p[2]) { warn(line, 'compounds sai cú pháp: "' + one + '" (cần word|reading|meaning|hanviet)'); return; }
         items.push({ type: 'C', w: p[0], k: p[1], m: p[2], hv: p[3] || '', tag: 'từ ghép của ' + c, lesson: decl.id, line: line });
+        hItem.comps.push({ w: p[0], k: p[1] });
       });
     });
     var res = buildCards(decl, items, senses);
@@ -444,7 +474,7 @@
   var API = {
     normKey: normKey, splitExample: splitExample, buildCards: buildCards, itemsFromLessons: itemsFromLessons,
     bookSource: bookSource, register: register, get: get, list: function () { return registry.slice(); },
-    load: load, statusText: statusText, filterCards: filterCards, summarize: summarize, buildFace: buildFace, splitKanjiMeaning: splitKanjiMeaning,
+    load: load, statusText: statusText, filterCards: filterCards, summarize: summarize, buildFace: buildFace, splitHanViet: splitHanViet, MAX_COMPOUNDS: MAX_COMPOUNDS, splitKanjiMeaning: splitKanjiMeaning,
     buildFromRows: buildFromRows, csvSource: csvSource, CSV_COLS: CSV_COLS, CSV_FILES: CSV_FILES
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;

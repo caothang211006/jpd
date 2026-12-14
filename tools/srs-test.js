@@ -283,31 +283,66 @@ function faceInfo(c) {
   var f = D.buildFace(c), side = f.front.indexOf('vi') >= 0 ? 'front' : 'back';
   return { f: f, vi: html(c, side), front: html(c, 'front'), back: html(c, 'back') };
 }
-// (a) có hv → đủ 2 nhãn ở cả hai chiều; không hv → không nhãn nào
-[['Sách đỏ Kotoba', RK], ['Sách vàng Kotoba', YK], ['Sách đỏ Kanji', RJ], ['Sách vàng Kanji', YJ]].forEach(function (x) {
+// (a) Kotoba (cả 2 chiều) + mặt trước vi2jp của từ ghép: có hv → đủ 2 nhãn; không hv → không nhãn
+[['Sách đỏ Kotoba', RK], ['Sách vàng Kotoba', YK], ['Sách đỏ Kanji (từ ghép vi2jp)', RJ], ['Sách vàng Kanji (từ ghép vi2jp)', YJ]].forEach(function (x) {
   var withHv = 0, noHv = 0, bad = [];
   x[1].cards.forEach(function (c) {
+    if (c.type === 'H' || (c.type === 'C' && c.dir !== 'vi2jp')) return;
     var fi = faceInfo(c), both = fi.vi.indexOf(LBL_HV) >= 0 && fi.vi.indexOf(LBL_M) >= 0, none = fi.vi.indexOf('kv-label') < 0;
     if (c.hv) { withHv++; if (!both || fi.vi.indexOf('<div class="mean-big hanviet">' + win.esc(c.hv) + '</div>') < 0) bad.push(c.id); }
     else { noHv++; if (!none) bad.push(c.id); }
   });
-  console.log('  ' + x[0] + ': thẻ có hv ' + withHv + '/' + x[1].cards.length + ', không hv ' + noHv);
+  console.log('  ' + x[0] + ': thẻ có hv ' + withHv + ', không hv ' + noHv);
   t(x[0] + ': khối Việt đúng nhãn theo hv (' + withHv + ' có / ' + noHv + ' không)', !bad.length, bad.slice(0, 5));
 });
-// (b) kanji đơn
-[['Sách đỏ', RJ], ['Sách vàng', YJ]].forEach(function (x) {
-  var hs = x[1].cards.filter(function (c) { return c.type === 'H'; }), split = 0, nodash = 0, bad = [];
+// (b) kanji đơn (Prompt 3): trước chỉ chữ; sau "HÁN VIỆT: nghĩa" / "On: … / Kun: …" / ≤ MAX_COMPOUNDS từ ghép
+function checkKanjiDeck(name, res, count) {
+  var hs = res.cards.filter(function (c) { return c.type === 'H'; }), withHv = 0, bad = [];
   hs.forEach(function (c) {
     var fr = html(c, 'front'), bk = html(c, 'back');
-    if (c.hv) split++; else nodash++;
     if (fr !== '<div class="big jp kanji-solo">' + win.esc(c.w) + '</div>') bad.push(c.id + ' mặt trước');
-    var oko = [c.on, c.kun].filter(Boolean).join(' ・ ');
-    if (oko && bk.indexOf('<div class="onkun jp">' + win.esc(oko) + '</div>') !== 0) bad.push(c.id + ' ON/KUN');
-    if (c.m && bk.indexOf(win.esc(c.m)) < 0) bad.push(c.id + ' nghĩa');
+    var line1 = '<div class="anki-hvmean">' + (c.hv ? '<span class="hanviet">' + win.esc(c.hv) + '</span>' + (c.m ? ': ' : '') : '') + win.esc(c.m) + '</div>';
+    if (bk.indexOf(line1) !== 0) bad.push(c.id + ' dòng 1');
+    if (c.hv) withHv++;
+    var ok = [c.on ? 'On: ' + win.esc(c.on) : '', c.kun ? 'Kun: ' + win.esc(c.kun) : ''].filter(Boolean).join(' / ');
+    if (ok && bk.indexOf('<div class="anki-onkun jp">' + ok + '</div>') < 0) bad.push(c.id + ' On/Kun');
+    var comps = (c.comps || []).slice(0, D.MAX_COMPOUNDS);
+    if (comps.length && bk.indexOf('<div class="anki-comps jp">' + comps.map(function (x) { return win.esc(x.w) + (x.k ? '(' + win.esc(x.k) + ')' : ''); }).join(', ') + '</div>') < 0) bad.push(c.id + ' từ ghép');
+    if ((bk.match(/anki-comps jp">([^<]*)</) || ['', ''])[1].split(', ').filter(Boolean).length > D.MAX_COMPOUNDS) bad.push(c.id + ' quá ' + D.MAX_COMPOUNDS + ' từ ghép');
   });
-  console.log('  ' + x[0] + ' Kanji đơn: tách được hv + nghĩa ' + split + '/' + hs.length + ', không có dấu — ' + nodash);
-  t(x[0] + ': kanji đơn mặt trước chỉ có chữ, mặt sau ON/KUN + hv + nghĩa', !bad.length, bad.slice(0, 5));
-});
+  if (count) console.log('  ' + name + ': kanji đơn có Hán Việt ở mặt sau ' + withHv + '/' + hs.length);
+  t(name + ': thẻ kanji đơn đúng bố cục mới', !bad.length, bad.slice(0, 5));
+  return { withHv: withHv, total: hs.length };
+}
+checkKanjiDeck('Sách đỏ Kanji', RJ, true);
+checkKanjiDeck('Sách vàng Kanji', YJ, true);
+t('MAX_COMPOUNDS = 4', D.MAX_COMPOUNDS === 4);
+// từ ghép: mặt sau = cách đọc; nghĩa; Hán Việt tách theo chữ (không khớp → cả từ)
+eq('tách Hán Việt: 大学生', D.splitHanViet('大学生', 'ĐẠI HỌC SINH'), [{ c: '大', hv: 'ĐẠI' }, { c: '学', hv: 'HỌC' }, { c: '生', hv: 'SINH' }]);
+eq('tách Hán Việt: bỏ kana (気分が悪い)', D.splitHanViet('気分が悪い', 'KHÍ PHÂN ÁC').map(function (p) { return p.c; }).join(''), '気分悪');
+t('không khớp số âm → không tách', D.splitHanViet('映画', 'ÁNH HỌA/ HOẠCH') === null && D.splitHanViet('延々', 'DUYÊN') === null && D.splitHanViet('学校', '') === null);
+t('chữ ngoài BMP đếm 1 (𠮟る)', D.splitHanViet('𠮟る', 'SẤT').length === 1);
+var splitStat = { ok: 0, no: 0, ex: [] };
+function checkCompounds(name, res) {
+  var bad = [];
+  res.cards.forEach(function (c) {
+    if (c.type !== 'C') return;
+    var bk = html(c, 'back'), fr = html(c, 'front'), parts = D.splitHanViet(c.w, c.hv);
+    if (c.dir === 'jp2vi') {
+      if (c.hv) { if (parts) splitStat.ok++; else { splitStat.no++; if (splitStat.ex.length < 8) splitStat.ex.push(c.w + ' "' + c.hv + '"'); } }
+      if (fr !== '<div class="big jp">' + win.esc(c.w) + '</div>') bad.push(c.id + ' mặt trước');
+      var want = (c.k ? '<div class="kana jp">' + win.esc(c.k) + '</div>' : '') + '<div class="mean-big">' + win.esc(c.m) + '</div>';
+      if (bk.indexOf(want) !== 0) bad.push(c.id + ' cách đọc/nghĩa');
+    }
+    if (c.hv) {
+      var line = parts ? parts.map(function (p) { return '<span class="jp">' + win.esc(p.c) + '</span> (' + win.esc(p.hv) + ')'; }).join(' + ') : win.esc(c.hv);
+      if (bk.indexOf('<div class="anki-hvsplit">' + line + '</div>') < 0) bad.push(c.id + ' dòng Hán Việt');
+    } else if (bk.indexOf('anki-hvsplit') >= 0) bad.push(c.id + ' có dòng Hán Việt dù không có hv');
+  });
+  t(name + ': thẻ từ ghép đúng bố cục mới', !bad.length, bad.slice(0, 5));
+}
+checkCompounds('Sách đỏ Kanji', RJ); checkCompounds('Sách vàng Kanji', YJ);
+console.log('  Từ ghép (jp2vi, sách) có hv: tách được ' + splitStat.ok + ', không tách được ' + splitStat.no + (splitStat.ex.length ? ' — VD: ' + splitStat.ex.join(' · ') : ''));
 // (c) Kotoba jp2vi mặt trước: cách đọc + từ kanji; chỉ kana thì 1 dòng
 var badC = [];
 RK.cards.concat(YK.cards).forEach(function (c) {
@@ -353,7 +388,8 @@ if (process.env.ANKI_IDS_BEFORE) {
   [['shokyu-kotoba', RK], ['shokyu-kanji', RJ], ['shochukyu-kotoba', YK], ['shochukyu-kanji', YJ]].forEach(function (x) {
     x[1].cards.forEach(function (c) { nowIds.push(x[0] + '\t' + c.id); });
   });
-  t('ID 4 deck sách trước = sau (' + beforeIds.length + ')', beforeIds.join('\n') === nowIds.join('\n'));
+  realCsv().forEach(function (x) { x.res.cards.forEach(function (c) { nowIds.push(x.id + '\t' + c.id); }); });
+  t('ID deck sách + deck CSV thật trước = sau (' + beforeIds.length + ')', beforeIds.join('\n') === nowIds.join('\n'));
 } else console.log('  (g) ID trước/sau: bỏ qua (không có ANKI_IDS_BEFORE)');
 t('hiển thị w gốc của mục đầu ((お)釣り sense 2)', !!rk['V|釣り|つり#2|jp2vi'] && rk['V|釣り|つり#2|jp2vi'].w === '（お）釣り');
 
@@ -415,6 +451,28 @@ function csvLoad(id, text, opts) {
   } }, function (x) { r = x; });
   return r;
 }
+/* 5 file data/jlpt/nX-kanji.csv thật (và nX-kotoba.csv nếu có) */
+function realCsv() {
+  var out = [];
+  D.CSV_FILES.forEach(function (f) {
+    var file = path.join(ROOT, f);
+    if (!fs.existsSync(file)) return;
+    var id = path.basename(f, '.csv');
+    out.push({ id: id, res: csvLoad(id, fs.readFileSync(file, 'utf8')) });
+  });
+  return out;
+}
+realCsv().forEach(function (x) {
+  var r = x.res, h = r.cards.filter(function (c) { return c.type === 'H'; }).length;
+  console.log('  ' + x.id + '.csv: ' + r.status + ', ' + r.cards.length + ' thẻ (' + h + ' kanji đơn), ' + (r.warnings || []).length + ' cảnh báo');
+  t(x.id + '.csv nạp được', r.status === 'ok' && r.cards.length > 0, [r.status, r.message]);
+  if (/kanji/.test(x.id) && r.status === 'ok') {
+    checkKanjiDeck(x.id, r, true);
+    checkCompounds(x.id, r);
+  }
+});
+console.log('  Từ ghép (jp2vi, sách + CSV) có hv: tách được ' + splitStat.ok + ', không tách được ' + splitStat.no);
+
 eq('14 deck đăng ký (4 sách + 10 N5–N1)', D.list().map(function (d) { return d.id; }).filter(function (id) { return !/^f-/.test(id); }).length, 14);
 t('chỉ tải file trong danh sách, không có _mau', D.CSV_FILES.length === 10 && D.CSV_FILES.every(function (f) { return /^data\/jlpt\/n[1-5]-(kotoba|kanji)\.csv$/.test(f); }));
 var KCSV = 'word,reading,meaning,hanviet,vt,note\n' +
