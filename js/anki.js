@@ -151,7 +151,8 @@
   function lessonText(card) {
     var id = (card.lessons || [])[0], m = id && JPD.meta(id);
     if (!m) return card.line ? 'dòng ' + card.line : '';
-    return bookLabel(m.book) + ' · Bài ' + m.lesson.n + (card.lessons.length > 1 ? ' (+' + (card.lessons.length - 1) + ' bài)' : '');
+    // bookLabel (app.js) chỉ biết sách đỏ/vàng → sách xanh ghi riêng
+    return (m.book.tone === 'blue' ? 'Sách xanh' : bookLabel(m.book)) + ' · Bài ' + m.lesson.n + (card.lessons.length > 1 ? ' (+' + (card.lessons.length - 1) + ' bài)' : '');
   }
 
   /* ------------------------------------------------------------ mặt thẻ */

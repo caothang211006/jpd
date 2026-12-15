@@ -347,7 +347,7 @@
     } else if (c.type === 'C') {
       f.hvParts = splitHanViet(c.w, c.hv);           // null = không tách được → hiện cả từ
       if (c.dir === 'vi2jp') { f.front = ['vi']; f.back = ['word']; opt(f.back, 'reading', f.reading); opt(f.back, 'hvLine', f.hv); }
-      else { f.front = ['word']; opt(f.back, 'reading', f.reading); f.back.push('mean'); opt(f.back, 'hvLine', f.hv); }
+      else { f.front = ['word']; opt(f.back, 'reading', f.reading); f.back.push(f.meaning ? 'mean' : 'noMean'); opt(f.back, 'hvLine', f.hv); }
       opt(f.back, 'tag', f.tag);
     } else if (c.dir === 'vi2jp') {
       f.front = ['vi'];
@@ -465,7 +465,7 @@
   [['shokyu', 'Sách đỏ', 'Sách đỏ 初級'], ['shochukyu', 'Sách vàng', 'Sách vàng 初中級'], ['chukyu', 'Sách xanh', 'Sách xanh 中級']].forEach(function (b) {
     register({ id: b[0] + '-kotoba', label: b[1] + ' · Kotoba', group: b[2], kind: 'kotoba', oneWayIfNoMeaning: b[0] === 'chukyu',
                filters: { lessons: b[0], kata: true }, sensesScope: b[0], source: bookSource(b[0], 'kotoba') });
-    register({ id: b[0] + '-kanji', label: b[1] + ' · Kanji', group: b[2], kind: 'kanji',
+    register({ id: b[0] + '-kanji', label: b[1] + ' · Kanji', group: b[2], kind: 'kanji', oneWayIfNoMeaning: b[0] === 'chukyu',
                filters: { lessons: b[0], kata: false }, sensesScope: b[0], source: bookSource(b[0], 'kanji') });
   });
 

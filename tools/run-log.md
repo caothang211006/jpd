@@ -8,7 +8,7 @@
 5. Tìm trang できる！ bằng tesseract (đầu trang), rồi render lớp chữ ở 3,7x, cắt từ thanh ことば xuống.
 6. Tesseract đọc furigana sai nhiều → chép tay từ ảnh, từng bài (20 lô), `node --check` từng file.
 7. Kết quả: 1711 từ / 20 bài; 152 từ thiếu cách đọc (sách không in đủ furigana) → để trống, NGHI NGỜ (tools/blue-check.md).
-8. Zip `漢字たまご 中級` (ảnh + mp3) là giáo trình kanji khác, không phải sách xanh → BỎ QUA (không trộn nguồn).
+8. (Chạy lại) Zip `漢字たまご 中級` (2 PDF scan 108 + 103 trang đôi, 26 mp3) là giáo trình kanji đi kèm できる日本語 中級: 20 課 cùng chủ đề sách xanh (課1 交流会/天気, 課2 mua sắm, 課5 thiên tai…) → dùng làm kanji sách xanh, ghép theo số 課. mp3 không dùng.
 
 ## Sự cố / lựa chọn
 | Phần/bước | Sự cố | Lựa chọn | Lý do |
@@ -16,7 +16,13 @@
 | A | Thẻ "chưa có dữ liệu" (N5–N1 Kotoba) đứng cùng hàng với thẻ Kanji có số liệu | Giữ cao bằng nhau theo hàng; chỉ thu padding/chữ của thẻ trống | Yêu cầu "cùng hàng cao bằng nhau" ưu tiên; thẻ trống cùng hàng với thẻ trống thì gọn |
 | B | srs.js (không được sửa) từ chối file sao lưu version > 1 | Giữ `version: 1`, thêm trường `mydecks: {version: 1, decks}` | File mới vẫn nhập được ở bản cũ (trường lạ bị bỏ qua); file cũ vẫn nhập được ở bản mới |
 | B | Xóa deck "Của tôi" | Không xóa tiến độ, chỉ xóa bộ lọc của deck đó | Theo yêu cầu; tiến độ dùng chung theo ID thẻ |
-| C | Sách không in nghĩa / Hán Việt / ngữ pháp / kanji | BỎ QUA: `m: ''`, không `hv`, `grammar: []`, `kanji: []`; deck Kanji sách xanh "chưa có dữ liệu" | Không bịa dữ liệu |
+| C | Sách không in nghĩa / Hán Việt / ngữ pháp | BỎ QUA: `m: ''`, không `hv`, `grammar: []` | Không bịa dữ liệu |
+| C (chạy lại) | Kanji sách xanh lấy từ 漢字たまご 中級: 699 chữ, 2109 từ ghép, 95 từ 読める; sách kanji cũng không in nghĩa/Hán Việt | `m: ''`, `vi: ''`; thẻ từ ghép 1 chiều (`oneWayIfNoMeaning` cho cả `chukyu-kanji`), mặt sau ghi "Sách không in nghĩa cho từ này." | Không bịa dữ liệu; ID theo mẫu chung (H|chữ|k2m, C|từ|đọc) |
+| C (chạy lại) | Bản scan 漢字たまご 中級1 thiếu 2 trang 172–173 (第10課②, chữ số 331–339) | BỎ QUA 9 chữ đó | Không có ảnh nguồn |
+| C (chạy lại) | 読み方: sách in On katakana, Kun hiragana có gạch "なが-れる" | On = token katakana, Kun = token hiragana, "-" → "・" (như sách đỏ/vàng), giữ thứ tự sách, nối "、" | Theo định dạng data hiện có |
+| C (chạy lại) | 10 âm có dấu `*` (âm đặc biệt): B1 谷: や*, B1 辺: なべ*, B1 達: タチ*, B3 経: た-つ*, B4 等: など*, B9 羽: わ*, B12 腹: なか*, B17 版: バン*, B17 御: お*, B20 貯: た-める* | Bỏ `*`, giữ âm, NGHI NGỜ | `*` là ký hiệu sách |
+| C (chạy lại) | 13 từ trong ngoặc < > (đọc đặc biệt): B3 相撲(すもう), B4 二十歳(はたち), B5 手伝う(てつだう), B6 真面目(まじめ), B8 迷子(まいご), B10 景色(けしき), B10 紅葉(もみじ), B10 美味しい(おいしい), B11 果物(くだもの), B12 息子(むすこ), B12 木綿(もめん), B14 最寄り(もより), B19 浮気(うわき) | Bỏ < >, giữ cách đọc sách in | — |
+| C (chạy lại) | 6 từ có 2 cách đọc "／": B1 末: すえ／まつ, B5 その他: そのた／そのほか, B9 3羽: 3わ／3ば, B9 6羽: 6わ／6ば, B14 依存: いぞん／いそん, B18 球: きゅう／たま | Giữ nguyên "／" trong k | Không chọn thay sách |
 | C | Thẻ Kotoba không nghĩa thì chiều Việt → Nhật vô nghĩa | Deck sách xanh chỉ tạo thẻ jp2vi khi không có nghĩa (`oneWayIfNoMeaning`), mặt sau ghi "Sách không in nghĩa cho từ này." | Không đổi ID (vẫn `V|nw|nr|jp2vi`); thêm nghĩa sau này sẽ tự có thẻ vi2jp |
 | C | Từ có chữ Hán không được in furigana (VD 作る, 定員) | `k: ''`, NGHI NGỜ (152 mục) | Không suy cách đọc |
 | C | Dấu `*` sau 9 từ (擦る*, …) | Bỏ `*` khỏi `w`, liệt kê trong blue-check.md | `*` là ký hiệu của sách, không thuộc từ |
@@ -29,3 +35,5 @@
 | E | Đếm ô `on` có hiragana ở N5–N1 (không sửa) | n5 240/240, n4 400/402, n3 384/384, n2 595/597, n1 511/606 | PDF DORA in âm ON bằng hiragana (Prompt 3) |
 | Kiểm tra | Không có puppeteer-core / Chrome thật trong môi trường | Dùng Playwright Chromium có sẵn | Kết quả ghi "Chromium (Playwright)"; puppeteer-core: chưa kiểm tra |
 | Kiểm tra | 404 khi mở #/anki qua http | Đúng như cũ: 5 file nX-kotoba.csv chưa có → "chưa có dữ liệu" | Không phải lỗi mới |
+| C (chạy lại) | Kiểm tra lại sau khi thêm kanji | node --check 20 file, srs-test 238/238, csv-test 21/21, order-check = H0, ID thẻ cũ trước = sau (20312) | — |
+| C (chạy lại) | Màn ôn Anki ghi "Sách vàng · Bài n" cho thẻ sách xanh (bookLabel của app.js) | js/anki.js `lessonText` ghi "Sách xanh" khi tone = blue; thanh tiêu đề trang bài (app.js) vẫn sai | app.js ngoài phạm vi được sửa |

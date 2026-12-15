@@ -302,7 +302,8 @@ function checkKanjiDeck(name, res, count) {
     var fr = html(c, 'front'), bk = html(c, 'back');
     if (fr !== '<div class="big jp kanji-solo">' + win.esc(c.w) + '</div>') bad.push(c.id + ' mặt trước');
     var line1 = '<div class="anki-hvmean">' + (c.hv ? '<span class="hanviet">' + win.esc(c.hv) + '</span>' + (c.m ? ': ' : '') : '') + win.esc(c.m) + '</div>';
-    if (bk.indexOf(line1) !== 0) bad.push(c.id + ' dòng 1');
+    if (c.hv || c.m) { if (bk.indexOf(line1) !== 0) bad.push(c.id + ' dòng 1'); }
+    else if (bk.indexOf('anki-hvmean') >= 0) bad.push(c.id + ' dòng 1 rỗng');
     if (c.hv) withHv++;
     var ok = [c.on ? 'On: ' + win.esc(c.on) : '', c.kun ? 'Kun: ' + win.esc(c.kun) : ''].filter(Boolean).join(' / ');
     if (ok && bk.indexOf('<div class="anki-onkun jp">' + ok + '</div>') < 0) bad.push(c.id + ' On/Kun');
@@ -544,7 +545,19 @@ t('sách xanh: số từ manifest = số từ trong file', chukyu.lessons.every(
 t('sách xanh: không có nghĩa/Hán Việt bịa (m, hv trống)', chukyu.lessons.every(function (l) { return lessons[l.id].vocab.every(function (v) { return v.m === '' && !v.hv; }); }));
 console.log('  sách xanh: ' + bWords + ' từ → Kotoba ' + BK.status + ' ' + BK.cards.length + ' thẻ · Kanji ' + BJ.status + ' ' + BJ.cards.length + ' thẻ');
 t('sách xanh Kotoba: thẻ không nghĩa chỉ 1 chiều jp2vi', BK.status === 'ok' && BK.cards.every(function (c) { return c.dir === 'jp2vi' || c.m; }));
-t('sách xanh Kanji: không có dữ liệu → "chưa có dữ liệu"', BJ.status === 'empty' && D.statusText(BJ) === 'chưa có dữ liệu', [BJ.status, D.statusText(BJ)]);
+// kanji sách xanh: 漢字たまご 中級 (699 chữ; 第10課② không có trong bản scan)
+var bKanji = 0, bYom = 0; chukyu.lessons.forEach(function (l) { bKanji += (lessons[l.id].kanji || []).length; bYom += (lessons[l.id].yomeru || []).length; });
+var bjH = BJ.cards.filter(function (c) { return c.type === 'H'; }), bjC = BJ.cards.filter(function (c) { return c.type === 'C'; });
+console.log('  sách xanh Kanji: ' + bKanji + ' chữ, ' + bYom + ' 読める → ' + BJ.cards.length + ' thẻ (' + bjH.length + ' kanji đơn, ' + bjC.length + ' từ ghép/読める jp2vi)');
+t('sách xanh Kanji: 699 chữ, số kanji manifest khớp file', bKanji === 699 && chukyu.lessons.every(function (l) { return l.kanji === lessons[l.id].kanji.length; }));
+t('sách xanh Kanji: nạp được, 1 thẻ H mỗi chữ khác nhau', BJ.status === 'ok' && bjH.length > 0 && bjH.length <= 699, [BJ.status, bjH.length]);
+t('sách xanh Kanji: On chỉ katakana, Kun không có katakana', bjH.every(function (c) { return (!c.on || /^[ァ-ヺー、]+$/.test(c.on)) && !/[ァ-ヺ]/.test(c.kun || ''); }));
+t('sách xanh Kanji: không nghĩa → từ ghép 1 chiều, mặt sau không dòng nghĩa rỗng', bjC.every(function (c) { return c.dir === 'jp2vi'; }) &&
+  bjC.every(function (c) { var b = html(c, 'back'); return b.indexOf('<div class="mean-big"></div>') < 0 && b.indexOf('Sách không in nghĩa') >= 0; }));
+checkKanjiDeck('Sách xanh Kanji', BJ, true);
+var shuB = ids(BJ)['H|守|k2m'];
+t('sách xanh 守: On katakana "ス、シュ", Kun "まも・る、もり", từ ghép mỗi dòng một từ', !!shuB && shuB.on === 'ス、シュ' && shuB.kun === 'まも・る、もり' &&
+  html(shuB, 'back').indexOf('<ul class="anki-comps jp"><li>守る(まもる)</li><li>留守(るす)</li></ul>') >= 0, shuB && html(shuB, 'back'));
 var bk = ids(BK), sharedRY = Object.keys(bk).filter(function (k) { return rk[k] || yk[k]; });
 console.log('  sách xanh Kotoba dùng chung ID với sách đỏ/vàng: ' + sharedRY.length + ' (VD ' + sharedRY.slice(0, 3).join(', ') + ')');
 t('sách xanh: ID theo mẫu V|nw|nr|jp2vi', BK.cards.every(function (c) { return /^V\|[^|]+\|[^|]*\|jp2vi$/.test(c.id); }));

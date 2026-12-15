@@ -4,12 +4,13 @@ Nguồn: `できる中級青本冊スキャンv2.pdf` (bản scan 155 trang đô
 Dữ liệu chép từ danh sách **ことば** ở trang できる！ cuối mỗi bài (trang sách 26, 38, 50, …, 276).
 Chép tay từ ảnh render 3,7x (OCR tesseract sai nhiều với furigana nên không dùng).
 
-- Sách **không in nghĩa tiếng Việt, Hán Việt, ngữ pháp hay danh sách kanji** → `m: ''`, không `hv`, `grammar: []`, `kanji: []`.
+- Sách **không in nghĩa tiếng Việt, Hán Việt, ngữ pháp hay danh sách kanji** → `m: ''`, không `hv`, `grammar: []`.
+- Kanji (chạy lại): lấy từ **漢字たまご 中級** (giáo trình kanji đi kèm, cùng 20 課) → `kanji` + `yomeru` (mục 読める); chi tiết cuối file.
 - `k` (cách đọc) chỉ ghi khi sách in furigana cho **mọi** chữ Hán của từ đầu mục (phần trong ngoặc là ví dụ, không tính). Thiếu → để trống, ghi NGHI NGỜ dưới đây.
 - `-する` → `（する）`, `(な)` → `（な）` như sách đỏ/vàng; `[教科名]` → `［教科名］`.
 - Dấu `*` (từ tham khảo trong sách) bị bỏ khỏi `w`: B5 擦る*, B6 埋める*, B6 浮かべる*, B10 流れる*, B11 巡る*, B17 結ぶ*, B19 浮く*, B19 振る*, B19 触れる*.
 - Nhóm `g`: ①…⑤ theo sách; `話してみよう` cho phần từ của mục 話してみよう.
-- Deck Kanji sách xanh: không có nguồn → trạng thái "chưa có dữ liệu" (BỎ QUA, xem run-log).
+- Deck Kanji sách xanh: 699 chữ từ 漢字たまご 中級, thẻ từ ghép 1 chiều (không có nghĩa).
 
 | Bài | Tiêu đề | Số từ | NGHI NGỜ (thiếu cách đọc) |
 |---|---|---|---|
@@ -35,7 +36,7 @@ Chép tay từ ảnh render 3,7x (OCR tesseract sai nhiều với furigana nên 
 | 20 | 豊かさと幸せ | 92 | 7 |
 | **Tổng** | | **1711** | **152** |
 
-Kanji: 0 (sách không có). Thẻ Anki: Kotoba 1710 (1 chiều Nhật → Việt vì không có nghĩa; 1 mục trùng ID giữa các bài được gộp), Kanji 0.
+Thẻ Anki: Kotoba 1710 (1 chiều Nhật → Việt vì không có nghĩa; 1 mục trùng ID giữa các bài được gộp), Kanji 2730 (699 kanji đơn + 2031 từ ghép/読める, 1 chiều).
 
 ## NGHI NGỜ: từ có chữ Hán nhưng sách không in đủ furigana (k để trống)
 
@@ -62,4 +63,16 @@ Kanji: 0 (sách không có). Thẻ Anki: Kotoba 1710 (1 chiều Nhật → Việ
 
 ## Trống
 
-- `m` (nghĩa) trống ở toàn bộ 1711 từ; `hv` không có; `grammar`, `kanji` rỗng ở 20 bài.
+- `m` (nghĩa) trống ở toàn bộ 1711 từ; `hv` không có; `grammar` rỗng ở 20 bài.
+- Kanji: `m` trống ở 699 chữ, `vi` trống ở 2109 từ ghép + 95 読める (漢字たまご không in nghĩa).
+
+## Kanji (漢字たまご 中級)
+
+| Bài | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | Tổng |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Số chữ | 36 | 36 | 36 | 36 | 36 | 35 | 35 | 36 | 35 | 26 | 35 | 36 | 36 | 35 | 36 | 35 | 34 | 35 | 35 | 35 | 699 |
+
+- Thiếu: 第10課② (chữ số 331–339): 2 trang sách 172–173 không có trong bản scan (BỎ QUA).
+- NGHI NGỜ âm có `*`: B1 谷: や*, B1 辺: なべ*, B1 達: タチ*, B3 経: た-つ*, B4 等: など*, B9 羽: わ*, B12 腹: なか*, B17 版: バン*, B17 御: お*, B20 貯: た-める*.
+- Đọc đặc biệt < >: B3 相撲(すもう), B4 二十歳(はたち), B5 手伝う(てつだう), B6 真面目(まじめ), B8 迷子(まいご), B10 景色(けしき), B10 紅葉(もみじ), B10 美味しい(おいしい), B11 果物(くだもの), B12 息子(むすこ), B12 木綿(もめん), B14 最寄り(もより), B19 浮気(うわき).
+- 2 cách đọc "／": B1 末: すえ／まつ, B5 その他: そのた／そのほか, B9 3羽: 3わ／3ば, B9 6羽: 6わ／6ば, B14 依存: いぞん／いそん, B18 球: きゅう／たま.
