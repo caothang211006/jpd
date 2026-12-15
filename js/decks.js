@@ -138,7 +138,11 @@
     var cards = [];
     notes.forEach(function (n) {
       if (n.type === 'H') cards.push(cardOf(n, 'k2m'));
-      else { cards.push(cardOf(n, 'jp2vi')); cards.push(cardOf(n, 'vi2jp')); }
+      else {
+        cards.push(cardOf(n, 'jp2vi'));
+        // deck có mục không có nghĩa (VD sách xanh: sách không in nghĩa) → bỏ chiều Việt → Nhật
+        if (!(decl.oneWayIfNoMeaning && !n.m)) cards.push(cardOf(n, 'vi2jp'));
+      }
     });
     return { cards: cards, notes: notes, report: report };
   }
@@ -338,7 +342,8 @@
       f.on = c.on || ''; f.kun = c.kun || '';
       f.comps = (c.comps || []).slice(0, MAX_COMPOUNDS);
       f.front = ['kanji'];
-      f.back = ['hvMean']; opt(f.back, 'onkunLine', f.on || f.kun); opt(f.back, 'compsLine', f.comps.length);
+      opt(f.back, 'hvMean', f.hv || f.meaning);      // hv và nghĩa đều trống (VD Somatome không có hv) → bỏ dòng
+      opt(f.back, 'onkunLine', f.on || f.kun); opt(f.back, 'compsLine', f.comps.length);
     } else if (c.type === 'C') {
       f.hvParts = splitHanViet(c.w, c.hv);           // null = không tách được → hiện cả từ
       if (c.dir === 'vi2jp') { f.front = ['vi']; f.back = ['word']; opt(f.back, 'reading', f.reading); opt(f.back, 'hvLine', f.hv); }
@@ -349,7 +354,8 @@
       f.back = ['jp']; opt(f.back, 'exJp', f.exJp); opt(f.back, 'exVi', f.exVi);
     } else {
       f.front = ['jp']; opt(f.front, 'exJp', f.exJp);
-      f.back = ['vi']; opt(f.back, 'exVi', f.exVi);
+      // sách xanh (Prompt 4): nguồn không có nghĩa → không vẽ dòng nghĩa rỗng
+      f.back = [f.meaning || f.hv ? 'vi' : 'noMean']; opt(f.back, 'exVi', f.exVi);
     }
     opt(f.back, 'note', f.note);
     return f;
@@ -388,7 +394,7 @@
       if (kind === 'kotoba') {
         var w = r.word || '', k = r.reading || '', m = r.meaning || '', vt = r.vt || '';
         if (!w) { warn(line, 'thiếu word, bỏ qua dòng'); skipped++; return; }
-        if (!m) warn(line, 'thiếu meaning');
+        if (!m && !decl.meaningOptional) warn(line, 'thiếu meaning');
         if (k && KANA_ONLY.test(w) && normKey(k) !== normKey(w)) warn(line, 'reading "' + k + '" khác word chỉ gồm kana "' + w + '" (có thể thiếu kanji)');
         if (KANJI_RE.test(w) && !r.hanviet) warn(line, 'từ có kanji nhưng chưa có hanviet (nhẹ, có từ không có Hán Việt)', 'info');
         if (vt && !/^(I|II|III)$/.test(vt)) { warn(line, 'vt "' + vt + '" không phải I/II/III, bỏ qua vt'); vt = ''; }
@@ -398,7 +404,7 @@
       var c = r.char || '';
       if (!c) { warn(line, 'thiếu char, bỏ qua dòng'); skipped++; return; }
       if (Array.from(c).length !== 1) warn(line, 'char "' + c + '" không phải đúng 1 chữ');
-      if (!r.meaning) warn(line, 'thiếu meaning');
+      if (!r.meaning && !decl.meaningOptional) warn(line, 'thiếu meaning');
       items.push({ type: 'H', c: c, on: r.on || '', kun: r.kun || '', hv: r.hanviet || '', m: r.meaning || '',
                    note: r.note || '', lesson: decl.id, line: line, comps: [] });
       var hItem = items[items.length - 1];
@@ -428,6 +434,7 @@
   /* Chỉ những file này được tải (tên ghép từ hằng số, không lấy từ URL/người dùng). */
   var CSV_FILES = [];
   JLPT_LEVELS.forEach(function (lv) { CSV_FILES.push('data/jlpt/' + lv + '-kotoba.csv', 'data/jlpt/' + lv + '-kanji.csv'); });
+  CSV_FILES.push('data/jlpt/somatome-n3-kanji.csv');
 
   /* env.protocol ('file:' thì không fetch), env.fetchText(url, cb(err, status, text)). */
   function csvSource(file, kind) {
@@ -454,9 +461,9 @@
     };
   }
 
-  /* ------------------------------------------------- 4 deck sách đỏ/vàng */
-  [['shokyu', 'Sách đỏ', 'Sách đỏ 初級'], ['shochukyu', 'Sách vàng', 'Sách vàng 初中級']].forEach(function (b) {
-    register({ id: b[0] + '-kotoba', label: b[1] + ' · Kotoba', group: b[2], kind: 'kotoba',
+  /* ------------------------------------------- deck sách đỏ / vàng / xanh */
+  [['shokyu', 'Sách đỏ', 'Sách đỏ 初級'], ['shochukyu', 'Sách vàng', 'Sách vàng 初中級'], ['chukyu', 'Sách xanh', 'Sách xanh 中級']].forEach(function (b) {
+    register({ id: b[0] + '-kotoba', label: b[1] + ' · Kotoba', group: b[2], kind: 'kotoba', oneWayIfNoMeaning: b[0] === 'chukyu',
                filters: { lessons: b[0], kata: true }, sensesScope: b[0], source: bookSource(b[0], 'kotoba') });
     register({ id: b[0] + '-kanji', label: b[1] + ' · Kanji', group: b[2], kind: 'kanji',
                filters: { lessons: b[0], kata: false }, sensesScope: b[0], source: bookSource(b[0], 'kanji') });
@@ -471,11 +478,117 @@
                filters: { lessons: null, kata: false }, sensesScope: lv, source: csvSource('data/jlpt/' + lv + '-kanji.csv', 'kanji') });
   });
 
+  /* ---------------------------------------- Somatome N3 - Kanji (Prompt 4) */
+  register({ id: 'somatome-n3-kanji', label: 'Somatome N3 - Kanji', group: 'Somatome', kind: 'kanji', lazy: true,
+             joinChars: true, meaningOptional: true, filters: { lessons: null, kata: false }, sensesScope: 'somatome-n3',
+             source: csvSource('data/jlpt/somatome-n3-kanji.csv', 'kanji') });
+
+  /* --------------------------------------------- deck "Của tôi" (Prompt 4) */
+  /* Người dùng nhập CSV; anki.js lưu text gốc ở jpd.srs.mydecks.v1 =
+     {version:1, decks:[{id, name, kind, csv, createdAt}]} và dựng lại thẻ mỗi lần
+     tải trang (ID theo nội dung → thay CSV hay đổi tên vẫn giữ tiến độ). */
+  var MY_GROUP = 'Của tôi', MY_NAME_MAX = 40;
+  var MY_LIMIT_DECK = 1.5 * 1024 * 1024, MY_LIMIT_TOTAL = 4 * 1024 * 1024;   // byte UTF-8
+  function utf8Size(str) {
+    var n = 0; str = String(str || '');
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      if (c < 0x80) n += 1; else if (c < 0x800) n += 2;
+      else if (c >= 0xd800 && c <= 0xdbff) { n += 4; i++; } else n += 3;
+    }
+    return n;
+  }
+  function getCSV() { return root.JPDCSV || (typeof require === 'function' ? require('./csv.js') : null); }
+  /* Phân tích CSV của deck "Của tôi" → {ok, error} hoặc {ok, rows, cards, warnings, report} */
+  function parseMyCsv(decl, kind, text) {
+    if (kind !== 'kotoba' && kind !== 'kanji') return { ok: false, error: 'Loại deck phải là Kotoba hoặc Kanji.' };
+    text = String(text || '');
+    if (!text.replace(/^\uFEFF/, '').trim()) return { ok: false, error: 'Chưa có nội dung CSV.' };
+    var p = getCSV().rows(text, CSV_COLS[kind].required, CSV_COLS[kind].known);
+    if (!p.ok) return { ok: false, error: 'Lỗi định dạng: ' + p.error.replace('file trống hoặc không có dòng tiêu đề', 'không có dòng tiêu đề') + '. Xem tools/CSV-FORMAT.md.' };
+    if (!p.rows.length) return { ok: false, error: 'Lỗi định dạng: chỉ có dòng tiêu đề, chưa có dòng dữ liệu nào.' };
+    var r = buildFromRows(decl, kind, p.rows, []);
+    if (!r.cards.length) return { ok: false, error: 'Lỗi định dạng: không có dòng nào tạo được thẻ.', warnings: r.warnings };
+    if (p.unclosedQuote) r.warnings.push({ line: null, text: 'thiếu dấu " đóng ở cuối file', level: 'warn' });
+    return { ok: true, rows: p.rows, header: p.header, cards: r.cards, warnings: r.warnings, report: r.report };
+  }
+  function myDecl(def) {
+    return { id: def.id, label: def.name, group: MY_GROUP, kind: def.kind, my: true, joinChars: true,
+             filters: { lessons: null, kata: def.kind === 'kotoba' }, sensesScope: def.id,
+             source: function (env, done) {
+               var r = parseMyCsv(this, def.kind, def.csv);
+               if (!r.ok) { done({ status: 'error', message: r.error, warnings: r.warnings || [] }); return; }
+               done({ status: 'ok', cards: r.cards, warnings: r.warnings, report: r.report });
+             } };
+  }
+  var MY_ID = /^my-[0-9a-z]{4,20}$/;
+  function newMyId(now, taken) {
+    var id = 'my-' + Number(now).toString(36), k = 0;
+    while (taken[id]) { k++; id = 'my-' + Number(now).toString(36) + k.toString(36); }
+    return id;
+  }
+  /* Kiểm tra cấu trúc {version, decks:[…]} (cả trong file sao lưu). */
+  function validateMyDecks(o) {
+    if (!o || typeof o !== 'object' || Array.isArray(o)) return { ok: false, error: 'mydecks không phải object' };
+    if (typeof o.version !== 'number' || o.version < 1) return { ok: false, error: 'mydecks thiếu số phiên bản' };
+    if (o.version > 1) return { ok: false, error: 'mydecks từ phiên bản mới hơn (' + o.version + ')' };
+    if (!Array.isArray(o.decks)) return { ok: false, error: 'mydecks.decks không phải mảng' };
+    var seen = {}, out = [];
+    for (var i = 0; i < o.decks.length; i++) {
+      var d = o.decks[i];
+      if (!d || typeof d !== 'object') return { ok: false, error: 'deck thứ ' + (i + 1) + ' không hợp lệ' };
+      if (typeof d.id !== 'string' || !MY_ID.test(d.id)) return { ok: false, error: 'id deck không hợp lệ: ' + d.id };
+      if (seen[d.id]) return { ok: false, error: 'trùng id deck trong file: ' + d.id };
+      if (typeof d.name !== 'string' || !d.name.trim() || d.name.length > MY_NAME_MAX) return { ok: false, error: 'tên deck không hợp lệ: ' + d.id };
+      if (d.kind !== 'kotoba' && d.kind !== 'kanji') return { ok: false, error: 'loại deck không hợp lệ: ' + d.id };
+      if (typeof d.csv !== 'string') return { ok: false, error: 'thiếu CSV của deck ' + d.id };
+      if (utf8Size(d.csv) > MY_LIMIT_DECK) return { ok: false, error: 'deck ' + d.id + ' vượt 1,5 MB' };
+      seen[d.id] = 1;
+      out.push({ id: d.id, name: d.name, kind: d.kind, csv: d.csv, createdAt: typeof d.createdAt === 'number' ? d.createdAt : 0 });
+    }
+    var lim = checkMyLimits(out);
+    if (lim) return { ok: false, error: lim };
+    return { ok: true, decks: out };
+  }
+  function checkMyLimits(decks, one) {
+    if (one !== undefined && utf8Size(one) > MY_LIMIT_DECK) return 'CSV vượt giới hạn 1,5 MB cho một deck.';
+    var total = decks.reduce(function (s, d) { return s + utf8Size(d.csv); }, 0);
+    if (total > MY_LIMIT_TOTAL) return 'Tổng dung lượng deck "Của tôi" vượt giới hạn 4 MB.';
+    return '';
+  }
+  /* Gộp deck từ sao lưu: không xóa deck hiện có. Trùng id (khác nội dung):
+     'overwrite' = thay bằng bản trong file; 'keep-both' = giữ cả hai, deck nhập đổi id. */
+  function mergeMyDecks(cur, inc, mode, now) {
+    var out = cur.map(function (d) { var c = {}; for (var k in d) c[k] = d[k]; return c; }), idx = {}, taken = {};
+    out.forEach(function (d, i) { idx[d.id] = i; taken[d.id] = 1; });
+    var n = 0;
+    inc.forEach(function (d) {
+      var c = {}; for (var k in d) c[k] = d[k];
+      if (idx[c.id] === undefined) { idx[c.id] = out.length; taken[c.id] = 1; out.push(c); return; }
+      var old = out[idx[c.id]];
+      if (old.csv === c.csv && old.name === c.name && old.kind === c.kind) return;
+      if (mode === 'overwrite') { out[idx[c.id]] = c; return; }
+      c.id = newMyId(now + (++n), taken); taken[c.id] = 1; out.push(c);
+    });
+    return out;
+  }
+  function myConflicts(cur, inc) {
+    var m = {}; cur.forEach(function (d) { m[d.id] = d; });
+    return inc.filter(function (d) { var o = m[d.id]; return o && !(o.csv === d.csv && o.name === d.name && o.kind === d.kind); }).length;
+  }
+  function unregister(id) {
+    for (var i = 0; i < registry.length; i++) if (registry[i].id === id) { registry.splice(i, 1); return true; }
+    return false;
+  }
+
   var API = {
     normKey: normKey, splitExample: splitExample, buildCards: buildCards, itemsFromLessons: itemsFromLessons,
     bookSource: bookSource, register: register, get: get, list: function () { return registry.slice(); },
     load: load, statusText: statusText, filterCards: filterCards, summarize: summarize, buildFace: buildFace, splitHanViet: splitHanViet, MAX_COMPOUNDS: MAX_COMPOUNDS, splitKanjiMeaning: splitKanjiMeaning,
-    buildFromRows: buildFromRows, csvSource: csvSource, CSV_COLS: CSV_COLS, CSV_FILES: CSV_FILES
+    buildFromRows: buildFromRows, csvSource: csvSource, CSV_COLS: CSV_COLS, CSV_FILES: CSV_FILES,
+    unregister: unregister, my: { GROUP: MY_GROUP, NAME_MAX: MY_NAME_MAX, LIMIT_DECK: MY_LIMIT_DECK, LIMIT_TOTAL: MY_LIMIT_TOTAL,
+      utf8Size: utf8Size, parse: parseMyCsv, decl: myDecl, newId: newMyId, validate: validateMyDecks,
+      checkLimits: checkMyLimits, merge: mergeMyDecks, conflicts: myConflicts }
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   else root.JPDDecks = API;

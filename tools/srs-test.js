@@ -307,8 +307,13 @@ function checkKanjiDeck(name, res, count) {
     var ok = [c.on ? 'On: ' + win.esc(c.on) : '', c.kun ? 'Kun: ' + win.esc(c.kun) : ''].filter(Boolean).join(' / ');
     if (ok && bk.indexOf('<div class="anki-onkun jp">' + ok + '</div>') < 0) bad.push(c.id + ' On/Kun');
     var comps = (c.comps || []).slice(0, D.MAX_COMPOUNDS);
-    if (comps.length && bk.indexOf('<div class="anki-comps jp">' + comps.map(function (x) { return win.esc(x.w) + (x.k ? '(' + win.esc(x.k) + ')' : ''); }).join(', ') + '</div>') < 0) bad.push(c.id + ' từ ghép');
-    if ((bk.match(/anki-comps jp">([^<]*)</) || ['', ''])[1].split(', ').filter(Boolean).length > D.MAX_COMPOUNDS) bad.push(c.id + ' quá ' + D.MAX_COMPOUNDS + ' từ ghép');
+    // Prompt 4 (E): mỗi từ ghép một <li>, đúng thứ tự, tối đa MAX_COMPOUNDS, không nối ", "
+    if (comps.length && bk.indexOf('<ul class="anki-comps jp">' + comps.map(function (x) { return '<li>' + win.esc(x.w) + (x.k ? '(' + win.esc(x.k) + ')' : '') + '</li>'; }).join('') + '</ul>') < 0) bad.push(c.id + ' từ ghép');
+    var lis = (bk.match(/<ul class="anki-comps jp">(.*?)<\/ul>/) || ['', ''])[1].match(/<li>/g) || [];
+    if (lis.length !== Math.min((c.comps || []).length, D.MAX_COMPOUNDS)) bad.push(c.id + ' số từ ghép ' + lis.length);
+    if (/anki-comps[^>]*>[^<]*, /.test(bk)) bad.push(c.id + ' còn nối ", "');
+    if (!comps.length && bk.indexOf('anki-comps') >= 0) bad.push(c.id + ' khối từ ghép rỗng');
+    if (/<div class="anki-hvmean"><\/div>|<div class="anki-onkun jp"><\/div>/.test(bk)) bad.push(c.id + ' dòng trống');
   });
   if (count) console.log('  ' + name + ': kanji đơn có Hán Việt ở mặt sau ' + withHv + '/' + hs.length);
   t(name + ': thẻ kanji đơn đúng bố cục mới', !bad.length, bad.slice(0, 5));
@@ -384,11 +389,12 @@ t('từ ghép: tag ở mặt sau ("từ ghép của …"/読める)', tagC.every
   YJ.cards.some(function (c) { return c.tag === '読める'; }));
 // (g) ID trước = sau (file ID xuất trước khi sửa, đưa qua biến môi trường ANKI_IDS_BEFORE)
 if (process.env.ANKI_IDS_BEFORE) {
-  var beforeIds = fs.readFileSync(process.env.ANKI_IDS_BEFORE, 'utf8').trim().split(/\r?\n/), nowIds = [];
+  var beforeIds = fs.readFileSync(process.env.ANKI_IDS_BEFORE, 'utf8').trim().split(/\r?\n/), nowIds = [], beforeDecks = {};
+  beforeIds.forEach(function (l) { beforeDecks[l.split('\t')[0]] = 1; });
   [['shokyu-kotoba', RK], ['shokyu-kanji', RJ], ['shochukyu-kotoba', YK], ['shochukyu-kanji', YJ]].forEach(function (x) {
     x[1].cards.forEach(function (c) { nowIds.push(x[0] + '\t' + c.id); });
   });
-  realCsv().forEach(function (x) { x.res.cards.forEach(function (c) { nowIds.push(x.id + '\t' + c.id); }); });
+  realCsv().forEach(function (x) { if (beforeDecks[x.id]) x.res.cards.forEach(function (c) { nowIds.push(x.id + '\t' + c.id); }); });
   t('ID deck sách + deck CSV thật trước = sau (' + beforeIds.length + ')', beforeIds.join('\n') === nowIds.join('\n'));
 } else console.log('  (g) ID trước/sau: bỏ qua (không có ANKI_IDS_BEFORE)');
 t('hiển thị w gốc của mục đầu ((お)釣り sense 2)', !!rk['V|釣り|つり#2|jp2vi'] && rk['V|釣り|つり#2|jp2vi'].w === '（お）釣り');
@@ -473,8 +479,9 @@ realCsv().forEach(function (x) {
 });
 console.log('  Từ ghép (jp2vi, sách + CSV) có hv: tách được ' + splitStat.ok + ', không tách được ' + splitStat.no);
 
-eq('14 deck đăng ký (4 sách + 10 N5–N1)', D.list().map(function (d) { return d.id; }).filter(function (id) { return !/^f-/.test(id); }).length, 14);
-t('chỉ tải file trong danh sách, không có _mau', D.CSV_FILES.length === 10 && D.CSV_FILES.every(function (f) { return /^data\/jlpt\/n[1-5]-(kotoba|kanji)\.csv$/.test(f); }));
+eq('17 deck đăng ký (6 sách + 10 N5–N1 + Somatome)', D.list().map(function (d) { return d.id; }).filter(function (id) { return !/^f-/.test(id); }).length, 17);
+t('chỉ tải file trong danh sách, không có _mau', D.CSV_FILES.length === 11 && D.CSV_FILES.every(function (f) {
+  return /^data\/jlpt\/(n[1-5]-(kotoba|kanji)|somatome-n3-kanji)\.csv$/.test(f); }));
 var KCSV = 'word,reading,meaning,hanviet,vt,note\n' +
   '学校,がっこう,Trường học,HỌC HIỆU,,\n' +          // 2
   'ありがとう,,Cảm ơn,,,\n' +                         // 3
@@ -526,6 +533,93 @@ var pN = { cards: {} };
 S.record(pN, 'shokyu-kotoba', 'V|学校|がっこう|jp2vi', S.EASY, T0);
 t('đã học ở Sách đỏ → không còn mới ở N5', !S.buildQueue(N5.cards, pN, LIM, 'n5-kotoba', T0).fresh.some(function (c) { return c.id === 'V|学校|がっこう|jp2vi'; }));
 t('giới hạn 20 mới áp dụng cho deck CSV', S.buildQueue(mkCards('Z', 60), { cards: {} }, LIM, 'n5-kotoba', T0).fresh.length === 20);
+
+/* ------------------------------------------- Prompt 4: sách xanh, Somatome, Của tôi */
+G('sách xanh');
+var BK = deckOf('chukyu-kotoba'), BJ = deckOf('chukyu-kanji');
+var chukyu = books.filter(function (b) { return b.id === 'chukyu'; })[0];
+var bWords = 0; chukyu.lessons.forEach(function (l) { bWords += (lessons[l.id].vocab || []).length; });
+t('sách xanh: 20 bài, mỗi bài có file', chukyu.lessons.length === 20 && chukyu.lessons.every(function (l) { return !!lessons[l.id]; }));
+t('sách xanh: số từ manifest = số từ trong file', chukyu.lessons.every(function (l) { return l.words === lessons[l.id].vocab.length; }));
+t('sách xanh: không có nghĩa/Hán Việt bịa (m, hv trống)', chukyu.lessons.every(function (l) { return lessons[l.id].vocab.every(function (v) { return v.m === '' && !v.hv; }); }));
+console.log('  sách xanh: ' + bWords + ' từ → Kotoba ' + BK.status + ' ' + BK.cards.length + ' thẻ · Kanji ' + BJ.status + ' ' + BJ.cards.length + ' thẻ');
+t('sách xanh Kotoba: thẻ không nghĩa chỉ 1 chiều jp2vi', BK.status === 'ok' && BK.cards.every(function (c) { return c.dir === 'jp2vi' || c.m; }));
+t('sách xanh Kanji: không có dữ liệu → "chưa có dữ liệu"', BJ.status === 'empty' && D.statusText(BJ) === 'chưa có dữ liệu', [BJ.status, D.statusText(BJ)]);
+var bk = ids(BK), sharedRY = Object.keys(bk).filter(function (k) { return rk[k] || yk[k]; });
+console.log('  sách xanh Kotoba dùng chung ID với sách đỏ/vàng: ' + sharedRY.length + ' (VD ' + sharedRY.slice(0, 3).join(', ') + ')');
+t('sách xanh: ID theo mẫu V|nw|nr|jp2vi', BK.cards.every(function (c) { return /^V\|[^|]+\|[^|]*\|jp2vi$/.test(c.id); }));
+(function () { var seen = {}, dup = []; BK.cards.forEach(function (c) { if (seen[c.id]) dup.push(c.id); seen[c.id] = 1; }); t('sách xanh: không trùng ID trong deck', !dup.length, dup); })();
+t('sách xanh: mặt sau không có dòng nghĩa rỗng (ghi "Sách không in nghĩa")', BK.cards.every(function (c) { var b = html(c, 'back'); return b.indexOf('<div class="mean-big"></div>') < 0 && b.indexOf('Sách không in nghĩa') >= 0; }),
+  BK.cards.filter(function (c) { return html(c, 'back').indexOf('<div class="mean-big"></div>') >= 0; }).slice(0, 3).map(function (c) { return c.id; }));
+t('Sách đỏ/vàng Kotoba vẫn 2 chiều', RK.cards.some(function (c) { return c.dir === 'vi2jp'; }) && YK.cards.some(function (c) { return c.dir === 'vi2jp'; }));
+
+G('Somatome');
+var SOMA = realCsv().filter(function (x) { return x.id === 'somatome-n3-kanji'; })[0];
+t('somatome-n3-kanji.csv nạp được', SOMA && SOMA.res.status === 'ok');
+if (SOMA) {
+  var so = ids(SOMA.res), sh = SOMA.res.cards.filter(function (c) { return c.type === 'H'; });
+  var N3 = realCsv().filter(function (x) { return x.id === 'n3-kanji'; })[0], n3 = N3 ? ids(N3.res) : {};
+  var withN3 = Object.keys(so).filter(function (k) { return n3[k]; }), withBook = Object.keys(so).filter(function (k) { return rj[k] || yj[k]; });
+  console.log('  Somatome: ' + SOMA.res.cards.length + ' thẻ (' + sh.length + ' kanji đơn) · chung ID với n3-kanji ' + withN3.length + ' · với kanji sách đỏ/vàng ' + withBook.length);
+  t('Somatome: 321 kanji đơn', sh.length === 321, sh.length);
+  t('Somatome: cột On chỉ katakana/ー/、', sh.every(function (c) { return !c.on || /^[ァ-ヺー、]+$/.test(c.on); }), sh.filter(function (c) { return c.on && !/^[ァ-ヺー、]+$/.test(c.on); }).map(function (c) { return c.w + ' ' + c.on; }).slice(0, 5));
+  t('Somatome: nghĩa trống, không cảnh báo "thiếu meaning"', sh.every(function (c) { return !c.m; }) && !SOMA.res.warnings.some(function (w) { return /thiếu meaning/.test(w.text); }));
+  var ryu = so['H|留|k2m'], rb = ryu && html(ryu, 'back');
+  t('Somatome 留: HV, On katakana, từ ghép mỗi dòng một từ', !!rb && rb.indexOf('<div class="anki-hvmean"><span class="hanviet">LƯU</span></div>') === 0 &&
+    rb.indexOf('On: リュウ、ル') >= 0 && rb.indexOf('<li>留学(りゅうがく)</li><li>留守(るす)</li><li>書留(かきとめ)</li>') >= 0, rb);
+  t('Somatome: ID kanji đơn H|chữ|k2m như deck khác', !!so['H|留|k2m'] && (!n3['H|留|k2m'] || withN3.indexOf('H|留|k2m') >= 0));
+}
+
+G('deck Của tôi');
+var M = D.my, MAU = fs.readFileSync(path.join(ROOT, 'data/jlpt/_mau-kanji.csv'), 'utf8');
+var def1 = { id: 'my-abc123', name: 'Kanji của tôi', kind: 'kanji', csv: MAU, createdAt: T0 };
+var p1 = M.parse(M.decl(def1), 'kanji', MAU);
+t('CSV mẫu kanji dựng được (dùng JPDDecks.buildFromRows)', p1.ok && p1.cards.length === 18, [p1.ok, p1.error, p1.cards && p1.cards.length]);
+var R1; D.load(M.decl(def1), {}, function (x) { R1 = x; });
+t('deck Của tôi tải được, nhóm "Của tôi"', R1.status === 'ok' && M.decl(def1).group === 'Của tôi' && R1.cards.length === p1.cards.length);
+var r1 = ids(R1);
+t('deck Của tôi dùng chung ID với deck CSV cùng chữ (H|日|k2m)', !!r1['H|日|k2m'] && !!kj['H|日|k2m']);
+var R2; D.load(M.decl({ id: 'my-abc123', name: 'Đổi tên', kind: 'kanji', csv: MAU + '\n' }), {}, function (x) { R2 = x; });
+eq('đổi tên / thay CSV cùng nội dung: ID thẻ giữ nguyên', R2.cards.map(function (c) { return c.id; }), R1.cards.map(function (c) { return c.id; }));
+var MAU2 = MAU.replace(/\s*$/, '\n') + '水,スイ,みず,THỦY,nước,水曜日|すいようび|Thứ tư|\n';
+var R3; D.load(M.decl({ id: 'my-abc123', name: 'x', kind: 'kanji', csv: MAU2 }), {}, function (x) { R3 = x; });
+var r3 = ids(R3);
+t('thay CSV có thêm dòng: ID cũ còn nguyên, có thẻ mới', R1.cards.every(function (c) { return r3[c.id]; }) && !!r3['H|水|k2m']);
+var pg = { cards: {} }; S.record(pg, 'my-abc123', R1.cards[0].id, S.GOOD, T0);
+t('tiến độ theo ID: deck sau khi thay CSV vẫn thấy thẻ đã học', !!pg.cards[R3.cards.filter(function (c) { return c.id === R1.cards[0].id; })[0].id]);
+[['trống', ''], ['chỉ tiêu đề', 'char,meaning\n'], ['thiếu cột', 'tu,nghia\nx,y\n']].forEach(function (b) {
+  var r = M.parse(M.decl(def1), 'kanji', b[1]); t('lỗi tiếng Việt: ' + b[0], !r.ok && /[ơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹđ]/i.test(r.error), r.error);
+});
+t('BOM được bỏ', M.parse(M.decl(def1), 'kanji', '﻿' + MAU).ok);
+t('id mới dạng my-<base36>', /^my-[0-9a-z]+$/.test(M.newId(T0, {})) && M.newId(T0, { ['my-' + T0.toString(36)]: 1 }) !== 'my-' + T0.toString(36));
+var big = new Array(Math.ceil(1.6 * 1024 * 1024 / 10) + 1).join('日,ニチ,,a\n');
+t('giới hạn 1,5 MB / deck', !!M.checkLimits([], big) && !M.checkLimits([], MAU));
+var mid = new Array(Math.ceil(1.4 * 1024 * 1024 / 10) + 1).join('日,ニチ,,a\n');
+t('giới hạn 4 MB tổng', !!M.checkLimits([1, 2, 3].map(function (i) { return { id: 'my-aaaa' + i, csv: mid }; })) && !M.checkLimits([{ id: 'my-aaaa1', csv: mid }]));
+// sao lưu: xuất có mydecks → nhập lại; file cũ không mydecks vẫn nhập được; hỏng → từ chối trước khi ghi
+var ex = S.exportData({ v: 1, cards: pg.cards, susp: {} }, { deckNew: 20 }, { v: 1, decks: {} }, T0);
+ex.mydecks = { version: 1, decks: [def1] };
+var P = win.AnkiBackup.parse(JSON.stringify(ex));
+t('sao lưu mới: nhập lại đủ tiến độ + deck', P.ok && P.cardCount === 1 && P.mydecks.length === 1 && P.mydecks[0].csv === MAU, P.error);
+var old = S.exportData({ v: 1, cards: pg.cards, susp: {} }, {}, { v: 1, decks: {} }, T0);
+var PO = win.AnkiBackup.parse(JSON.stringify(old));
+t('sao lưu cũ (không có mydecks) vẫn nhập được', PO.ok && PO.mydecks.length === 0 && PO.cardCount === 1);
+t('srs.js đọc được file mới (trường mydecks bị bỏ qua)', S.parseBackup(JSON.stringify(ex)).ok);
+[['mydecks không phải object', 5], ['thiếu decks', { version: 1 }], ['version lớn hơn', { version: 2, decks: [] }],
+ ['id sai', { version: 1, decks: [{ id: 'abc', name: 'x', kind: 'kanji', csv: 'a' }] }],
+ ['kind sai', { version: 1, decks: [{ id: 'my-abcd', name: 'x', kind: 'zz', csv: 'a' }] }],
+ ['tên quá 40', { version: 1, decks: [{ id: 'my-abcd', name: new Array(42).join('x'), kind: 'kanji', csv: 'a' }] }]].forEach(function (b) {
+  var e2 = JSON.parse(JSON.stringify(ex)); e2.mydecks = b[1];
+  var r = win.AnkiBackup.parse(JSON.stringify(e2)); t('sao lưu hỏng bị từ chối: ' + b[0], !r.ok, r);
+});
+var cur2 = [def1, { id: 'my-zzzz', name: 'Khác', kind: 'kotoba', csv: 'word,meaning\na,b\n', createdAt: T0 }];
+var inc = [{ id: 'my-abc123', name: 'Khác nội dung', kind: 'kanji', csv: MAU2, createdAt: T0 }, { id: 'my-new1', name: 'Mới', kind: 'kanji', csv: MAU, createdAt: T0 }];
+eq('trùng id khác nội dung: đếm xung đột', M.conflicts(cur2, inc), 1);
+var kb = M.merge(cur2, inc, 'keep-both', T0);
+t('giữ cả hai: deck cũ còn, deck nhập đổi id', kb.length === 4 && kb[0].csv === MAU && kb.filter(function (d) { return d.name === 'Khác nội dung'; })[0].id !== 'my-abc123');
+var ow = M.merge(cur2, inc, 'overwrite', T0);
+t('ghi đè: thay deck trùng, không xóa deck nào', ow.length === 3 && ow[0].csv === MAU2 && ow.some(function (d) { return d.id === 'my-zzzz'; }));
+t('gộp không sửa danh sách hiện tại tại chỗ', cur2[0].csv === MAU && cur2.length === 2);
 
 /* ------------------------------------------------------- trạng thái deck */
 G('deck khác trạng thái ok');

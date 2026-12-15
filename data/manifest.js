@@ -79,4 +79,54 @@
     ]
   });
 
+  /* Sách xanh (Prompt 4): chỉ có danh sách ことば (không nghĩa, không ngữ pháp/kanji)
+     chép từ bản scan; tiêu đề tiếng Việt là bản dịch tiêu đề bài. */
+  JPD.book({
+    id: 'chukyu',
+    name: 'できる日本語 中級 — Sách xanh',
+    tone: 'blue',
+    lessons: [
+      { id: 'chukyu-1',  n: 1,  jp: '新たな出会い', vi: 'Gặp gỡ mới',
+        file: 'data/chukyu/l01.js', words: 79, grammar: 0, kanji: 0, tests: 0, testTypes: '' },
+      { id: 'chukyu-2',  n: 2,  jp: '楽しい食事・上手な買い物', vi: 'Bữa ăn vui, mua sắm khéo',
+        file: 'data/chukyu/l02.js', words: 74, grammar: 0, kanji: 0, tests: 0, testTypes: '' },
+      { id: 'chukyu-3',  n: 3,  jp: '時間を生かす', vi: 'Tận dụng thời gian',
+        file: 'data/chukyu/l03.js', words: 53, grammar: 0, kanji: 0, tests: 0, testTypes: '' },
+      { id: 'chukyu-4',  n: 4,  jp: '地域を知って生活する', vi: 'Hiểu khu vực để sinh sống',
+        file: 'data/chukyu/l04.js', words: 59, grammar: 0, kanji: 0, tests: 0, testTypes: '' },
+      { id: 'chukyu-5',  n: 5,  jp: '緊急事態！', vi: 'Tình huống khẩn cấp!',
+        file: 'data/chukyu/l05.js', words: 93, grammar: 0, kanji: 0, tests: 0, testTypes: '' },
+      { id: 'chukyu-6',  n: 6,  jp: '地図を広げる', vi: 'Mở rộng tấm bản đồ',
+        file: 'data/chukyu/l06.js', words: 105, grammar: 0, kanji: 0, tests: 0, testTypes: '' },
+      { id: 'chukyu-7',  n: 7,  jp: '世代を超えた交流', vi: 'Giao lưu vượt thế hệ',
+        file: 'data/chukyu/l07.js', words: 73, grammar: 0, kanji: 0, tests: 0, testTypes: '' },
+      { id: 'chukyu-8',  n: 8,  jp: '気持ちを伝える', vi: 'Truyền đạt cảm xúc',
+        file: 'data/chukyu/l08.js', words: 72, grammar: 0, kanji: 0, tests: 0, testTypes: '' },
+      { id: 'chukyu-9',  n: 9,  jp: '言葉を楽しむ', vi: 'Vui cùng ngôn từ',
+        file: 'data/chukyu/l09.js', words: 79, grammar: 0, kanji: 0, tests: 0, testTypes: '' },
+      { id: 'chukyu-10', n: 10, jp: '日本を旅する', vi: 'Du lịch Nhật Bản',
+        file: 'data/chukyu/l10.js', words: 108, grammar: 0, kanji: 0, tests: 0, testTypes: '' },
+      { id: 'chukyu-11', n: 11, jp: 'ライフスタイル', vi: 'Lối sống',
+        file: 'data/chukyu/l11.js', words: 112, grammar: 0, kanji: 0, tests: 0, testTypes: '' },
+      { id: 'chukyu-12', n: 12, jp: '心と体の健康', vi: 'Sức khỏe tinh thần và thể chất',
+        file: 'data/chukyu/l12.js', words: 80, grammar: 0, kanji: 0, tests: 0, testTypes: '' },
+      { id: 'chukyu-13', n: 13, jp: 'トレンドに乗ってつながる', vi: 'Bắt kịp xu hướng để kết nối',
+        file: 'data/chukyu/l13.js', words: 87, grammar: 0, kanji: 0, tests: 0, testTypes: '' },
+      { id: 'chukyu-14', n: 14, jp: 'カルチャーショック', vi: 'Sốc văn hóa',
+        file: 'data/chukyu/l14.js', words: 69, grammar: 0, kanji: 0, tests: 0, testTypes: '' },
+      { id: 'chukyu-15', n: 15, jp: '情報社会に生きる', vi: 'Sống trong xã hội thông tin',
+        file: 'data/chukyu/l15.js', words: 79, grammar: 0, kanji: 0, tests: 0, testTypes: '' },
+      { id: 'chukyu-16', n: 16, jp: '学校生活', vi: 'Đời sống học đường',
+        file: 'data/chukyu/l16.js', words: 119, grammar: 0, kanji: 0, tests: 0, testTypes: '' },
+      { id: 'chukyu-17', n: 17, jp: '働くということ', vi: 'Làm việc là gì',
+        file: 'data/chukyu/l17.js', words: 55, grammar: 0, kanji: 0, tests: 0, testTypes: '' },
+      { id: 'chukyu-18', n: 18, jp: '地球に生きる', vi: 'Sống trên Trái Đất',
+        file: 'data/chukyu/l18.js', words: 74, grammar: 0, kanji: 0, tests: 0, testTypes: '' },
+      { id: 'chukyu-19', n: 19, jp: '科学の力', vi: 'Sức mạnh khoa học',
+        file: 'data/chukyu/l19.js', words: 149, grammar: 0, kanji: 0, tests: 0, testTypes: '' },
+      { id: 'chukyu-20', n: 20, jp: '豊かさと幸せ', vi: 'Sung túc và hạnh phúc',
+        file: 'data/chukyu/l20.js', words: 92, grammar: 0, kanji: 0, tests: 0, testTypes: '' }
+    ]
+  });
+
 })();

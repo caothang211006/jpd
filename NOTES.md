@@ -71,6 +71,15 @@
 - 5 file `data/jlpt/n[1-5]-kanji.csv` tạo từ PDF DORA (KANJI_Nx + TỪ VỰNG ĐI KÈM KANJI Nx); báo cáo nghi ngờ, KUN bị cắt, Hán Việt từ ghép: `tools/csv-report-nx.txt`. Âm ON trong PDF in bằng hiragana, giữ nguyên.
 - Thử deck CSV: `node tools/serve.js --port 8080 [--base /jpd/] [--map /data/jlpt/n5-kotoba.csv=data/jlpt/_mau-kotoba.csv] [--log req.txt]`. Test: `node tools/csv-test.js`.
 
+- Prompt 4:
+  - #/anki: nhóm theo thứ tự đăng ký, "Của tôi" luôn đứng sau "JLPT N5–N1" (kể cả chưa có deck). Nhóm JLPT dùng lưới riêng `.anki-grid2` (`repeat(2, minmax(0, 1fr))`, dưới 640px 1 cột; trái Kotoba, phải Kanji, hàng N5 → N1 theo thứ tự đăng ký). `GROUP_CLASS` ở đầu js/anki.js.
+  - Deck "Của tôi": `#/anki/create`, `#/anki/<my-id>/edit` (thay CSV). Khóa `jpd.srs.mydecks.v1` = `{version:1, decks:[{id, name, kind, csv, createdAt}]}` (lưu text CSV gốc, dựng lại thẻ mỗi lần tải; ID thẻ theo nội dung nên đổi tên/thay CSV giữ tiến độ, xóa deck không xóa tiến độ). id `my-<base36 thời gian>`. Giới hạn 1,5 MB/deck, 4 MB tổng (`JPDDecks.my`: parse, decl, validate, checkLimits, merge, conflicts). Khóa hỏng → không ghi đè, báo trên #/anki.
+  - Sao lưu: thêm trường `mydecks` ({version:1, decks}) vào file version 1 (srs.js bỏ qua trường lạ, nên file mới vẫn đọc được ở bản cũ; file cũ không có mydecks vẫn nhập). Nhập: kiểm tra cả mydecks trước khi ghi (`window.AnkiBackup.parse`); trùng id khác nội dung → chọn "Giữ cả hai" (đổi id deck nhập, mặc định) hoặc "Ghi đè deck trùng"; không bao giờ xóa deck đang có.
+  - Sách xanh 中級: `data/chukyu/l01–l20.js` (chỉ danh sách ことば; không nghĩa/Hán Việt/ngữ pháp/kanji — sách không in), deck `chukyu-kotoba` (thẻ không nghĩa chỉ 1 chiều Nhật → Việt: `oneWayIfNoMeaning`; mặt sau ghi "Sách không in nghĩa cho từ này."), `chukyu-kanji` (chưa có dữ liệu). Chi tiết + NGHI NGỜ: tools/blue-check.md.
+  - Somatome: `data/jlpt/somatome-n3-kanji.csv` (từ file xlsx, nghĩa trống) → deck `somatome-n3-kanji` nhóm "Somatome" (`meaningOptional`: không cảnh báo thiếu nghĩa; dòng Hán Việt/nghĩa trống thì bỏ). Báo cáo: tools/csv-report-somatome-n3.txt.
+  - Từ ghép kanji đơn: `<ul class="anki-comps">`, mỗi từ một `<li>` "留学(りゅうがく)".
+  - Nhật ký sự cố/quyết định: tools/run-log.md.
+
 ### Cách thêm deck
 1. Khai báo: `JPDDecks.register({id, label, group, kind: 'kotoba'|'kanji', filters: {lessons: <book id>|null, kata: bool}, sensesScope, source})` (trong decks.js hoặc file nạp sau decks.js, trước anki.js). Không sửa lõi.
 2. `source(env, done)` (có thể bất đồng bộ) gọi `done({cards, warnings, status, message, report})`, status `'ok' | 'empty' | 'error' | 'offline' | 'needs-http'`. env = `{books, loadLessons, senses}`. Lỗi ném ra trong source được JPDDecks.load đổi thành 'error'; danh sách deck vẫn hiện bình thường.
@@ -91,3 +100,4 @@
 - Đã làm (session 3): ngữ pháp sách vàng bài 3–15 theo trang 文型 cuối sách (mẫu 22–121); 5 đề từ vựng + 5 đề ngữ pháp (30 câu/đề) cho bài 3–15.
 - Đã làm (session 3): kanji sách vàng bài 5–15 (chữ số 45–164, theo số in trên trang; bỏ 55–58 心主糸刀 thuộc trang 漢字のパーツ, chưa rõ bài). Phân bài: 5:45–54, 6:59–68, 7:69–79, 8:80–89, 9:90–100, 10:101–111, 11:112–121, 12:122–131, 13:132–141, 14:142–152, 15:153–164.
 - Chưa làm: đề kiểm tra sách vàng bài 1–2; kanji sách vàng bài 1–4 và số 55–58; nhập ảnh các unit còn lại.
+- Đã làm (Prompt 4): lưới JLPT 2 cột; deck "Của tôi" + sao lưu mở rộng; sách xanh (ことば 20 bài, 1711 từ, chưa có nghĩa); deck Somatome N3; từ ghép mỗi dòng một từ. Chưa làm: nghĩa/Hán Việt sách xanh (cần nguồn), deck N5–N1 Kotoba (chưa có CSV), nhãn "Sách vàng" hiện sai cho sách xanh ở thanh tiêu đề bài (js/app.js `bookLabel`, không thuộc phạm vi được sửa).

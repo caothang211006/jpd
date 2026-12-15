@@ -1,0 +1,64 @@
+Báo cáo Somatome N3 - Kanji (data/jlpt/somatome-n3-kanji.csv)
+
+Nguồn thực tế: Danh_sach_Kanji_N3_Soumatome.xlsx (sheet "Danh Sách Kanji N3 Full"), KHÔNG phải Kanji_N3_Somatome.pdf như mô tả.
+Cấu trúc nguồn: STT, Bài, Kanji, Hán Việt, Âm On, Âm Kun, Từ vựng (ngăn " / "), Cách đọc, Ý nghĩa. Không có tuần/ngày; có 18 bài (Bài 1, Bài 2, Bài 3, Bài 4, Bài 5, Bài 6, Bài 7, Bài 8, Bài 9, Bài 10, Bài 11, Bài 12, Bài 13, Bài 14, Bài 15, Bài 16, Bài 17, Bài 18).
+Đã xuất: 321 / 323 (theo STT 1..323 của nguồn; bỏ 2 dòng trùng chữ)
+
+TRÙNG CHỮ (giữ lần đầu):
+  STT 292 術 (Bài 16): trùng STT 80, chỉ giữ lần đầu
+  STT 304 相 (Bài 17): trùng STT 21, chỉ giữ lần đầu
+
+NGHI NGỜ (40, nguyên văn, không sửa):
+  STT 8 断: Kun "tた・わる / ことわ・る" có chữ Latin, để trống
+  STT 30 快: Kun "kokoro・yoi" có chữ Latin, để trống
+  STT 43 整: Kun "to整・える" có chữ Latin, để trống
+  STT 61 営: Kun "iいとな・む" có chữ Latin, để trống
+  STT 69 全: Kun "matった・く" có chữ Latin, để trống
+  STT 72 解: Kun "toと・く" có chữ Latin, để trống
+  STT 76 園: Kun "sono" có chữ Latin, để trống
+  STT 100 消: cách đọc "kesu" của 消す không phải kana thuần, để trống
+  STT 110 授: Kun "sazuk・eru" có chữ Latin, để trống
+  STT 124 限: Kun "限・る" không phải kana thuần
+  STT 183 商: Kun "商・う" không phải kana thuần
+  STT 201 絡: Kun "karam・u" có chữ Latin, để trống
+  STT 209 在: Kun "ar・u" có chữ Latin, để trống
+  STT 214 達: Kun "tachi" có chữ Latin, để trống
+  STT 225 持: Kun "mo・つ" có chữ Latin, để trống
+  STT 226 失: Kun "ushina・う" có chữ Latin, để trống
+  STT 233 移: Kun "utsur・u / utsus・u" có chữ Latin, để trống
+  STT 239 練: Kun "ne・る" có chữ Latin, để trống
+  STT 240 最: Kun "moっとも" có chữ Latin, để trống
+  STT 247 宿: Kun "yado" có chữ Latin, để trống
+  STT 249 君: cách đọc "～くん" của 〜君 không phải kana thuần, để trống
+  STT 250 結: Kun "musu・ぶ" có chữ Latin, để trống
+  STT 252 祝: Kun "iわ・う" có chữ Latin, để trống
+  STT 285 求: Kun "motome・る" có chữ Latin, để trống
+  STT 290 務: Kun "tsuto・める" có chữ Latin, để trống
+  STT 297 戦: Kun "tataka・う" có chữ Latin, để trống
+  STT 305 化: Kun "ba・ける" có chữ Latin, để trống
+  STT 307 原: Kun "hara" có chữ Latin, để trống
+  STT 308 因: Kun "yora・ず" có chữ Latin, để trống
+  STT 309 際: Kun "kawa" có chữ Latin, để trống
+  STT 311 活: Kun "iki・る" có chữ Latin, để trống
+  STT 313 政: Kun "matsurigoto" có chữ Latin, để trống
+  STT 315 改: Kun "ara・ためる" có chữ Latin, để trống
+  STT 316 否: Kun "ina" có chữ Latin, để trống
+  STT 317 的: Kun "mato" có chữ Latin, để trống
+  STT 319 欠: Kun "ka・ける" có chữ Latin, để trống
+  STT 320 専: Kun "mopっぱら" có chữ Latin, để trống
+  STT 321 亡: Kun "na・くなる" có chữ Latin, để trống
+  STT 322 忙: Kun "isoga・しい" có chữ Latin, để trống
+  STT 323 忘: Kun "wasu・れる" có chữ Latin, để trống
+
+KHÔNG PHÂN LOẠI ON/KUN: 0 (nguồn đã tách sẵn cột On và Kun; không cần phân loại theo từ ghép)
+
+Số làm sạch hình thức: ghép dòng 0 (nguồn là bảng, không ngắt dòng); Ƣ/ƣ đổi 0; marker bỏ 0;
+  On: hiragana → katakana 0 ô (đổi cơ học); " / " → "、" trong On, Kun; "-" → trống.
+
+CỘT ON (Phần E): kiểm tra mọi ô On chỉ gồm katakana, ー, 、 — số dòng phải đổi hiragana → katakana: 0.
+
+HÁN VIỆT TỪ GHÉP: 0 / 756 (nguồn không có cột Hán Việt cho từ ghép; tất cả để trống).
+Từ có kanji mà hanviet trống: 駐車場, 駐輪場, 無料, 無理, 無断, 満車, 満員, 不満, 方向, 向かう, 向こう, 禁止, 禁煙, 関心, 関係, 関連, 係員, 関係, 断水, 断る, 無断, 横断, 横断歩道, 横, 押す, 押し入れ, 入学式, 卒業式, 数式, 送信, 信用, 自信, 信号, 電話番号, 号車, 正確, 確認, 確かめる, 確認, 認められる, 飛行機, 飛ぶ, 非常, 非常口, 日常, 正常, 非常, 階段, 3階, 階段, 段階, 手段, 値段, 相談, 相手, 首相, 危険, 危ない, 危険, 保険, 険しい, 捨てる, 投げ捨てる, 路線, 新幹線, 白線, 全面, 画面, 面接, 普通, 普及, 各駅, 各国, 各自, 目次, 次回, 次, 快速, 快適, 速度, 快速, 速い, 通過, 過去, 過ぎる, 鉄道, 地下鉄, 指定, 指, 指輪, 定期, 予定, 安定, 指定席, 自由席, 出席, 自由, 理由, 不自由, 番号, 順番, 番線, 窓, 窓口, 右側, 左側, 窓側, 通路, 道路, 線路, 停留所, 停車, 停電, 整理, 調整, 整理券, 乗車券, 旅券, 回数券, 現金, 表現, 現実, 両親, 両方, 両替え, 両替え, 着替え, 優先, 優しい, 俳優, 座席, 座る, 口座, 降車, 降る, 降りる, 未定, 未来, 未満, 週末, 月末, 年末, 若い, 若者, 毎晩, 今晩, 晩ご飯, 島, 半島, 皿, 灰皿, 出血, 血, 血液, 救助, 助ける, 助詞, 準備, 基準, 準備, 設備, 備える, 営業, 経営, 開閉, 閉まる, 閉じる, 案内, 提案, 案, 案内, 国内, 室内, 予定, 予約, 予測, 予約, 約束, 約, 禁煙, 煙, 喫煙, 本当, 当たる, 当たり前, 安全, 全部, 全員, お客様, 観客, 乗客, お客様, 様子, 理解, 解答, 解説, 協力, 協会, 協定, お願い, 願書, 観光, 観客, 観察, 公園, 動物園, 遊園地, 空港, 港, 遊ぶ, 遊園地, 美しい, 美術, 美人, 技術, 手術, 美術, 神社, 神様, 神経, お寺, 寺院, 市役所, 役員, 役に立つ, 郵便, 郵便局, 郵便局, 薬局, 結局, 交通, 交番, 交換, 交差点, 差別, 点, 交差点, 欠点, 橋, 歩道橋, 公園, 公立, 公平, 受付, 受ける, 受験, 受付, 片付ける, 付く, 外科, 内科, 教科書, 鼻, 耳鼻科, 主婦, 婦人, 産婦人科, 人形, 形, 図形, 骨, 骨折, 折る, 折れる, 右折, 困る, 困難, 消防, 消す, 消しゴム, 予防, 防止, 消防, 救急車, 救う, 警察, 警報, 警察, 観察, 事故, 故障, 伝言, 伝える, 伝わる, 絵, 絵本, 絵はがき, 番組, 組み立てる, 約束, 花束, 授業, 教授, 渡る, 渡す, 昔, 昔話, 必要, 重要, 要る, 冷蔵庫, 冷たい, 冷える, 冷蔵庫, 貯蔵, 冷凍, 凍る, 金庫, 車庫, 冷蔵庫, 召し上がる, 保存, 保険, 保存, 存じる, 必要, 必死, 必ず, 費用, 消費者, 会費, 期間, 定期, 長期, 期限, 限界, 限定, 製品, 日本製, 製造, 造る, 賞金, 賞品, 方法, 文法, 法律, 温度, 気温, 温かい, 販売, 自動販売機, 飛行機, 機械, 機会, 増加, 増える, 増やす, 減少, 減る, 減らす, 数量, 大量, 氷, 氷山, 返事, 返す, お湯, 湯船, 材料, 教材, 卵, 卵焼き, 牛乳, 乳歯, 粉, 小麦粉, 袋, 手袋, ゴミ袋, 混雑, 混ぜる, 焼く, 焼肉, 発表, 表面, 表, 裏, 裏返し, 留学, 留守, 書留, 守る, 留守, 濃い, 濃度, 薄い, 薄める, 部長, 部屋, 部分, 数学, 数字, 数える, 事件, 条件, 件名, 再来週, 再生, 再び, 面接, 直接, 接続, 継続, 続ける, 指示, 表示, 戻る, 戻す, 完成, 完全, 完了, 終了, 登る, 登山, 登録, 記録, 録音, 録画, 教育, 育てる, 種類, 種, 種類, 書類, 医師, 教師, 看護師, 妻, 夫妻, 乗馬, 馬, 石油, 石鹸, 石, 砂糖, 砂, 食塩, 塩, 石油, 醤油, 油, 緑茶, 緑, 紅茶, 口紅, 数冊, 1冊, 個人, 個数, 枚数, 1枚, 広告, 報告, 便利, 利用, 利益, 割合, 割引, 割る, 倍, 2倍, 値段, 値上げ, 値下げ, 商品, 商店, 支店, 支払う, 支払い, 払う, 米国, 米, 初級, 中級, 上級, 残業, 残念, 残る, 大型, 小型, 新型, 消費税, 税金, 込む, 申込む, 価格, 定価, 価値, 合格, 価格, 申込む, 申し上げる, 日記, 記入, 記事, 例, 例えば, 年齢, 高齢, 20歳, 性別, 性格, 男性, 連絡, 連れ, 連絡, 届く, 届ける, 自宅, 宅急便, 配達, 心配, 配る, 希望, 失望, 荷物, 出荷, 交換, 乗り換え, 金額, 半額, 現在, 不在, 存在, 取る, 受け取る, 預金, 預ける, 衣服, 衣類, 参加, 参考, 参る, 友達, 配達, 上達, 通勤, 勤める, 携帯電話, 時間帯, 細かい, 細い, 戸, 雨戸, 琵琶湖, 湖, 船, 船長, 四角い, 三角形, 角, 夫婦, 夫, 苦しい, 苦手, 苦い, お礼, 礼儀, 失礼, 気持ち, 持ち物, 失敗, 失業, 汗, 汗をかく, 残念, 記念, 涙, 涙が出る, 笑う, 笑顔, 調べる, 体調, 調整, 調査, 検査, 移動, 移る, 難しい, 困難, 簡単, 単語, 単位, 簡単, 感動, 感想, 感じる, 想像, 感想, 練習, 訓練, 最近, 最初, 最後, 快適, 適当, 選ぶ, 選手, 選挙, 違う, 間違い, 直接, 直す, 復習, 回復, 往復, 辞書, 辞める, 宿題, 宿泊, 昨日, 昨年, 君, 〜君, 結婚, 結果, 結論, 結婚, 婚約, お祝い, 祝日, 曲がる, 曲, 奥, 奥さん, 寝る, 寝室, 痛い, 頭痛, 熱, 熱い, 虫, 虫歯, 歯, 歯医者, 政治, 治療, 治る, 汚い, 汚れる, 並ぶ, 並べる, 他の, その他, 身長, 身分, お酒, 酒屋, 吸う, 呼吸, 欲しい, 意欲, 睡眠, 眠い, 皮, 皮肉, 息, 息子, 厚い, 泣く, 鳴く, 鳴る, 最初, 初めて, 泊まる, 宿泊, 葉, 言葉, 紅葉, 報告, 天気予報, 晴れ, 晴れる, 雲, 吹く, 暖房, 暖かい, 雪, 大雪, 地震, 震度, 波, 津波, 要求, 求人, 募集, 募金, 職業, 職場, 内容, 美容院, 課長, 第1課, 事務所, 公務員, 看板, 黒板, 優勝, 勝つ, 勝負, 負ける, 投手, 投げる, 結果, 果物, 戦争, 戦う, 経済, 経験, 経つ, 経済, 済む, 完成, 成長, 貿易, 貿易, 易しい, 輸出, 輸入, 文化, 化学, 化粧, 比較, 比べる, 原料, 原因, 原因, 国際, 実際, 会議, 議員, 生活, 活動, 大変, 変化, 変える, 政治, 政府, 政府, 改正, 改札, 否定, 目的, 具体的, 実験, 実際, 実, 欠点, 欠席, 専門, 専門家, 死亡, 亡くなる, 忙しい, 忘年会, 忘れる
+
+meaning (nghĩa chữ đơn) để trống theo yêu cầu; nguồn không có nghĩa riêng cho chữ đơn.
+  STT 140 留 (On "リュウ、ル"): âm "ル" chỉ xuất hiện trong từ 留守 (るす) — âm On đặc biệt, giữ nguyên.

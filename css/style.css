@@ -11,6 +11,7 @@
   --accent-soft: #fbeceb;
   --gold: #c08a1e;           /* the yellow book */
   --gold-soft: #fbf3e0;
+  --blue: #2f6fa8;           /* the blue book (Prompt 4) */
   --ok: #2f7d4f;
   --ok-soft: #e7f3ec;
   --bad: #b5342c;
@@ -36,6 +37,7 @@
     --accent-soft: #2e1f20;
     --gold: #e0b054;
     --gold-soft: #2c2417;
+    --blue: #6ea8dc;
     --ok: #6cc48d;
     --ok-soft: #1c2a21;
     --bad: #e2685f;
@@ -56,6 +58,7 @@
   --accent-soft: #2e1f20;
   --gold: #e0b054;
   --gold-soft: #2c2417;
+  --blue: #6ea8dc;
   --ok: #6cc48d;
   --ok-soft: #1c2a21;
   --bad: #e2685f;
@@ -182,6 +185,7 @@ h2 { font-size: 17px; margin: 30px 0 12px; }
 .book-dot { width: 11px; height: 11px; border-radius: 3px; flex: none; }
 .book-dot.red { background: var(--accent); }
 .book-dot.gold { background: var(--gold); }
+.book-dot.blue { background: var(--blue); }
 .book-head .note { color: var(--ink-faint); font-size: 13px; margin-left: auto; }
 
 .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); }
@@ -202,6 +206,7 @@ h2 { font-size: 17px; margin: 30px 0 12px; }
   color: var(--accent); text-transform: uppercase;
 }
 .lesson-card.gold .num { color: var(--gold); }
+.lesson-card.blue .num { color: var(--blue); }
 .lesson-card .title { font-family: var(--jp); font-size: 19px; margin: 3px 0 2px; }
 .lesson-card .vi { font-size: 13.5px; color: var(--ink-soft); }
 .lesson-card .meta { margin-top: 11px; font-size: 12px; color: var(--ink-faint); display: flex; gap: 10px; }
@@ -623,6 +628,38 @@ ruby { ruby-position: over; }
 .anki-hvmean { font-size: 21px; line-height: 1.45; }
 .anki-hvmean .hanviet { font-weight: 700; letter-spacing: .03em; color: var(--gold); }
 .anki-onkun { font-size: 17px; color: var(--ink); line-height: 1.6; }
-.anki-comps { font-size: 16px; color: var(--ink-soft); line-height: 1.7; }
+.anki-comps {
+  list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; text-align: center;
+  font-size: 16px; color: var(--ink-soft); line-height: 1.5;
+}
+.anki-comps li { margin: 0; padding: 0; }
 .anki-hvsplit { font-size: 16px; font-weight: 600; letter-spacing: .02em; color: var(--gold); line-height: 1.6; }
 .anki-hvsplit .jp { font-family: var(--jp); font-weight: 500; color: var(--ink); letter-spacing: 0; }
+
+/* Ôn Anki (Prompt 4): JLPT lưới 2 cột (trái Kotoba, phải Kanji; hàng N5 → N1) */
+.anki-decks.anki-grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.anki-deck { display: flex; flex-direction: column; }
+.anki-deck .anki-deck-actions { margin-top: auto; }
+/* deck chưa có dữ liệu / đang tải: gọn */
+.anki-deck[data-status="empty"], .anki-deck[data-status="loading"], .anki-deck[data-status="needs-http"],
+.anki-deck[data-status="offline"] { padding: 10px 16px; }
+.anki-deck[data-status="empty"] .anki-deck-status { margin-top: 4px; font-size: 13px; color: var(--ink-faint); }
+@media (max-width: 639px) {
+  .anki-decks.anki-grid2 { grid-template-columns: minmax(0, 1fr); }
+}
+/* deck "Của tôi": tạo / thay CSV / quản lý */
+.anki-group + .toolbar { margin-bottom: 10px; }
+.anki-group + .toolbar .btn, .anki-my .btn { text-decoration: none; }
+.anki-group + .toolbar + .note, .anki-group + .toolbar + .anki-error + .note { color: var(--ink-faint); font-size: 14px; }
+.anki-field-wide { grid-column: 1 / -1; margin-top: 10px; }
+.anki-textarea {
+  width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--bg); color: var(--ink); font: 14px/1.5 var(--jp); resize: vertical;
+}
+.anki-field input:disabled, .anki-chips .btn:disabled { opacity: .6; }
+.anki-preview { margin-top: 12px; }
+.anki-tablewrap { overflow-x: auto; max-width: 100%; }
+.anki-table { border-collapse: collapse; font-size: 13.5px; min-width: 100%; }
+.anki-table th, .anki-table td { border-bottom: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.anki-table th { color: var(--ink-faint); font-weight: 600; }
+.anki-confirm { margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: var(--bad-soft); color: var(--ink); }
