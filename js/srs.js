@@ -131,6 +131,13 @@
     return days.decks[deckId];
   }
 
+  /* Học thêm: cộng n thẻ vào giới hạn của hôm nay (kind 'new' | 'review'). Hết ngày tự về 0. */
+  function extend(progress, kind, n, now) {
+    var days = dayCounters(progress, now);
+    if (kind === 'new') days.bn = (days.bn || 0) + n; else days.br = (days.br || 0) + n;
+    return days;
+  }
+
   /* Ghi một lượt trả lời vào progress (sửa progress). Trả về bản ghi mới. */
   function record(progress, deckId, cardId, rating, now) {
     progress.cards = progress.cards || {};
@@ -186,8 +193,10 @@
     laterLearn.sort(function (a, b) { return pc[a.id].due - pc[b.id].due; });
     review.sort(function (a, b) { return pc[a.id].dd - pc[b.id].dd || cmp(a.id, b.id); });
 
-    var newLeft = Math.max(0, Math.min(limits.deckNew - dc.n, limits.totalNew - days.n));
-    var revLeft = Math.max(0, Math.min(limits.deckRev - dc.rv, limits.totalRev - days.rv));
+    // days.bn / days.br: số thẻ "học thêm" người dùng xin thêm trong ngày (nút Học thêm)
+    var bn = days.bn || 0, br = days.br || 0;
+    var newLeft = Math.max(0, Math.min(limits.deckNew + bn - dc.n, limits.totalNew + bn - days.n));
+    var revLeft = Math.max(0, Math.min(limits.deckRev + br - dc.rv, limits.totalRev + br - days.rv));
     var reviewDue = review.length, freshAll = fresh.length;
     review = review.slice(0, revLeft);
     fresh = fresh.slice(0, newLeft);
@@ -309,7 +318,7 @@
   var SRS = {
     C: C, MIN: MIN, DAY: DAY, AGAIN: AGAIN, HARD: HARD, GOOD: GOOD, EASY: EASY,
     dayIndex: dayIndex, answer: answer, preview: preview, formatInterval: formatInterval,
-    reviewIntervals: reviewIntervals, record: record, dayCounters: dayCounters,
+    reviewIntervals: reviewIntervals, record: record, extend: extend, dayCounters: dayCounters,
     buildQueue: buildQueue, nextCard: nextCard, isLearning: isLearning, isReview: isReview,
     suspend: suspend, unsuspend: unsuspend, makeUndo: makeUndo,
     emptyProgress: emptyProgress, exportData: exportData, parseBackup: parseBackup, applyBackup: applyBackup
