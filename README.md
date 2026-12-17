@@ -1,12 +1,14 @@
 # JPD — web học tiếng Nhật できる日本語
 
 Mở bằng cách **double-click `index.html`**. Không cần cài gì, không cần internet.
-Tiến độ (từ đã thuộc, điểm quiz) lưu trong localStorage của trình duyệt.
+Tiến độ (từ đã thuộc, điểm quiz, lịch Ôn Anki) lưu trong localStorage của trình duyệt.
+Deck JLPT N5–N1 / Somatome đọc file CSV nên cần chạy qua http (xem "Cách chạy").
+Bản web: https://caothang211006.github.io/jpd/
 
 ## Đang có gì
 
 Giáo trình của lớp là **できる日本語 初級** ("sách đỏ", 15 bài) — sau đó là
-**できる日本語 初中級** ("sách vàng", 15 bài).
+**できる日本語 初中級** ("sách vàng", 15 bài) và **できる日本語 中級** ("sách xanh", 20 bài).
 
 | Bài | Từ vựng | Ngữ pháp | Kanji |
 |-----|---------|----------|-------|
@@ -34,27 +36,26 @@ slide bài 8–11 hoặc đã gặp ở bài trước thì không lặp lại), 
 Hán–Việt và từ ghép lấy từ chính từ vựng của bài.
 
 Sách vàng (**できる日本語 初中級**) cũng đã có nội dung đầy đủ cho cả 15 bài
-(từ vựng + ngữ pháp). Giáo trình gốc của sách vàng không có danh sách kanji
-riêng theo bài (khác với sách đỏ chỉ có ở bài 8–11), nên kanji sách vàng được nhập từ trang kanji của sách
-(bài 5–15); bài 1–4 chưa có.
+(từ vựng + ngữ pháp + kanji). Kanji nhập theo trang/sổ kanji của sách; 8 chữ thuộc
+mục 見て、わかる (bài 2–4) nằm ở phần **読める** (chỉ đọc), không tạo thẻ kanji.
 
 | Bài | Từ vựng | Ngữ pháp | Kanji |
 |-----|---------|----------|-------|
-| 1 新しい一歩 | 50 | 5 | — |
-| 2 楽しいショッピング | 64 | 8 | — |
-| 3 私の目標 | 64 | 7 | — |
-| 4 住んでいる町 | 49 | 8 | — |
-| 5 大変な１日 | 53 | 6 | — |
-| 6 旅行に行こう | 62 | 5 | — |
-| 7 西川さんの家 | 70 | 5 | — |
-| 8 ありがとう | 34 | 6 | — |
-| 9 アルバイト先で | 87 | 9 | — |
-| 10 旅行に行って | 88 | 7 | — |
-| 11 地域社会の中で | 45 | 6 | — |
-| 12 私の健康法 | 59 | 5 | — |
-| 13 親の気持ち・子の気持ち | 44 | 10 | — |
-| 14 イベント・行事 | 89 | 6 | — |
-| 15 気になるニュース | 57 | 8 | — |
+| 1 新しい一歩 | 50 | 5 | 15 |
+| 2 楽しいショッピング | 64 | 8 | 13 |
+| 3 私の目標 | 64 | 7 | 16 |
+| 4 住んでいる町 | 49 | 8 | 17 |
+| 5 大変な１日 | 53 | 6 | 10 |
+| 6 旅行に行こう | 62 | 5 | 10 |
+| 7 西川さんの家 | 70 | 5 | 11 |
+| 8 ありがとう | 34 | 6 | 10 |
+| 9 アルバイト先で | 87 | 9 | 11 |
+| 10 旅行に行って | 88 | 7 | 11 |
+| 11 地域社会の中で | 45 | 6 | 10 |
+| 12 私の健康法 | 59 | 5 | 10 |
+| 13 親の気持ち・子の気持ち | 44 | 10 | 10 |
+| 14 イベント・行事 | 89 | 6 | 11 |
+| 15 気になるニュース | 57 | 8 | 12 |
 
 Tab Flashcard có 2 bộ thẻ: **Từ vựng** và **Kanji & từ ghép**.
 
@@ -124,9 +125,55 @@ trang chủ và ở từng bài luôn khớp với những gì đã ôn gộp.
   câu できること (mô tả kỹ năng) của từng ST — chỗ nào vị trí trong bảng không
   khớp ngữ nghĩa rõ ràng thì ưu tiên xếp theo chủ đề của bài thay vì theo đúng
   vị trí dòng.
-- **Kanji**: giáo trình sách vàng không có danh sách kanji riêng theo bài
-  (khác sách đỏ có slide kanji cho bài 8–11), nên mảng `kanji` để trống ở toàn
-  bộ 15 bài — không phải thiếu sót.
+- **Kanji**: trang/sổ kanji của sách (bài 1–15, 175 chữ; chi tiết trong
+  `tools/data-fixes.md`). Từ ghép có Hán Việt (`hv`).
+
+### Sách xanh (できる日本語 中級)
+
+- **Từ vựng** (20 bài, 1711 từ): chép từ danh sách ことば cuối mỗi bài trong bản scan.
+- **Kanji** (699 chữ, 2109 từ ghép, 95 読める): từ **漢字たまご 中級** (giáo trình kanji
+  đi kèm). Thiếu 9 chữ 第10課② (số 331–339) vì bản scan thiếu trang.
+- **Nghĩa tiếng Việt, Hán Việt, nhóm động từ**: sách KHÔNG in → do AI điền (Lần 4),
+  mọi mục có `aiCheck: true`, cần người kiểm tra. Cách đọc AI thêm có `kCheck: true`.
+  Thống kê + danh sách mục nghi ngờ: `tools/blue-check.md`.
+- Chưa có ngữ pháp và đề kiểm tra.
+
+## Ôn Anki (`#/anki`)
+
+Ôn lặp ngắt quãng kiểu SM-2 (`js/srs.js`): thẻ mới / đang học / ôn, ngày mới
+bắt đầu lúc 5:00, thẻ anh em (2 chiều của một từ, thẻ A/B của một chữ) không ra
+cùng ngày, giới hạn thẻ mới/ôn mỗi ngày, bỏ thẻ + hoàn tác. `#/anki/settings`:
+giới hạn, dung lượng, **sao lưu / khôi phục** (tiến độ + deck "Của tôi") ra file JSON.
+
+Ba loại thẻ:
+
+- **Từ vựng**: 2 chiều Nhật → Việt và Việt → Nhật (deck Kotoba).
+- **Kanji A** (chữ → nghĩa) và **Kanji B** (Hán Việt + nghĩa → chữ): mỗi chữ 2 thẻ.
+- **Từ ghép**: 1 chiều, mặt sau là cách đọc + Hán Việt — nghĩa.
+
+`#/anki/<deck>/list`: danh sách thẻ của deck (tìm không dấu, lọc trạng thái
+Mới/Đang học/Ôn/Đã bỏ và loại thẻ, bấm dòng để xem 2 mặt).
+
+Deck:
+
+| Deck | Nguồn |
+|---|---|
+| Sách đỏ / vàng / xanh — Kotoba, Kanji | dữ liệu bài trong `data/` |
+| JLPT N5–N1 Kanji | `data/jlpt/n5-kanji.csv` … `n1-kanji.csv` (định dạng: `tools/CSV-FORMAT.md`) |
+| Somatome N3 Kanji | `data/jlpt/somatome-n3-kanji.csv` |
+| Của tôi | tự tạo từ file CSV tại `#/anki/create`, lưu trong trình duyệt |
+
+Deck JLPT Kotoba N5–N1 đã có chỗ trong danh sách nhưng chưa có file CSV (0 thẻ).
+
+## Tìm kiếm
+
+Tab Từ vựng / Kanji (`#/all/vocab`, `#/all/kanji`) có ô tìm trong **tất cả** các bài
+của 3 sách: khớp kanji, kana (katakana = hiragana), tiếng Việt có hoặc không dấu.
+
+## Đề ôn tổng hợp
+
+`de-on/de-on-tong-hop-1-8.docx`: đề ôn tổng hợp unit 1–8 (file Word để in).
+Đề kiểm tra trong app: tab Kiểm tra (`#/all/quiz`, gộp nhiều bài).
 
 ## Thêm nội dung cho một bài mới
 
@@ -169,10 +216,48 @@ js/flash.js         flashcard (Space lật, ← →, Enter đánh dấu)
 js/grammar.js       tra ngữ pháp
 js/kanji.js         kanji theo bài
 js/quiz.js          trắc nghiệm + xem lại câu sai
-data/manifest.js    danh mục 2 quyển × 15 bài
+js/browse.js        trang chọn bài theo sách (#/all/<tab>)
+js/search.js        tìm trong tất cả các bài
+js/study.js         ôn gộp nhiều bài (#/study)
+js/srs.js           thuật toán SM-2 (không DOM)
+js/decks.js         khai báo deck, dựng thẻ, danh sách thẻ
+js/csv.js           đọc CSV
+js/anki.js          giao diện Ôn Anki (#/anki)
+js/util.js          hàm dùng chung
+data/manifest.js    danh mục 3 quyển (15 + 15 + 20 bài)
 data/shokyu/*.js    nội dung từng bài (sách đỏ)
 data/shochukyu/*.js nội dung từng bài (sách vàng)
-reference/*.txt     text đã giải mã từ PDF gốc, để đối chiếu
+data/chukyu/*.js    nội dung từng bài (sách xanh)
+data/jlpt/*.csv     deck kanji JLPT N5–N1, Somatome N3, file mẫu _mau-*.csv
+data/anki-senses.js quyết định gộp/tách nghĩa cho thẻ Anki
+de-on/              đề ôn tổng hợp (Word)
+tools/              công cụ kiểm tra, báo cáo, ghi chú dữ liệu (xem dưới)
 ```
+
+## Công cụ (`tools/`, chạy bằng Node, không cần cài thư viện)
+
+```
+node tools/serve.js --port 8080 --base /jpd/   máy chủ tĩnh, mở http://localhost:8080/jpd/index.html
+node tools/srs-test.js                         test SRS + deck + thẻ
+node tools/csv-test.js                         test đọc CSV + dựng deck từ CSV
+node tools/order-check.js [--dump]             mã băm thứ tự câu/đáp án của mọi đề
+node tools/anki-report.js                      báo cáo số thẻ từng deck → tools/anki-report.txt
+```
+
+Ghi chú dữ liệu: `tools/data-fixes.md` (mọi lần sửa data), `tools/run-log.md`,
+`tools/blue-check.md` (sách xanh), `tools/CSV-FORMAT.md`, `tools/csv-report-*.txt`.
+
+## Cách chạy
+
+- Học bình thường: mở `index.html` (file://).
+- Deck CSV (JLPT, Somatome) và giả lập GitHub Pages: `node tools/serve.js --port 8080 --base /jpd/`
+  rồi mở `http://localhost:8080/jpd/index.html`.
+
+## Chưa làm
+
+- Sách xanh: ngữ pháp, đề kiểm tra; người kiểm tra lại nghĩa/Hán Việt AI điền (`aiCheck`).
+- 9 kanji 第10課② sách xanh (bản scan thiếu trang).
+- Deck JLPT Kotoba N5–N1 (chưa có CSV).
+- Đề kiểm tra sách vàng bài 1–2.
 
 

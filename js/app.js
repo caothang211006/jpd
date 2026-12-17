@@ -48,9 +48,10 @@
                           '<ruby>$1<rt>$2</rt></ruby>');
   };
 
-  /* "Đỏ 3" / "Vàng 12" và "Sách đỏ" / "Sách vàng" */
-  window.bookShort = function (book) { return book.tone === 'red' ? 'Đỏ' : 'Vàng'; };
-  window.bookLabel = function (book) { return book.tone === 'red' ? 'Sách đỏ' : 'Sách vàng'; };
+  /* "Đỏ 3" / "Vàng 12" / "Xanh 5" và "Sách đỏ" / "Sách vàng" / "Sách xanh" theo book.tone */
+  var BOOK_TONE = { red: ['Đỏ', 'Sách đỏ'], gold: ['Vàng', 'Sách vàng'], blue: ['Xanh', 'Sách xanh'] };
+  window.bookShort = function (book) { var t = BOOK_TONE[book.tone]; return t ? t[0] : book.name; };
+  window.bookLabel = function (book) { var t = BOOK_TONE[book.tone]; return t ? t[1] : book.name; };
   /* "Vàng 4" theo id bài; '' nếu không có trong manifest. */
   window.lessonShort = function (id) {
     var m = JPD.meta(id);
@@ -114,7 +115,7 @@
               cta('all-quiz', 'Đề kiểm tra gộp nhiều bài',
                   'Gộp câu hỏi kiểm tra (từ vựng / ngữ pháp) của nhiều bài thành một đề') +
               cta('anki', 'Ôn Anki',
-                  'Ôn lặp ngắt quãng từ vựng và kanji Sách đỏ, Sách vàng theo lịch kiểu Anki') +
+                  'Ôn lặp ngắt quãng từ vựng và kanji Sách đỏ, vàng, xanh và JLPT theo lịch kiểu Anki') +
             '</div>';
 
     JPD.books.forEach(function (book) {

@@ -284,7 +284,7 @@ function faceInfo(c) {
   return { f: f, vi: html(c, side), front: html(c, 'front'), back: html(c, 'back') };
 }
 // (a) Kotoba (cả 2 chiều) + mặt trước vi2jp của từ ghép: có hv → đủ 2 nhãn; không hv → không nhãn
-[['Sách đỏ Kotoba', RK], ['Sách vàng Kotoba', YK], ['Sách đỏ Kanji (từ ghép vi2jp)', RJ], ['Sách vàng Kanji (từ ghép vi2jp)', YJ]].forEach(function (x) {
+[['Sách đỏ Kotoba', RK], ['Sách vàng Kotoba', YK]].forEach(function (x) {
   var withHv = 0, noHv = 0, bad = [];
   x[1].cards.forEach(function (c) {
     if (c.type === 'H' || (c.type === 'C' && c.dir !== 'vi2jp')) return;
@@ -296,29 +296,36 @@ function faceInfo(c) {
   t(x[0] + ': khối Việt đúng nhãn theo hv (' + withHv + ' có / ' + noHv + ' không)', !bad.length, bad.slice(0, 5));
 });
 // (b) kanji đơn (Prompt 3): trước chỉ chữ; sau "HÁN VIỆT: nghĩa" / "On: … / Kun: …" / ≤ MAX_COMPOUNDS từ ghép
+function hvMeanHtml(c) {
+  if (!c.hv && !c.m) return '';
+  return '<div class="anki-hvmean">' + (c.hv ? '<span class="hanviet">' + win.esc(c.hv) + '</span>' + (c.m ? ' — ' : '') : '') + win.esc(c.m) + '</div>';
+}
+function onkunHtml(c) {
+  var ok = [c.on ? 'On: ' + win.esc(c.on) : '', c.kun ? 'Kun: ' + win.esc(c.kun) : ''].filter(Boolean).join(' / ');
+  return ok ? '<div class="anki-onkun jp">' + ok + '</div>' : '';
+}
+// Lần 4: thẻ A (H|chữ|k2m) chữ → On/Kun + "HÁN VIỆT — nghĩa"; thẻ B (H|chữ|m2k) ngược lại; không hiện từ ghép
 function checkKanjiDeck(name, res, count) {
-  var hs = res.cards.filter(function (c) { return c.type === 'H'; }), withHv = 0, bad = [];
+  var hs = res.cards.filter(function (c) { return c.type === 'H'; }), withHv = 0, bad = [], nA = 0, nB = 0, ids0 = {};
+  res.cards.forEach(function (c) { ids0[c.id] = 1; });
   hs.forEach(function (c) {
-    var fr = html(c, 'front'), bk = html(c, 'back');
-    if (fr !== '<div class="big jp kanji-solo">' + win.esc(c.w) + '</div>') bad.push(c.id + ' mặt trước');
-    var line1 = '<div class="anki-hvmean">' + (c.hv ? '<span class="hanviet">' + win.esc(c.hv) + '</span>' + (c.m ? ': ' : '') : '') + win.esc(c.m) + '</div>';
-    if (c.hv || c.m) { if (bk.indexOf(line1) !== 0) bad.push(c.id + ' dòng 1'); }
-    else if (bk.indexOf('anki-hvmean') >= 0) bad.push(c.id + ' dòng 1 rỗng');
-    if (c.hv) withHv++;
-    var ok = [c.on ? 'On: ' + win.esc(c.on) : '', c.kun ? 'Kun: ' + win.esc(c.kun) : ''].filter(Boolean).join(' / ');
-    if (ok && bk.indexOf('<div class="anki-onkun jp">' + ok + '</div>') < 0) bad.push(c.id + ' On/Kun');
-    var comps = (c.comps || []).slice(0, D.MAX_COMPOUNDS);
-    // Prompt 4 (E): mỗi từ ghép một <li>, đúng thứ tự, tối đa MAX_COMPOUNDS, không nối ", "
-    if (comps.length && bk.indexOf('<ul class="anki-comps jp">' + comps.map(function (x) { return '<li>' + win.esc(x.w) + (x.k ? '(' + win.esc(x.k) + ')' : '') + '</li>'; }).join('') + '</ul>') < 0) bad.push(c.id + ' từ ghép');
-    var lis = (bk.match(/<ul class="anki-comps jp">(.*?)<\/ul>/) || ['', ''])[1].match(/<li>/g) || [];
-    if (lis.length !== Math.min((c.comps || []).length, D.MAX_COMPOUNDS)) bad.push(c.id + ' số từ ghép ' + lis.length);
-    if (/anki-comps[^>]*>[^<]*, /.test(bk)) bad.push(c.id + ' còn nối ", "');
-    if (!comps.length && bk.indexOf('anki-comps') >= 0) bad.push(c.id + ' khối từ ghép rỗng');
-    if (/<div class="anki-hvmean"><\/div>|<div class="anki-onkun jp"><\/div>/.test(bk)) bad.push(c.id + ' dòng trống');
+    var fr = html(c, 'front'), bk = html(c, 'back'), info = onkunHtml(c) + hvMeanHtml(c), solo = '<div class="big jp kanji-solo">' + win.esc(c.w) + '</div>';
+    if (c.dir === 'k2m') {
+      nA++; if (c.hv) withHv++;
+      if (fr !== solo) bad.push(c.id + ' A mặt trước');
+      if (bk !== info) bad.push(c.id + ' A mặt sau');
+      if ((c.hv || c.m) && !ids0['H|' + D.normKey(c.w) + '|m2k'] && !ids0[c.sib + '|m2k']) bad.push(c.id + ' thiếu thẻ B');
+    } else if (c.dir === 'm2k') {
+      nB++;
+      if (fr !== info || !fr) bad.push(c.id + ' B mặt trước');
+      if (bk !== solo) bad.push(c.id + ' B mặt sau');
+    } else bad.push(c.id + ' chiều lạ');
+    if (/anki-comps/.test(fr + bk)) bad.push(c.id + ' còn từ ghép');
+    if (/—\s*<\/div>|<div class=\"anki-hvmean\">\s*—|<\/span>\s*—\s*<\/div>/.test(fr + bk)) bad.push(c.id + ' dấu — lẻ');
   });
-  if (count) console.log('  ' + name + ': kanji đơn có Hán Việt ở mặt sau ' + withHv + '/' + hs.length);
-  t(name + ': thẻ kanji đơn đúng bố cục mới', !bad.length, bad.slice(0, 5));
-  return { withHv: withHv, total: hs.length };
+  if (count) console.log('  ' + name + ': ' + nA + ' thẻ A, ' + nB + ' thẻ B; Hán Việt ở thẻ A ' + withHv + '/' + nA);
+  t(name + ': thẻ kanji A/B đúng bố cục (Lần 4)', !bad.length, bad.slice(0, 5));
+  return { withHv: withHv, total: nA };
 }
 checkKanjiDeck('Sách đỏ Kanji', RJ, true);
 checkKanjiDeck('Sách vàng Kanji', YJ, true);
@@ -333,19 +340,15 @@ function checkCompounds(name, res) {
   var bad = [];
   res.cards.forEach(function (c) {
     if (c.type !== 'C') return;
-    var bk = html(c, 'back'), fr = html(c, 'front'), parts = D.splitHanViet(c.w, c.hv);
-    if (c.dir === 'jp2vi') {
-      if (c.hv) { if (parts) splitStat.ok++; else { splitStat.no++; if (splitStat.ex.length < 8) splitStat.ex.push(c.w + ' "' + c.hv + '"'); } }
-      if (fr !== '<div class="big jp">' + win.esc(c.w) + '</div>') bad.push(c.id + ' mặt trước');
-      var want = (c.k ? '<div class="kana jp">' + win.esc(c.k) + '</div>' : '') + '<div class="mean-big">' + win.esc(c.m) + '</div>';
-      if (bk.indexOf(want) !== 0) bad.push(c.id + ' cách đọc/nghĩa');
-    }
-    if (c.hv) {
-      var line = parts ? parts.map(function (p) { return '<span class="jp">' + win.esc(p.c) + '</span> (' + win.esc(p.hv) + ')'; }).join(' + ') : win.esc(c.hv);
-      if (bk.indexOf('<div class="anki-hvsplit">' + line + '</div>') < 0) bad.push(c.id + ' dòng Hán Việt');
-    } else if (bk.indexOf('anki-hvsplit') >= 0) bad.push(c.id + ' có dòng Hán Việt dù không có hv');
+    if (c.dir !== 'jp2vi') { bad.push(c.id + ' deck kanji còn chiều ' + c.dir); return; }
+    var bk = html(c, 'back'), fr = html(c, 'front');
+    if (c.hv) { if (D.splitHanViet(c.w, c.hv)) splitStat.ok++; else { splitStat.no++; if (splitStat.ex.length < 8) splitStat.ex.push(c.w + ' "' + c.hv + '"'); } }
+    if (fr !== '<div class="big jp">' + win.esc(c.w) + '</div>') bad.push(c.id + ' mặt trước');
+    var want = (c.k ? '<div class="kana jp">' + win.esc(c.k) + '</div>' : '') + (hvMeanHtml(c) || '<div class="anki-note">Sách không in nghĩa cho từ này.</div>');
+    if (bk.indexOf(want) !== 0) bad.push(c.id + ' cách đọc + HÁN VIỆT — nghĩa');
+    if (/—\s*<\/div>|<div class=\"anki-hvmean\">\s*—|<\/span>\s*—\s*<\/div>/.test(bk)) bad.push(c.id + ' dấu — lẻ');
   });
-  t(name + ': thẻ từ ghép đúng bố cục mới', !bad.length, bad.slice(0, 5));
+  t(name + ': thẻ từ ghép đúng bố cục (Lần 4)', !bad.length, bad.slice(0, 5));
 }
 checkCompounds('Sách đỏ Kanji', RJ); checkCompounds('Sách vàng Kanji', YJ);
 console.log('  Từ ghép (jp2vi, sách) có hv: tách được ' + splitStat.ok + ', không tách được ' + splitStat.no + (splitStat.ex.length ? ' — VD: ' + splitStat.ex.join(' · ') : ''));
@@ -369,7 +372,7 @@ var badD = [], badE = [];
     if (c.type === 'C' && c.dir === 'jp2vi' && (fr !== '<div class="big jp">' + win.esc(c.w) + '</div>')) badE.push(c.id);
   });
 });
-t('vi2jp (Kotoba + từ ghép): mặt trước không cách đọc, không ví dụ', !badD.length, badD.slice(0, 5));
+t('vi2jp (Kotoba): mặt trước không cách đọc, không ví dụ', !badD.length, badD.slice(0, 5));
 t('từ ghép jp2vi: mặt trước chỉ từ ghép, không cách đọc', !badE.length, badE.slice(0, 5));
 var exC = YK.cards.filter(function (c) { return c.ex && c.dir === 'jp2vi'; });
 t('Kotoba có ví dụ: ' + exC.length + ' thẻ jp2vi, ví dụ JP ở mặt trước, "VD:" ở mặt sau', exC.length > 0 && exC.every(function (c) {
@@ -390,13 +393,14 @@ t('từ ghép: tag ở mặt sau ("từ ghép của …"/読める)', tagC.every
   YJ.cards.some(function (c) { return c.tag === '読める'; }));
 // (g) ID trước = sau (file ID xuất trước khi sửa, đưa qua biến môi trường ANKI_IDS_BEFORE)
 if (process.env.ANKI_IDS_BEFORE) {
-  var beforeIds = fs.readFileSync(process.env.ANKI_IDS_BEFORE, 'utf8').trim().split(/\r?\n/), nowIds = [], beforeDecks = {};
+  // Lần 4: deck kanji đổi bộ thẻ (thêm thẻ B, bỏ từ ghép vi2jp) → so riêng ở nhóm "Lần 4"; ở đây so deck kotoba
+  var beforeIds = fs.readFileSync(process.env.ANKI_IDS_BEFORE, 'utf8').trim().split(/\r?\n/).filter(function (l) { return !/^[^\t]*kanji\t/.test(l); }), nowIds = [], beforeDecks = {};
   beforeIds.forEach(function (l) { beforeDecks[l.split('\t')[0]] = 1; });
-  [['shokyu-kotoba', RK], ['shokyu-kanji', RJ], ['shochukyu-kotoba', YK], ['shochukyu-kanji', YJ]].forEach(function (x) {
+  [['shokyu-kotoba', RK], ['shochukyu-kotoba', YK]].forEach(function (x) {
     x[1].cards.forEach(function (c) { nowIds.push(x[0] + '\t' + c.id); });
   });
   realCsv().forEach(function (x) { if (beforeDecks[x.id]) x.res.cards.forEach(function (c) { nowIds.push(x.id + '\t' + c.id); }); });
-  t('ID deck sách + deck CSV thật trước = sau (' + beforeIds.length + ')', beforeIds.join('\n') === nowIds.join('\n'));
+  t('ID deck kotoba (sách + CSV) trước = sau (' + beforeIds.length + ')', beforeIds.join('\n') === nowIds.join('\n'));
 } else console.log('  (g) ID trước/sau: bỏ qua (không có ANKI_IDS_BEFORE)');
 t('hiển thị w gốc của mục đầu ((お)釣り sense 2)', !!rk['V|釣り|つり#2|jp2vi'] && rk['V|釣り|つり#2|jp2vi'].w === '（お）釣り');
 
@@ -444,7 +448,8 @@ t('không còn xung đột nghĩa mặc định (mọi chỗ có trong anki-sens
   [RK, YK, RJ, YJ].every(function (r) { return !r.report.warnings.length; }), [RK, YK, RJ, YJ].map(function (r) { return r.report.warnings; }));
 t('mục 見て、わかる không thành thẻ', !yj['C|精算機|せいさんき|jp2vi'] && YJ.report.skippedSeeOnly.length > 0);
 function near(n, want) { return Math.abs(n - want) / want <= 0.03; }
-t('số thẻ trong khoảng ±3% kỳ vọng', near(RK.cards.length, 1774) && near(RJ.cards.length, 1208) && near(YK.cards.length, 1696) && near(YJ.cards.length, 1035),
+// Lần 4: kanji = thẻ A + B mỗi chữ + 1 thẻ mỗi từ ghép (bỏ chiều vi2jp); Lần 4 A2 bỏ 8 chữ 見て、わかる ở sách vàng
+t('số thẻ trong khoảng ±3% kỳ vọng', near(RK.cards.length, 1786) && near(RJ.cards.length, 1207) && near(YK.cards.length, 1706) && near(YJ.cards.length, 767),
   [RK.cards.length, RJ.cards.length, YK.cards.length, YJ.cards.length]);
 
 /* ----------------------------------------------- deck CSV N5–N1 (Prompt 2) */
@@ -470,7 +475,7 @@ function realCsv() {
   return out;
 }
 realCsv().forEach(function (x) {
-  var r = x.res, h = r.cards.filter(function (c) { return c.type === 'H'; }).length;
+  var r = x.res, h = r.cards.filter(function (c) { return c.type === 'H' && c.dir === 'k2m'; }).length;
   console.log('  ' + x.id + '.csv: ' + r.status + ', ' + r.cards.length + ' thẻ (' + h + ' kanji đơn), ' + (r.warnings || []).length + ' cảnh báo');
   t(x.id + '.csv nạp được', r.status === 'ok' && r.cards.length > 0, [r.status, r.message]);
   if (/kanji/.test(x.id) && r.status === 'ok') {
@@ -542,35 +547,52 @@ var chukyu = books.filter(function (b) { return b.id === 'chukyu'; })[0];
 var bWords = 0; chukyu.lessons.forEach(function (l) { bWords += (lessons[l.id].vocab || []).length; });
 t('sách xanh: 20 bài, mỗi bài có file', chukyu.lessons.length === 20 && chukyu.lessons.every(function (l) { return !!lessons[l.id]; }));
 t('sách xanh: số từ manifest = số từ trong file', chukyu.lessons.every(function (l) { return l.words === lessons[l.id].vocab.length; }));
-t('sách xanh: không có nghĩa/Hán Việt bịa (m, hv trống)', chukyu.lessons.every(function (l) { return lessons[l.id].vocab.every(function (v) { return v.m === '' && !v.hv; }); }));
+// Lần 4: nghĩa/Hán Việt sách xanh do AI điền (aiCheck: true) — quy tắc "không bịa" bỏ qua RIÊNG cho sách xanh
+var bV = []; chukyu.lessons.forEach(function (l) { bV = bV.concat(lessons[l.id].vocab); });
+t('sách xanh Lần 4: mọi từ có nghĩa m và aiCheck: true', bV.every(function (v) { return !!v.m && v.aiCheck === true; }), bV.filter(function (v) { return !v.m || !v.aiCheck; }).slice(0, 3).map(function (v) { return v.w; }));
+t('sách xanh Lần 4: hv viết HOA, chỉ ở từ có chữ Hán', bV.every(function (v) { return !v.hv || (v.hv === v.hv.toUpperCase() && /[一-龯々]/.test(v.w)); }));
+t('sách xanh Lần 4: vt chỉ I/II/III; kCheck/vtCheck là true khi có', bV.every(function (v) { return (!v.vt || /^(I|II|III)$/.test(v.vt)) && (v.kCheck === undefined || v.kCheck === true) && (v.vtCheck === undefined || v.vtCheck === true); }));
+t('sách xanh Lần 4: từ có chữ Hán đều có k (thiếu thì kCheck)', bV.every(function (v) { return !/[一-龯々]/.test(v.w.replace(/（[^）]*）/g, '')) || !!v.k; }), bV.filter(function (v) { return /[一-龯々]/.test(v.w.replace(/（[^）]*）/g, '')) && !v.k; }).slice(0, 3).map(function (v) { return v.w; }));
+(function () {
+  var bad = [];
+  chukyu.lessons.forEach(function (l) {
+    var L = lessons[l.id];
+    L.kanji.forEach(function (k) {
+      if (!/^[A-ZĐÀ-Ỹ ]+ — .+/.test(k.m || '') || !k.aiCheck) bad.push('K ' + k.c);
+      (k.w || []).forEach(function (c) { if (!c.vi || !c.aiCheck) bad.push('C ' + c.jp); });
+    });
+    (L.yomeru || []).forEach(function (y) { if (!y.vi || !y.aiCheck) bad.push('Y ' + y.jp); });
+  });
+  t('sách xanh Lần 4: kanji m "HÁN VIỆT — nghĩa"; từ ghép, 読める có vi; đều aiCheck', !bad.length, bad.slice(0, 5));
+})();
 console.log('  sách xanh: ' + bWords + ' từ → Kotoba ' + BK.status + ' ' + BK.cards.length + ' thẻ · Kanji ' + BJ.status + ' ' + BJ.cards.length + ' thẻ');
-t('sách xanh Kotoba: thẻ không nghĩa chỉ 1 chiều jp2vi', BK.status === 'ok' && BK.cards.every(function (c) { return c.dir === 'jp2vi' || c.m; }));
+t('sách xanh Kotoba: có nghĩa → 2 chiều (1710 jp2vi + 1710 vi2jp)', BK.status === 'ok' && BK.cards.filter(function (c) { return c.dir === 'jp2vi'; }).length === 1710 && BK.cards.filter(function (c) { return c.dir === 'vi2jp'; }).length === 1710);
 // kanji sách xanh: 漢字たまご 中級 (699 chữ; 第10課② không có trong bản scan)
 var bKanji = 0, bYom = 0; chukyu.lessons.forEach(function (l) { bKanji += (lessons[l.id].kanji || []).length; bYom += (lessons[l.id].yomeru || []).length; });
-var bjH = BJ.cards.filter(function (c) { return c.type === 'H'; }), bjC = BJ.cards.filter(function (c) { return c.type === 'C'; });
+var bjH = BJ.cards.filter(function (c) { return c.type === 'H' && c.dir === 'k2m'; }), bjC = BJ.cards.filter(function (c) { return c.type === 'C'; });
 console.log('  sách xanh Kanji: ' + bKanji + ' chữ, ' + bYom + ' 読める → ' + BJ.cards.length + ' thẻ (' + bjH.length + ' kanji đơn, ' + bjC.length + ' từ ghép/読める jp2vi)');
 t('sách xanh Kanji: 699 chữ, số kanji manifest khớp file', bKanji === 699 && chukyu.lessons.every(function (l) { return l.kanji === lessons[l.id].kanji.length; }));
 t('sách xanh Kanji: nạp được, 1 thẻ H mỗi chữ khác nhau', BJ.status === 'ok' && bjH.length > 0 && bjH.length <= 699, [BJ.status, bjH.length]);
 t('sách xanh Kanji: On chỉ katakana, Kun không có katakana', bjH.every(function (c) { return (!c.on || /^[ァ-ヺー、]+$/.test(c.on)) && !/[ァ-ヺ]/.test(c.kun || ''); }));
-t('sách xanh Kanji: không nghĩa → từ ghép 1 chiều, mặt sau không dòng nghĩa rỗng', bjC.every(function (c) { return c.dir === 'jp2vi'; }) &&
-  bjC.every(function (c) { var b = html(c, 'back'); return b.indexOf('<div class="mean-big"></div>') < 0 && b.indexOf('Sách không in nghĩa') >= 0; }));
+t('sách xanh Kanji: từ ghép chỉ 1 chiều; thiếu nghĩa thì không sinh thẻ (oneWayIfNoMeaning)', bjC.every(function (c) { return c.dir === 'jp2vi' && (c.m || c.hv); }));
 checkKanjiDeck('Sách xanh Kanji', BJ, true);
 var shuB = ids(BJ)['H|守|k2m'];
-t('sách xanh 守: On katakana "ス、シュ", Kun "まも・る、もり", từ ghép mỗi dòng một từ', !!shuB && shuB.on === 'ス、シュ' && shuB.kun === 'まも・る、もり' &&
-  html(shuB, 'back').indexOf('<ul class="anki-comps jp"><li>守る(まもる)</li><li>留守(るす)</li></ul>') >= 0, shuB && html(shuB, 'back'));
+t('sách xanh 守: On katakana "ス、シュ", Kun "まも・る、もり", thẻ A không còn từ ghép', !!shuB && shuB.on === 'ス、シュ' && shuB.kun === 'まも・る、もり' &&
+  html(shuB, 'back').indexOf('On: ス、シュ / Kun: まも・る、もり') >= 0 && html(shuB, 'back').indexOf('anki-comps') < 0, shuB && html(shuB, 'back'));
 var bk = ids(BK), sharedRY = Object.keys(bk).filter(function (k) { return rk[k] || yk[k]; });
 console.log('  sách xanh Kotoba dùng chung ID với sách đỏ/vàng: ' + sharedRY.length + ' (VD ' + sharedRY.slice(0, 3).join(', ') + ')');
-t('sách xanh: ID theo mẫu V|nw|nr|jp2vi', BK.cards.every(function (c) { return /^V\|[^|]+\|[^|]*\|jp2vi$/.test(c.id); }));
+t('sách xanh: ID theo mẫu V|nw|nr|jp2vi / vi2jp', BK.cards.every(function (c) { return /^V\|[^|]+\|[^|]*\|(jp2vi|vi2jp)$/.test(c.id); }));
 (function () { var seen = {}, dup = []; BK.cards.forEach(function (c) { if (seen[c.id]) dup.push(c.id); seen[c.id] = 1; }); t('sách xanh: không trùng ID trong deck', !dup.length, dup); })();
-t('sách xanh: mặt sau không có dòng nghĩa rỗng (ghi "Sách không in nghĩa")', BK.cards.every(function (c) { var b = html(c, 'back'); return b.indexOf('<div class="mean-big"></div>') < 0 && b.indexOf('Sách không in nghĩa') >= 0; }),
-  BK.cards.filter(function (c) { return html(c, 'back').indexOf('<div class="mean-big"></div>') >= 0; }).slice(0, 3).map(function (c) { return c.id; }));
+t('sách xanh Lần 4: mặt sau có nghĩa, không còn "Sách không in nghĩa"', BK.cards.every(function (c) { var b = html(c, c.dir === 'vi2jp' ? 'front' : 'back'); return b.indexOf('<div class="mean-big"></div>') < 0 && b.indexOf('Sách không in nghĩa') < 0; }),
+  BK.cards.filter(function (c) { return html(c, 'back').indexOf('Sách không in nghĩa') >= 0; }).slice(0, 3).map(function (c) { return c.id; }));
+t('sách xanh Kanji Lần 4: không thẻ nào ghi "Sách không in nghĩa"', BJ.cards.every(function (c) { return html(c, 'front').indexOf('Sách không in nghĩa') < 0 && html(c, 'back').indexOf('Sách không in nghĩa') < 0; }));
 t('Sách đỏ/vàng Kotoba vẫn 2 chiều', RK.cards.some(function (c) { return c.dir === 'vi2jp'; }) && YK.cards.some(function (c) { return c.dir === 'vi2jp'; }));
 
 G('Somatome');
 var SOMA = realCsv().filter(function (x) { return x.id === 'somatome-n3-kanji'; })[0];
 t('somatome-n3-kanji.csv nạp được', SOMA && SOMA.res.status === 'ok');
 if (SOMA) {
-  var so = ids(SOMA.res), sh = SOMA.res.cards.filter(function (c) { return c.type === 'H'; });
+  var so = ids(SOMA.res), sh = SOMA.res.cards.filter(function (c) { return c.type === 'H' && c.dir === 'k2m'; });
   var N3 = realCsv().filter(function (x) { return x.id === 'n3-kanji'; })[0], n3 = N3 ? ids(N3.res) : {};
   var withN3 = Object.keys(so).filter(function (k) { return n3[k]; }), withBook = Object.keys(so).filter(function (k) { return rj[k] || yj[k]; });
   console.log('  Somatome: ' + SOMA.res.cards.length + ' thẻ (' + sh.length + ' kanji đơn) · chung ID với n3-kanji ' + withN3.length + ' · với kanji sách đỏ/vàng ' + withBook.length);
@@ -578,8 +600,9 @@ if (SOMA) {
   t('Somatome: cột On chỉ katakana/ー/、', sh.every(function (c) { return !c.on || /^[ァ-ヺー、]+$/.test(c.on); }), sh.filter(function (c) { return c.on && !/^[ァ-ヺー、]+$/.test(c.on); }).map(function (c) { return c.w + ' ' + c.on; }).slice(0, 5));
   t('Somatome: nghĩa trống, không cảnh báo "thiếu meaning"', sh.every(function (c) { return !c.m; }) && !SOMA.res.warnings.some(function (w) { return /thiếu meaning/.test(w.text); }));
   var ryu = so['H|留|k2m'], rb = ryu && html(ryu, 'back');
-  t('Somatome 留: HV, On katakana, từ ghép mỗi dòng một từ', !!rb && rb.indexOf('<div class="anki-hvmean"><span class="hanviet">LƯU</span></div>') === 0 &&
-    rb.indexOf('On: リュウ、ル') >= 0 && rb.indexOf('<li>留学(りゅうがく)</li><li>留守(るす)</li><li>書留(かきとめ)</li>') >= 0, rb);
+  t('Somatome 留 thẻ A: On katakana rồi Hán Việt (không nghĩa, không "—" lẻ)', rb === '<div class="anki-onkun jp">On: リュウ、ル / Kun: と・まる</div><div class="anki-hvmean"><span class="hanviet">LƯU</span></div>', rb);
+  var ryuB2 = so['H|留|m2k'];
+  t('Somatome 留 thẻ B: mặt trước = On/Kun + LƯU, mặt sau = 留', !!ryuB2 && html(ryuB2, 'back') === '<div class="big jp kanji-solo">留</div>' && html(ryuB2, 'front') === rb);
   t('Somatome: ID kanji đơn H|chữ|k2m như deck khác', !!so['H|留|k2m'] && (!n3['H|留|k2m'] || withN3.indexOf('H|留|k2m') >= 0));
 }
 
@@ -633,6 +656,56 @@ t('giữ cả hai: deck cũ còn, deck nhập đổi id', kb.length === 4 && kb[
 var ow = M.merge(cur2, inc, 'overwrite', T0);
 t('ghi đè: thay deck trùng, không xóa deck nào', ow.length === 3 && ow[0].csv === MAU2 && ow.some(function (d) { return d.id === 'my-zzzz'; }));
 t('gộp không sửa danh sách hiện tại tại chỗ', cur2[0].csv === MAU && cur2.length === 2);
+
+/* ---------------------------------------------- Lần 4 (B): thẻ A/B, từ ghép, danh sách */
+G('Lần 4 thẻ kanji + danh sách');
+var allKanji = [['shokyu-kanji', RJ], ['shochukyu-kanji', YJ], ['chukyu-kanji', BJ]].concat(realCsv().filter(function (x) { return /kanji/.test(x.id); }).map(function (x) { return [x.id, x.res]; }));
+if (process.env.ANKI_IDS_BEFORE) {
+  var oldA = fs.readFileSync(process.env.ANKI_IDS_BEFORE, 'utf8').trim().split(/\r?\n/).filter(function (l) { return /\tH\|.*\|k2m$/.test(l); });
+  var nowSet = {}; allKanji.forEach(function (x) { x[1].cards.forEach(function (c) { nowSet[x[0] + '\t' + c.id] = 1; }); });
+  var SEE8 = /^shochukyu-kanji\tH\|[価税込必着費在勤]\|k2m$/;
+  var lostA = oldA.filter(function (l) { return !nowSet[l] && !SEE8.test(l); });
+  t('ID thẻ A cũ (' + oldA.length + ') còn nguyên (trừ 8 chữ 見て、わかる chuyển sang yomeru)', !lostA.length, lostA.slice(0, 5));
+}
+var dupB = [], emptyF = [];
+allKanji.forEach(function (x) {
+  var seen = {};
+  x[1].cards.forEach(function (c) {
+    if (seen[c.id]) dupB.push(x[0] + ' ' + c.id); seen[c.id] = 1;
+    var fr = html(c, 'front').replace(/<[^>]*>/g, '').trim(), bk = html(c, 'back').replace(/<[^>]*>/g, '').trim();
+    if (!fr || !bk) emptyF.push(x[0] + ' ' + c.id);
+  });
+  t(x[0] + ': chỉ có thẻ A (k2m), B (m2k), từ ghép (C jp2vi)', x[1].cards.every(function (c) {
+    return (c.type === 'H' && (c.dir === 'k2m' || c.dir === 'm2k')) || (c.type === 'C' && c.dir === 'jp2vi'); }));
+});
+t('ID thẻ B / từ ghép không trùng trong deck', !dupB.length, dupB.slice(0, 5));
+t('không thẻ nào có mặt trống (mọi deck kanji)', !emptyF.length, emptyF.slice(0, 5));
+var emptyK = [];
+[RK, YK, BK].forEach(function (r) { r.cards.forEach(function (c) { if (!html(c, 'front').replace(/<[^>]*>/g, '').trim() || !html(c, 'back').replace(/<[^>]*>/g, '').trim()) emptyK.push(c.id); }); });
+t('không thẻ nào có mặt trống (deck kotoba sách)', !emptyK.length, emptyK.slice(0, 5));
+t('thẻ B có cùng anh em (sib) với thẻ A', RJ.cards.filter(function (c) { return c.dir === 'm2k'; }).every(function (c) { return c.sib === c.id.replace(/\|m2k$/, ''); }));
+// lọc danh sách theo tiến độ mẫu
+var pL = { cards: {}, susp: {} }, LC = RJ.cards.slice(0, 6), tNow = T0;
+pL.cards[LC[0].id] = { s: 'learn', st: 0, due: tNow - MIN, r: 1, t: tNow - 2 * MIN };        // đang học, đến hạn
+pL.cards[LC[1].id] = { s: 'learn', st: 1, due: tNow + 10 * MIN, r: 1, t: tNow };           // đang học, chưa đến hạn
+pL.cards[LC[2].id] = { s: 'review', iv: 3, e: 2.5, dd: today - 1, r: 3, t: tNow - 3 * DAY }; // ôn, đến hạn
+pL.cards[LC[3].id] = { s: 'review', iv: 9, e: 2.5, dd: today + 5, r: 4, t: tNow - DAY };   // ôn, chưa đến hạn
+pL.susp[LC[4].id] = tNow;                                                                   // đã bỏ
+function lf(o) { return D.listFilter(LC, o, pL, tNow, S).map(function (c) { return LC.indexOf(c); }); }
+eq('lọc Mới', lf({ status: 'new' }), [5]);
+eq('lọc Đang học', lf({ status: 'learn' }), [0, 1]);
+eq('lọc Ôn', lf({ status: 'review' }), [2, 3]);
+eq('lọc Đến hạn', lf({ status: 'due' }), [0, 2]);
+eq('lọc Đã bỏ', lf({ status: 'susp' }), [4]);
+eq('lọc Tất cả', lf({ status: 'all' }).length, 6);
+var a1 = RJ.cards.filter(function (c) { return c.id === 'H|日|k2m'; })[0];
+t('lọc loại + tìm: "日" ra thẻ A/B/từ ghép có 日', D.listFilter(RJ.cards, { q: '日', kind: 'A' }, { cards: {} }, tNow, S).some(function (c) { return c.id === 'H|日|k2m'; }) &&
+  D.listFilter(RJ.cards, { q: '日', kind: 'C' }, { cards: {} }, tNow, S).every(function (c) { return c.type === 'C'; }));
+t('tìm không phân biệt hoa/thường và theo Hán Việt', D.listFilter(RJ.cards, { q: (a1.hv || 'nhật').toLowerCase(), kind: 'A' }, { cards: {} }, tNow, S).indexOf(a1) >= 0 &&
+  D.listFilter(RJ.cards, { q: 'NHAT', kind: 'A' }, { cards: {} }, tNow, S).indexOf(a1) >= 0);
+eq('cardStatus ngày đến hạn = dd', D.cardStatus(LC[3], pL, tNow, S).dueDay, today + 5);
+var kotobaKinds = {}; RK.cards.forEach(function (c) { kotobaKinds[D.cardKind(c)] = 1; });
+eq('deck kotoba: loại thẻ jp2vi / vi2jp', Object.keys(kotobaKinds).sort(), ['jp2vi', 'vi2jp']);
 
 /* ------------------------------------------------------- trạng thái deck */
 G('deck khác trạng thái ok');

@@ -11,6 +11,7 @@
 - Code (thứ tự nạp trong index.html): `js/util.js` (hàm dùng chung: shuffle, each/on, setPressed, Pref, wordKey, isKatakanaWord, vtMeaning) → `js/store.js` → `js/data.js` → `js/vocab.js`, `js/flash.js`, `js/grammar.js`, `js/kanji.js`, `js/quiz.js`, `js/study.js`, `js/search.js`, `js/browse.js`, `js/csv.js`, `js/srs.js`, `js/decks.js`, `data/anki-senses.js`, `js/anki.js` → `js/app.js` (router; esc, furi, bookShort, bookLabel, lessonShort, go, loadLessons) → `data/manifest.js`. CSS: `css/style.css`.
 - Không viết style="" trong JS (trừ độ rộng thanh tiến độ tính lúc chạy); ẩn/hiện bằng thuộc tính hidden. Công tắc dùng aria-pressed (setPressed), khối mở/đóng dùng aria-expanded.
 - tools/order-check.js nạp js/util.js + js/quiz.js; đổi code xáo đề thì chạy lại, mã băm phải giữ nguyên.
+- Mã băm order-check hiện tại: `5b08293f2eab76a602d26e4fad6884b5d2ac3d559226d1feee1ed8d97a531192` (Lần 4: xóa 5 câu trCheck ở 5 đề ngữ pháp l09, mỗi đề còn 29 câu; 129 đề khác giữ nguyên thứ tự). Mã cũ `85c8ccbf…71ef`.
 
 ## Cấu trúc data
 - vocab: `{g, w, k, hv, m, vt}` — `vt` = nhóm động từ `'I' | 'II' | 'III'` (kể cả danh từ + する; cụm cố định như 失礼します không gắn; danh sách + quy tắc: tools/verb-check.md; từ chưa chắc thêm `vtCheck: true`; sách đỏ xác định bằng cách so dạng ～ます với thể từ điển trong ［］, sách vàng ～iる/～eる đối chiếu với dạng chia có trong data). Mặt nghĩa hiện "Động từ nhóm II · …" (window.vtMeaning).  `hv` = Âm Hán Việt VIẾT HOA cho từ có kanji (hiện trên flashcard mặt sau và danh sách từ vựng); từ không có kanji thì không có `hv` (nhóm, từ, cách đọc, nghĩa). Không có trường ví dụ riêng; câu ví dụ gộp vào `m`.
@@ -32,6 +33,7 @@
 - Phân biệt danh từ và động từ gần nghĩa (専門 ≠ 専攻する).
 - Katakana: xác định từ gốc (thường tiếng Anh), viết nghĩa tiếng Việt theo từ gốc.
 - Không bịa nội dung thi thật. Bài 12-15: `exam: []`; vocab/grammar bài 12-15 chờ tài liệu giáo viên.
+- NGOẠI LỆ (Lần 4, chỉ sách xanh `data/chukyu/`): quy tắc "không bịa" được bỏ qua cho nghĩa tiếng Việt, Hán Việt, nhóm động từ (vocab `m`/`hv`/`vt`, kanji `m`, từ ghép và 読める `vi`/`hv`) vì sách không in. Mọi mục AI điền có `aiCheck: true`; cách đọc AI thêm có `kCheck: true`; nhóm động từ chưa chắc có `vtCheck: true`. Không áp dụng cho sách đỏ/vàng, ngữ pháp hay đề. Chi tiết: tools/blue-check.md.
 
 ## Quy tắc code
 - Routes: `#/` · `#/l/<id>/<tab>` · `#/all/<tab>` (browse.js: 2 khối sách mở/đóng, Từ vựng/Ngữ pháp/Kanji mở nội dung bài tại chỗ, tải lười; `#/all/vocab` và `#/all/kanji` có ô tìm trong tất cả các bài — search.js: chuẩn hóa NFKC, bỏ dấu tiếng Việt, katakana = hiragana, khớp một phần, khớp nguyên trường lên trước rồi theo thứ tự bài; từ khóa chỉ giữ trong bộ nhớ trang, không localStorage, không đổi URL; Esc/Xóa để thoát; "Chỉ katakana" lọc cả kết quả; chữ 見て、わかる ở bài vàng 2–4 (SEE_ONLY) không hiện như kanji) · `#/mix/<type>/<de>/<per>/<ids>` (đề gộp) · `#/study` (ôn từ vựng/kanji nhiều bài). Tab trên topbar sáng theo trang (study → Flashcard, mix → Kiểm tra).
@@ -80,6 +82,9 @@
   - Từ ghép kanji đơn: `<ul class="anki-comps">`, mỗi từ một `<li>` "留学(りゅうがく)".
   - Nhật ký sự cố/quyết định: tools/run-log.md.
 
+- Lần 4 (B) — thẻ kanji: mỗi chữ 2 thẻ. Thẻ A `H|chữ|k2m` (GIỮ ID + tiến độ): trước chữ; sau "On / Kun" + "HÁN VIỆT — nghĩa". Thẻ B `H|chữ|m2k` (ID MỚI, chung anh em `sib` với A nên không ra cùng ngày): trước "On / Kun" + "HÁN VIỆT — nghĩa"; sau chữ; chỉ sinh khi chữ có hv hoặc nghĩa. Không hiện từ ghép trên thẻ chữ. Từ ghép (w[], yomeru 読める, cột compounds CSV): một thẻ `C|từ|đọc|jp2vi` (GIỮ ID cũ): trước từ; sau cách đọc + "HÁN VIỆT — nghĩa" (thiếu nghĩa + `oneWayIfNoMeaning` thì không sinh). **Đổi ID**: chiều Việt → Nhật của từ ghép (`C|…|vi2jp`) không còn sinh ở deck kanji; thay bằng thẻ B theo chữ (không dùng lại được ID vì khác đơn vị: từ ghép ≠ chữ). Tiến độ cũ của `C|…|vi2jp` vẫn nằm trong `jpd.srs.v1` (không xóa), chỉ không còn thẻ dùng. Deck kotoba không đổi.
+- Lần 4 (B) — danh sách thẻ `#/anki/<deck>/list` (nút "Xem danh sách" ở danh sách deck và trang deck): tìm (chữ, cách đọc, nghĩa, Hán Việt; không phân biệt hoa/thường, gõ không dấu vẫn khớp), lọc trạng thái (Tất cả, Mới, Đang học, Ôn, Đến hạn, Đã bỏ) và loại thẻ (kanji: Kanji A, Kanji B, Từ ghép; kotoba: Nhật → Việt, Việt → Nhật). Chỉ xem. Vẽ 150 dòng/đợt. Logic lọc thuần ở `JPDDecks.listFilter / cardStatus / cardKind` (test trong srs-test).
+
 ### Cách thêm deck
 1. Khai báo: `JPDDecks.register({id, label, group, kind: 'kotoba'|'kanji', filters: {lessons: <book id>|null, kata: bool}, sensesScope, source})` (trong decks.js hoặc file nạp sau decks.js, trước anki.js). Không sửa lõi.
 2. `source(env, done)` (có thể bất đồng bộ) gọi `done({cards, warnings, status, message, report})`, status `'ok' | 'empty' | 'error' | 'offline' | 'needs-http'`. env = `{books, loadLessons, senses}`. Lỗi ném ra trong source được JPDDecks.load đổi thành 'error'; danh sách deck vẫn hiện bình thường.
@@ -101,3 +106,8 @@
 - Đã làm (session 3): kanji sách vàng bài 5–15 (chữ số 45–164, theo số in trên trang; bỏ 55–58 心主糸刀 thuộc trang 漢字のパーツ, chưa rõ bài). Phân bài: 5:45–54, 6:59–68, 7:69–79, 8:80–89, 9:90–100, 10:101–111, 11:112–121, 12:122–131, 13:132–141, 14:142–152, 15:153–164.
 - Chưa làm: đề kiểm tra sách vàng bài 1–2; kanji sách vàng bài 1–4 và số 55–58; nhập ảnh các unit còn lại.
 - Đã làm (Prompt 4): lưới JLPT 2 cột; deck "Của tôi" + sao lưu mở rộng; sách xanh (ことば 20 bài, 1711 từ, chưa có nghĩa); deck Somatome N3; từ ghép mỗi dòng một từ. Chưa làm: nghĩa/Hán Việt sách xanh và kanji sách xanh (cần nguồn), 9 kanji 第10課② (scan thiếu trang), deck N5–N1 Kotoba (chưa có CSV), nhãn "Sách vàng" hiện sai cho sách xanh ở thanh tiêu đề bài (js/app.js `bookLabel`, không thuộc phạm vi được sửa).
+- Đã làm (Lần 4, prompt A/B/C):
+  - A: nhãn sách theo tone (Sách đỏ/vàng/xanh, js/app.js); 8 chữ 見て、わかる sách vàng bài 2–4 chuyển sang `yomeru`; bổ sung âm On/Kun bài 1–4; `hv` cho từ ghép sách vàng bài 1–4; xóa 5 câu trCheck ở l09 (mã băm order-check mới 5b08293f…1192).
+  - B: thẻ Kanji A (chữ → nghĩa) / B (nghĩa → chữ) thay cho thẻ từ ghép Việt → Nhật; trang danh sách thẻ `#/anki/<deck>/list`.
+  - C: sách xanh 20 bài — nghĩa/Hán Việt/nhóm động từ do AI điền (`aiCheck`), cách đọc thêm (`kCheck`, 153 từ). ID thẻ của 153 từ kCheck đổi vì có cách đọc (tiến độ cũ của các thẻ đó không gắn sang).
+- Chưa làm: sách xanh ngữ pháp + đề, người kiểm tra mục `aiCheck`; 9 kanji 第10課②; deck JLPT Kotoba N5–N1 (chưa có CSV); đề kiểm tra sách vàng bài 1–2.

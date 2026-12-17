@@ -14,14 +14,6 @@
   var index = null;             // { vocab: [...], kanji: [...] } sau khi nạp hết bài
   var loading = false, waiting = [];
 
-  /* Chữ của mục 見て、わかる ở bài 1–4 đang nằm trong danh sách kanji của data
-     (chưa tách); theo quy tắc đã chốt, tìm kanji không hiện chúng như một kanji. */
-  var SEE_ONLY = {
-    'shochukyu-2': '価税込',
-    'shochukyu-3': '必着',
-    'shochukyu-4': '費在勤'
-  };
-
   function norm(s) {
     s = String(s == null ? '' : s).normalize('NFKC').toLowerCase()
       .normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').normalize('NFC');
@@ -38,12 +30,11 @@
   function buildIndex(lessons) {
     var vocab = [], kanji = [], order = 0;
     lessons.forEach(function (lesson) {
-      var meta = JPD.meta(lesson.id), skip = SEE_ONLY[lesson.id] || '';
+      var meta = JPD.meta(lesson.id);
       (lesson.vocab || []).forEach(function (w) {
         vocab.push({ order: order++, meta: meta, item: w, fields: [w.w, w.k, w.m].map(norm) });
       });
       (lesson.kanji || []).forEach(function (k) {
-        if (skip.indexOf(k.c) >= 0) return;
         kanji.push({ order: order++, meta: meta, item: k, fields: [k.c, k.on, k.kun, k.m].map(norm) });
       });
     });
