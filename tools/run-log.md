@@ -37,3 +37,75 @@
 | Kiểm tra | 404 khi mở #/anki qua http | Đúng như cũ: 5 file nX-kotoba.csv chưa có → "chưa có dữ liệu" | Không phải lỗi mới |
 | C (chạy lại) | Kiểm tra lại sau khi thêm kanji | node --check 20 file, srs-test 238/238, csv-test 21/21, order-check = H0, ID thẻ cũ trước = sau (20312) | — |
 | C (chạy lại) | Màn ôn Anki ghi "Sách vàng · Bài n" cho thẻ sách xanh (bookLabel của app.js) | js/anki.js `lessonText` ghi "Sách xanh" khi tone = blue; thanh tiêu đề trang bài (app.js) vẫn sai | app.js ngoài phạm vi được sửa |
+
+## Lần 4 (prompt A/B/C)
+
+| Giai đoạn | Việc | Kết quả |
+|---|---|---|
+| A | A1 bookLabel/bookShort theo tone (red/gold/blue); anki.js dùng lại bookLabel | xong |
+| A | A2 8 chữ 見て、わかる → yomeru; manifest kanji 2: 16→13, 3: 18→16, 4: 20→17; xóa SEE_ONLY | xong |
+| A | A3 9 chữ bổ sung âm | xong |
+| A | A4 hv cho 132 lượt từ ghép bài 1–4 (6 nghi ngờ, data-fixes.md) | xong |
+| A | A5 xóa 5 câu l09; mã băm mới 5b08293f…1192 (chỉ 5 đề l09 đổi) | xong |
+| A | A6 README/NOTES "Tình trạng" | làm cuối, sau C |
+
+GIAI ĐOẠN A XONG
+
+| Giai đoạn | Việc | Kết quả |
+|---|---|---|
+| B | B1–B3 thẻ A (ID giữ) + thẻ B `H|chữ|m2k` (ID mới), "HÁN VIỆT — nghĩa", không "—" lẻ, không từ ghép trên thẻ chữ | xong |
+| B | B4 từ ghép 1 thẻ `C|…|jp2vi` (ID giữ); bỏ `C|…|vi2jp` ở deck kanji (đổi ID, ghi NOTES) | xong |
+| B | B5 `#/anki/<deck>/list` | xong |
+| B | B6 srs-test 259/259 (261/261 với ANKI_IDS_BEFORE) | xong |
+| B | B7 Chromium: ôn thẻ A, B, từ ghép (sách đỏ), danh sách: tìm 日, lọc Mới, mở rộng dòng, 390 px không tràn | xong |
+| B | số thẻ shokyu-kanji | 1208 -> 1207 |
+| B | số thẻ shochukyu-kanji | 1031 -> 767 |
+| B | số thẻ chukyu-kanji | 2730 -> 699 |
+| B | số thẻ n5-kanji | 2134 -> 1427 |
+| B | số thẻ n4-kanji | 3442 -> 2324 |
+| B | số thẻ n3-kanji | 3110 -> 2131 |
+| B | số thẻ n2-kanji | 3345 -> 2568 |
+| B | số thẻ n1-kanji | 2550 -> 2184 |
+| B | số thẻ somatome-n3-kanji | 1709 -> 1336 |
+
+GIAI ĐOẠN B XONG
+
+## Sách xanh dịch AI
+
+| Bài | Số mục | aiCheck | kCheck | vtCheck | Nghi ngờ |
+|---|---|---|---|---|---|
+| 1 | 218 | 218 | 10 | 0 | 4 |
+| 2 | 200 | 200 | 10 | 0 | 7 |
+| 3 | 192 | 192 | 5 | 0 | 0 |
+| 4 | 211 | 211 | 8 | 0 | 2 |
+| 5 | 238 | 238 | 9 | 0 | 1 |
+| 6 | 234 | 234 | 5 | 0 | 2 |
+| 7 | 217 | 217 | 5 | 0 | 4 |
+| 8 | 202 | 202 | 9 | 0 | 5 |
+| 9 | 222 | 222 | 8 | 0 | 3 |
+| 10 | 213 | 213 | 11 | 0 | 4 |
+| 11 | 277 | 277 | 13 | 0 | 5 |
+| 12 | 228 | 228 | 5 | 0 | 3 |
+| 13 | 234 | 234 | 5 | 0 | 3 |
+| 14 | 219 | 219 | 5 | 0 | 4 |
+| 15 | 215 | 215 | 5 | 0 | 0 |
+| 16 | 283 | 283 | 14 | 0 | 3 |
+| 17 | 209 | 209 | 6 | 0 | 3 |
+| 18 | 228 | 228 | 5 | 0 | 1 |
+| 19 | 323 | 323 | 7 | 0 | 2 |
+| 20 | 251 | 251 | 8 | 0 | 2 |
+
+Số mục = từ vựng + kanji + từ ghép + 読める của bài; mỗi bài đã chạy `node --check` sau khi ghi (đạt cả 20).
+C4: sửa chú thích đầu 20 file data/chukyu (AI điền, cần kiểm tra). C5: tools/blue-check.md (bảng Lần 4 + mục nghi ngờ). C7: bỏ qua 9 chữ 第10課②.
+Sửa thêm: lỗi đặt dấu Hán Việt khi tự chuẩn hoá (VD ĐỎAN → ĐOẢN, TÒAN → TOÀN; 177 chỗ, chỉ ở giá trị Lần 4 thêm).
+
+| Deck | Trước Lần 4 | Sau B | Sau C |
+|---|---|---|---|
+| chukyu-kotoba | 1710 | 1710 | 3420 (1710 jp2vi + 1710 vi2jp) |
+| chukyu-kanji | 2730 | 699 | 3429 (699 A + 699 B + 2031 từ ghép) |
+
+C6: srs-test 264/264; Playwright #/l/chukyu-1/vocab, /flash, #/anki/chukyu-kotoba, #/anki/chukyu-kanji, #/anki/chukyu-kanji/list: có nghĩa, không còn "Sách không in nghĩa", 0 lỗi console.
+
+GIAI ĐOẠN C XONG
+
+A6: README.md + NOTES.md "Tình trạng" cập nhật (sau B và C).

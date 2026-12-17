@@ -3,6 +3,7 @@
      #/anki/<deck>          bộ lọc, bắt đầu ôn, thẻ đã bỏ
      #/anki/<deck>/study    màn ôn (hết thẻ thì hiện màn kết thúc)
      #/anki/settings        giới hạn mỗi ngày, dung lượng, sao lưu
+     #/anki/<deck>/list     danh sách thẻ (chỉ xem: tìm, lọc trạng thái/loại)
      #/anki/create          tạo deck "Của tôi" từ CSV; #/anki/<my-id>/edit thay CSV
    Thuật toán: js/srs.js · deck + mặt thẻ: js/decks.js · senses: data/anki-senses.js.
    Lưu trữ (không đụng khóa cũ): jpd.srs.v1 (tiến độ), jpd.srs.settings.v1,
@@ -151,8 +152,7 @@
   function lessonText(card) {
     var id = (card.lessons || [])[0], m = id && JPD.meta(id);
     if (!m) return card.line ? 'dòng ' + card.line : '';
-    // bookLabel (app.js) chỉ biết sách đỏ/vàng → sách xanh ghi riêng
-    return (m.book.tone === 'blue' ? 'Sách xanh' : bookLabel(m.book)) + ' · Bài ' + m.lesson.n + (card.lessons.length > 1 ? ' (+' + (card.lessons.length - 1) + ' bài)' : '');
+    return bookLabel(m.book) + ' · Bài ' + m.lesson.n + (card.lessons.length > 1 ? ' (+' + (card.lessons.length - 1) + ' bài)' : '');
   }
 
   /* ------------------------------------------------------------ mặt thẻ */
@@ -179,7 +179,7 @@
       case 'noMean': return '<div class="anki-note">Sách không in nghĩa cho từ này.</div>';
       // kanji đơn (Prompt 3): "HÁN VIỆT: nghĩa" · "On: … / Kun: …" · từ ghép "学生(がくせい)" mỗi từ một dòng
       case 'hvMean':
-        return '<div class="anki-hvmean">' + (f.hv ? '<span class="hanviet">' + esc(f.hv) + '</span>' + (f.meaning ? ': ' : '') : '') +
+        return '<div class="anki-hvmean">' + (f.hv ? '<span class="hanviet">' + esc(f.hv) + '</span>' + (f.meaning ? ' — ' : '') : '') +
                esc(f.meaning) + '</div>';
       case 'onkunLine':
         return '<div class="anki-onkun jp">' + [f.on ? 'On: ' + esc(f.on) : '', f.kun ? 'Kun: ' + esc(f.kun) : '']
@@ -225,6 +225,7 @@
     ensureDeck(decl, function () {
       if (token !== seq) return;
       if (parts[1] === 'study') renderStudy(root, decl);
+      else if (parts[1] === 'list') renderCardList(root, decl);
       else renderDeck(root, decl);
     });
   };
@@ -272,7 +273,8 @@
               (results[d.id].warnings && results[d.id].warnings.length ? ' · ' + results[d.id].warnings.length + ' cảnh báo' : '') +
               (filterActive(d) ? ' · đang lọc' : '') + '</div>' +
             '<div class="anki-deck-actions"><a class="btn btn-sm primary" href="#/anki/' + esc(d.id) + '/study">Học</a>' +
-            '<a class="btn btn-sm" href="#/anki/' + esc(d.id) + '">Bộ lọc</a></div>';
+            '<a class="btn btn-sm" href="#/anki/' + esc(d.id) + '">Bộ lọc</a>' +
+            '<a class="btn btn-sm" href="#/anki/' + esc(d.id) + '/list">Xem danh sách</a></div>';
         }
         h += '</div>';
       });
@@ -301,7 +303,8 @@
       count('anki-n-new', q.counts.fresh, 'mới') + count('anki-n-learn', q.counts.learn, 'đang học') +
       count('anki-n-due', q.counts.review, 'đến hạn') + '</div>' +
       '<div class="anki-deck-meta">' + cards.length + ' thẻ theo bộ lọc · ' + res.cards.length + ' thẻ trong deck</div>' +
-      '<button class="btn primary" id="ankiStart">Bắt đầu ôn</button></div>';
+      '<div class="toolbar"><button class="btn primary" id="ankiStart">Bắt đầu ôn</button>' +
+      '<a class="btn" href="#/anki/' + esc(decl.id) + '/list">Xem danh sách</a></div></div>';
 
     h += '<div class="anki-panel"><h2>Bộ lọc</h2>';
     if (book) {
@@ -354,6 +357,108 @@
     var ua = root.querySelector('#ankiUnsuspAll');
     if (ua) ua.addEventListener('click', function () { susp.forEach(function (c) { SRS.unsuspend(progress, c.id); }); saveProgress(); renderDeck(root, decl); });
   }
+  /* ------------------------------------------- danh sách thẻ (Lần 4, B5) */
+  /* #/anki/<deck>/list: chỉ xem. Tìm (chữ, cách đọc, nghĩa, Hán Việt), lọc
+     trạng thái và loại thẻ, bấm dòng để xem đủ hai mặt; vẽ theo đợt LIST_STEP dòng. */
+  var LIST_STEP = 150;
+  var listState = {};               // deck id -> {q, status, kind} trong phiên
+  var STATUS_LABEL = { 'new': 'Mới', learn: 'Đang học', review: 'Ôn', susp: 'Đã bỏ' };
+  function sideText(f, side) {
+    return f[side].map(function (part) {
+      switch (part) {
+        case 'kanji': case 'word': return f.word;
+        case 'reading': return f.reading;
+        case 'jp': return f.hasKanji ? f.reading + ' ' + f.word : (f.reading || f.word);
+        case 'onkunLine': return [f.on ? 'On: ' + f.on : '', f.kun ? 'Kun: ' + f.kun : ''].filter(Boolean).join(' / ');
+        case 'hvMean': return [f.hv, f.meaning].filter(Boolean).join(' — ');
+        case 'vi': return [f.hv, f.meaning].filter(Boolean).join(' — ');
+        case 'mean': return f.meaning;
+        case 'noMean': return '(chưa có nghĩa)';
+      }
+      return '';
+    }).filter(Boolean).join(' · ');
+  }
+  function fmtDay(day) {
+    var d = new Date(day * 86400000);
+    return pad(d.getUTCDate()) + '/' + pad(d.getUTCMonth() + 1) + '/' + d.getUTCFullYear();
+  }
+  function renderCardList(root, decl) {
+    undo = null;
+    var res = results[decl.id];
+    var h = head(decl.label + ' · Danh sách thẻ', '<a class="anki-link" href="#/anki/' + esc(decl.id) + '">← ' + esc(decl.label) + '</a>');
+    if (!res || res.status !== 'ok') { root.innerHTML = h + '<div class="empty">' + esc(JPDDecks.statusText(res || { status: 'error' })) + '</div>'; return; }
+    var st = listState[decl.id] || (listState[decl.id] = { q: '', status: 'all', kind: 'all' });
+    var kinds = decl.kind === 'kanji'
+      ? [['all', 'Tất cả'], ['A', 'Kanji A'], ['B', 'Kanji B'], ['C', 'Từ ghép']]
+      : [['all', 'Tất cả'], ['jp2vi', 'Nhật → Việt'], ['vi2jp', 'Việt → Nhật']];
+    var statuses = [['all', 'Tất cả'], ['new', 'Mới'], ['learn', 'Đang học'], ['review', 'Ôn'], ['due', 'Đến hạn'], ['susp', 'Đã bỏ']];
+    function sel(id, label, list, cur) {
+      return '<label class="anki-field"><span>' + label + '</span><select id="' + id + '">' + list.map(function (x) {
+        return '<option value="' + x[0] + '"' + (x[0] === cur ? ' selected' : '') + '>' + esc(x[1]) + '</option>';
+      }).join('') + '</select></label>';
+    }
+    h += '<div class="anki-panel anki-listbar"><div class="anki-form">' +
+        '<label class="anki-field anki-field-wide"><span>Tìm (chữ, cách đọc, nghĩa, Hán Việt)</span>' +
+        '<input type="search" id="lstQ" value="' + esc(st.q) + '" autocomplete="off"></label>' +
+        sel('lstStatus', 'Trạng thái', statuses, st.status) + sel('lstKind', 'Loại thẻ', kinds, st.kind) +
+      '</div><p class="note" id="lstCount" aria-live="polite"></p></div>' +
+      '<div class="anki-tablewrap"><table class="anki-table anki-cards"><thead><tr><th>Mặt trước</th><th>Mặt sau</th><th>Trạng thái</th><th>Đến hạn</th></tr></thead>' +
+      '<tbody id="lstBody"></tbody></table></div>' +
+      '<div class="toolbar"><button class="btn" id="lstMore" hidden>Hiện thêm</button></div>';
+    root.innerHTML = h;
+    var body = root.querySelector('#lstBody'), more = root.querySelector('#lstMore'), countEl = root.querySelector('#lstCount');
+    var list = [], shown = 0, now = Date.now(), observer = null;
+    function rowHtml(c, i) {
+      var f = JPDDecks.buildFace(c), s = JPDDecks.cardStatus(c, progress, now, SRS);
+      var label = STATUS_LABEL[s.key] + (s.due ? ' · đến hạn' : '');
+      var due = s.key === 'new' || s.key === 'susp' || s.dueDay == null ? '—' : fmtDay(s.dueDay);
+      return '<tr class="anki-row" data-i="' + i + '" tabindex="0" aria-expanded="false"><td class="jp">' + esc(sideText(f, 'front')) +
+        '</td><td class="jp">' + esc(sideText(f, 'back')) + '</td><td>' + esc(label) + '</td><td>' + esc(due) + '</td></tr>';
+    }
+    function more1() {
+      var end = Math.min(list.length, shown + LIST_STEP), h2 = '';
+      for (var i = shown; i < end; i++) h2 += rowHtml(list[i], i);
+      body.insertAdjacentHTML('beforeend', h2);
+      shown = end;
+      more.hidden = shown >= list.length;
+    }
+    function apply() {
+      now = Date.now();
+      list = JPDDecks.listFilter(res.cards, st, progress, now, SRS);
+      body.innerHTML = ''; shown = 0;
+      countEl.textContent = list.length.toLocaleString('vi-VN') + ' / ' + res.cards.length.toLocaleString('vi-VN') + ' thẻ';
+      if (!list.length) body.innerHTML = '<tr><td colspan="4" class="note">Không có thẻ nào khớp bộ lọc.</td></tr>';
+      else more1();
+    }
+    function toggle(tr) {
+      var open = tr.getAttribute('aria-expanded') === 'true', next = tr.nextElementSibling;
+      if (open) { if (next && next.classList.contains('anki-rowdetail')) next.remove(); tr.setAttribute('aria-expanded', 'false'); return; }
+      var c = list[+tr.getAttribute('data-i')], f = JPDDecks.buildFace(c);
+      tr.insertAdjacentHTML('afterend', '<tr class="anki-rowdetail"><td colspan="4"><div class="anki-detail">' +
+        '<div><div class="anki-label">Mặt trước · ' + esc(dirLabel(c)) + '</div><div class="anki-face">' + renderFace(f, 'front') + '</div></div>' +
+        '<div><div class="anki-label">Mặt sau</div><div class="anki-face">' + renderFace(f, 'back') + '</div></div>' +
+        '<div class="anki-label">' + esc(lessonText(c)) + '</div></div></td></tr>');
+      tr.setAttribute('aria-expanded', 'true');
+    }
+    body.addEventListener('click', function (e) { var tr = e.target.closest('.anki-row'); if (tr) toggle(tr); });
+    body.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var tr = e.target.closest('.anki-row'); if (tr) { e.preventDefault(); toggle(tr); }
+    });
+    var timer = null;
+    root.querySelector('#lstQ').addEventListener('input', function (e) {
+      st.q = e.target.value; clearTimeout(timer); timer = setTimeout(apply, 150);
+    });
+    root.querySelector('#lstStatus').addEventListener('change', function (e) { st.status = e.target.value; apply(); });
+    root.querySelector('#lstKind').addEventListener('change', function (e) { st.kind = e.target.value; apply(); });
+    more.addEventListener('click', more1);
+    if (window.IntersectionObserver) {
+      observer = new IntersectionObserver(function (en) { if (en[0].isIntersecting && !more.hidden) more1(); }, { rootMargin: '400px' });
+      observer.observe(more);
+    }
+    apply();
+  }
+
   /* ----------------------------------------------- deck "Của tôi": quản lý */
   function myPanel(decl) {
     if (!decl.my) return '';
@@ -506,7 +611,11 @@
       '<ul class="anki-wlist" id="ankiWarnList"' + (open ? '' : ' hidden') + '>' + items +
       (list.length > WARN_MAX ? '<li>… và ' + (list.length - WARN_MAX) + ' cảnh báo khác</li>' : '') + '</ul></div>';
   }
-  function dirLabel(c) { return c.dir === 'jp2vi' ? 'Nhật → Việt' : c.dir === 'vi2jp' ? 'Việt → Nhật' : 'Kanji'; }
+  function dirLabel(c) {
+    if (c.type === 'H') return c.dir === 'm2k' ? 'Kanji B · nghĩa → chữ' : 'Kanji A · chữ → nghĩa';
+    if (c.type === 'C') return c.dir === 'jp2vi' ? 'Từ ghép' : 'Từ ghép · Việt → Nhật';
+    return c.dir === 'jp2vi' ? 'Nhật → Việt' : c.dir === 'vi2jp' ? 'Việt → Nhật' : 'Kanji';
+  }
 
   /* -------------------------------------------------------------- màn ôn */
   function renderStudy(root, decl) {

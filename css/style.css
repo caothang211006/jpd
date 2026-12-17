@@ -663,3 +663,22 @@ ruby { ruby-position: over; }
 .anki-table th, .anki-table td { border-bottom: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
 .anki-table th { color: var(--ink-faint); font-weight: 600; }
 .anki-confirm { margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: var(--bad-soft); color: var(--ink); }
+/* Ôn Anki (Lần 4): trang danh sách thẻ */
+.anki-listbar select { padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; }
+.anki-listbar input[type=search] { width: 100%; }
+.anki-cards .anki-row { cursor: pointer; }
+.anki-cards .anki-row:hover, .anki-cards .anki-row:focus { background: var(--panel-2); outline: none; }
+.anki-cards .anki-row[aria-expanded="true"] { background: var(--gold-soft); }
+.anki-cards td:nth-child(3), .anki-cards td:nth-child(4) { white-space: nowrap; color: var(--ink-soft); }
+.anki-detail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 6px 0; }
+.anki-detail > .anki-label { grid-column: 1 / -1; }
+.anki-detail .anki-face { justify-items: start; text-align: left; }
+@media (max-width: 639px) {
+  .anki-cards thead { display: none; }
+  .anki-cards tr.anki-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .anki-cards tr.anki-row td { border: 0; padding: 0 4px; }
+  .anki-cards tr.anki-row td:nth-child(2) { grid-column: 1 / -1; color: var(--ink-soft); }
+  .anki-cards tr.anki-rowdetail, .anki-cards tr.anki-rowdetail td { display: block; }
+  .anki-detail { grid-template-columns: minmax(0, 1fr); }
+  .anki-cards td:nth-child(3), .anki-cards td:nth-child(4) { font-size: 12.5px; }
+}

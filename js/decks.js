@@ -14,7 +14,11 @@
    ID thẻ (tiến độ dùng chung theo ID giữa các deck cùng loại):
      từ vựng   V|<nw>|<nr>|jp2vi   V|<nw>|<nr>|vi2jp
      từ ghép   C|<nw>|<nr>|jp2vi   C|<nw>|<nr>|vi2jp   (kanji[].w, yomeru 読める)
-     kanji đơn H|<chữ>|k2m
+     kanji đơn H|<chữ>|k2m (thẻ A)   H|<chữ>|m2k (thẻ B, Lần 4)
+   Deck kanji (Lần 4): mỗi chữ 2 thẻ A (chữ → đọc + HÁN VIỆT — nghĩa) và B
+   (đọc + HÁN VIỆT — nghĩa → chữ, chỉ khi có hv hoặc nghĩa); từ ghép chỉ còn
+   1 thẻ C|…|jp2vi (từ → đọc + HÁN VIỆT — nghĩa), không còn C|…|vi2jp.
+   Deck kotoba giữ nguyên 2 chiều.
    nw = normKey(w), nr = normKey(k || w); sense thứ 2, 3… thêm #2, #3 sau nr.
    Khóa anh em (sib) = ID bỏ phần chiều. */
 (function (root) {
@@ -137,8 +141,13 @@
 
     var cards = [];
     notes.forEach(function (n) {
-      if (n.type === 'H') cards.push(cardOf(n, 'k2m'));
-      else {
+      if (n.type === 'H') {
+        cards.push(cardOf(n, 'k2m'));
+        if (n.hv || n.m) cards.push(cardOf(n, 'm2k'));   // thẻ B cần có gợi ý nghĩa/Hán Việt
+      } else if (n.type === 'C') {
+        // từ ghép trong deck kanji: một thẻ từ → nghĩa; thiếu nghĩa thì bỏ nếu deck đánh dấu
+        if (!(decl.oneWayIfNoMeaning && !n.m)) cards.push(cardOf(n, 'jp2vi'));
+      } else {
         cards.push(cardOf(n, 'jp2vi'));
         // deck có mục không có nghĩa (VD sách xanh: sách không in nghĩa) → bỏ chiều Việt → Nhật
         if (!(decl.oneWayIfNoMeaning && !n.m)) cards.push(cardOf(n, 'vi2jp'));
@@ -338,16 +347,19 @@
     f.hasKanji = !!(c.k && c.k !== c.w);
     function opt(list, part, cond) { if (cond) list.push(part); }
     if (c.type === 'H') {
-      // mặt sau: "HÁN VIỆT: nghĩa" / "On: … / Kun: …" / tối đa MAX_COMPOUNDS từ ghép "学生(がくせい)"
+      // Lần 4: thẻ A (k2m) chữ → "On / Kun" + "HÁN VIỆT — nghĩa"; thẻ B (m2k) ngược lại.
+      // Không hiện từ ghép (từ ghép là thẻ riêng). Dòng trống thì bỏ, không để "—" lẻ.
       f.on = c.on || ''; f.kun = c.kun || '';
-      f.comps = (c.comps || []).slice(0, MAX_COMPOUNDS);
-      f.front = ['kanji'];
-      opt(f.back, 'hvMean', f.hv || f.meaning);      // hv và nghĩa đều trống (VD Somatome không có hv) → bỏ dòng
-      opt(f.back, 'onkunLine', f.on || f.kun); opt(f.back, 'compsLine', f.comps.length);
+      f.comps = (c.comps || []).slice(0, MAX_COMPOUNDS);   // giữ cho nơi khác dùng, không vẽ
+      var info = [];
+      opt(info, 'onkunLine', f.on || f.kun); opt(info, 'hvMean', f.hv || f.meaning);
+      if (c.dir === 'm2k') { f.front = info; f.back = ['kanji']; }
+      else { f.front = ['kanji']; f.back = info; }
     } else if (c.type === 'C') {
-      f.hvParts = splitHanViet(c.w, c.hv);           // null = không tách được → hiện cả từ
-      if (c.dir === 'vi2jp') { f.front = ['vi']; f.back = ['word']; opt(f.back, 'reading', f.reading); opt(f.back, 'hvLine', f.hv); }
-      else { f.front = ['word']; opt(f.back, 'reading', f.reading); f.back.push(f.meaning ? 'mean' : 'noMean'); opt(f.back, 'hvLine', f.hv); }
+      f.hvParts = splitHanViet(c.w, c.hv);
+      // Lần 4: từ ghép → cách đọc + "HÁN VIỆT — nghĩa" (thẻ vi2jp cũ chỉ còn ở dữ liệu cũ)
+      if (c.dir === 'vi2jp') { f.front = ['vi']; f.back = ['word']; opt(f.back, 'reading', f.reading); }
+      else { f.front = ['word']; opt(f.back, 'reading', f.reading); f.back.push(f.meaning || f.hv ? 'hvMean' : 'noMean'); }
       opt(f.back, 'tag', f.tag);
     } else if (c.dir === 'vi2jp') {
       f.front = ['vi'];
@@ -581,11 +593,59 @@
     return false;
   }
 
+
+  /* ---------------------------------------- trang danh sách thẻ (Lần 4) */
+  /* Trạng thái một thẻ theo tiến độ: new | learn | review | susp; due = đến hạn
+     (đang học: due <= now; ôn: dd <= hôm nay). dueDay = dayIndex ngày đến hạn. */
+  function cardStatus(card, progress, now, S) {
+    var p = (progress.cards || {})[card.id], susp = progress.susp && progress.susp[card.id];
+    var st = { key: 'new', due: false, dueDay: null, dueAt: null };
+    if (p && (p.s === 'learn' || p.s === 'relearn')) { st.key = 'learn'; st.dueAt = p.due; st.due = p.due <= now; st.dueDay = S.dayIndex(p.due); }
+    else if (p && p.s === 'review') { st.key = 'review'; st.dueDay = p.dd; st.due = p.dd <= S.dayIndex(now); }
+    if (susp) { st.key = 'susp'; st.due = false; }
+    return st;
+  }
+  /* Loại thẻ cho bộ lọc: A (kanji chữ → nghĩa), B (nghĩa → chữ), C (từ ghép), jp2vi, vi2jp (kotoba). */
+  function cardKind(card) {
+    if (card.type === 'H') return card.dir === 'm2k' ? 'B' : 'A';
+    if (card.type === 'C') return 'C';
+    return card.dir;
+  }
+  function foldText(s) {
+    return String(s == null ? '' : s).normalize('NFKC').toLowerCase();
+  }
+  function foldNoMark(s) {
+    return foldText(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+  }
+  function cardSearchText(card) {
+    var t = [card.w, card.c, card.k, card.on, card.kun, card.m, card.hv].filter(Boolean).join(' ');
+    return { raw: foldText(t), plain: foldNoMark(t) };
+  }
+  /* opts: {q, status: all|new|learn|review|due|susp, kind: all|A|B|C|jp2vi|vi2jp}. Chỉ đọc tiến độ. */
+  function listFilter(cards, opts, progress, now, S) {
+    opts = opts || {};
+    var q = String(opts.q || '').trim(), qr = foldText(q), qp = foldNoMark(q);
+    var status = opts.status || 'all', kind = opts.kind || 'all';
+    return cards.filter(function (c) {
+      if (kind !== 'all' && cardKind(c) !== kind) return false;
+      if (status !== 'all') {
+        var st = cardStatus(c, progress, now, S);
+        if (status === 'due' ? !st.due : st.key !== status) return false;
+      }
+      if (q) {
+        var t = c._search || (c._search = cardSearchText(c));
+        if (t.raw.indexOf(qr) < 0 && t.plain.indexOf(qp) < 0) return false;
+      }
+      return true;
+    });
+  }
+
   var API = {
     normKey: normKey, splitExample: splitExample, buildCards: buildCards, itemsFromLessons: itemsFromLessons,
     bookSource: bookSource, register: register, get: get, list: function () { return registry.slice(); },
     load: load, statusText: statusText, filterCards: filterCards, summarize: summarize, buildFace: buildFace, splitHanViet: splitHanViet, MAX_COMPOUNDS: MAX_COMPOUNDS, splitKanjiMeaning: splitKanjiMeaning,
     buildFromRows: buildFromRows, csvSource: csvSource, CSV_COLS: CSV_COLS, CSV_FILES: CSV_FILES,
+    cardStatus: cardStatus, cardKind: cardKind, listFilter: listFilter,
     unregister: unregister, my: { GROUP: MY_GROUP, NAME_MAX: MY_NAME_MAX, LIMIT_DECK: MY_LIMIT_DECK, LIMIT_TOTAL: MY_LIMIT_TOTAL,
       utf8Size: utf8Size, parse: parseMyCsv, decl: myDecl, newId: newMyId, validate: validateMyDecks,
       checkLimits: checkMyLimits, merge: mergeMyDecks, conflicts: myConflicts }
