@@ -1,322 +1,196 @@
-char,on,kun,hanviet,meaning,compounds
-駐,チュウ,,CHÚ,,駐車場|ちゅうしゃじょう|Bãi đỗ xe ô tô|CHÚ XA TRƯỜNG // 駐輪場|ちゅうりんじょう|Bãi đỗ xe đạp|CHÚ LUÂN TRƯỜNG
-無,ム,な・い,VÔ,,"無料|むりょう|Miễn phí|VÔ LIỆU // 無理|むり|Quá sức|VÔ LÝ // 無断|むだん|Tự ý, không xin phép|VÔ ĐOẠN"
-満,マン,,MÃN,,満車|まんしゃ|Xe đầy|MÃN XA // 満員|まんいん|Đầy người|MÃN VIÊN // 不満|ふまん|Bất mãn|BẤT MÃN
-向,コウ,む・かう、む・こう,HƯỚNG,,方向|ほうこう|Phương hướng|PHƯƠNG HƯỚNG // 向かう|むかう|Hướng đến|HƯỚNG // 向こう|むこう|Phía bên kia|HƯỚNG
-禁,キン,,CẤM,,禁止|きんし|Cấm chỉ|CẤM CHỈ // 禁煙|きんえん|Cấm hút thuốc|CẤM YÊN
-関,カン,せき,QUAN,,関心|かんしん|Quan tâm|QUAN TÂM // 関係|かんけい|Quan hệ|QUAN HỆ // 関連|かんれん|Liên quan|QUAN LIÊN
-係,ケイ,かかり,HỆ,,係員|かかりいん|Người phụ trách|HỆ VIÊN // 関係|かんけい|Quan hệ|QUAN HỆ
-断,ダン,,ĐOẠN,,断水|だんすい|Cúp nước|ĐOẠN THỦY // 断る|ことわる|Từ chối|ĐOẠN // 無断|むだん|Tự tiện|VÔ ĐOẠN
-横,オウ,よこ,HOÀNH,,横断|おうだん|Băng qua đường|HOÀNH ĐOẠN // 横断歩道|おうだんほどう|Vạch qua đường|HOÀNH ĐOẠN BỘ ĐẠO // 横|よこ|Bên cạnh|HOÀNH
-押,,お・す,ÁP,,"押す|おす|Ấn, bấm|ÁP // 押し入れ|おしいれ|Tủ âm tường|ÁP NHẬP"
-式,シキ,,THỨC,,入学式|にゅうがくしき|Lễ nhập học|NHẬP HỌC THỨC // 卒業式|そつぎょうしき|Lễ tốt nghiệp|TỐT NGHIỆP THỨC // 数式|すうしき|Công thức số|SỐ THỨC
-信,シン,,TÍN,,"送信|そうしん|Gửi đi|TỐNG TÍN // 信用|しんよう|Tín dụng, tin tưởng|TÍN DỤNG // 自信|じしん|Tự tin|TỰ TÍN"
-号,ゴウ,,HIỆU,,信号|しんごう|Đèn tín hiệu|TÍN HIỆU // 電話番号|でんわばんごう|Số điện thoại|ĐIỆN THOẠI PHIÊN HIỆU // 号車|ごうしゃ|Số toa xe|HIỆU XA
-確,カク,たしか・める,XÁC,,正確|せいかく|Chính xác|CHÍNH XÁC // 確認|かくにん|Xác nhận|XÁC NHẬN // 確かめる|たしかめる|Xác minh|XÁC
-認,ニン,みとめ・る,NHẬN,,確認|かくにん|Xác nhận|XÁC NHẬN // 認められる|みとめられる|Được thừa công nhận|NHẬN
-飛,ヒ,と・ぶ,PHI,,飛行機|ひこうき|Máy bay|PHI HÀNH CƠ // 飛ぶ|とぶ|Bay|PHI
-非,ヒ,,PHI,,"非常|ひじょう|Phi thường, khẩn cấp|PHI THƯỜNG // 非常口|ひじょうぐち|Cửa thoát hiểm|PHI THƯỜNG KHẨU"
-常,ジョウ,つね,THƯỜNG,,日常|にちじょう|Hàng ngày|NHẬT THƯỜNG // 正常|せいじょう|Bình thường|CHÍNH THƯỜNG // 非常|ひじょう|Khẩn cấp|PHI THƯỜNG
-階,カイ,,GIAI,,階段|かいだん|Cầu thang|GIAI ĐOẠN // 3階|さんがい|Tầng 3|GIAI
-段,ダン,,ĐOẠN,,階段|かいだん|Cầu thang|GIAI ĐOẠN // 段階|だんかい|Giai đoạn|ĐOẠN GIAI // 手段|しゅだん|Phương tiện|THỦ ĐOẠN // 値段|ねだん|Giá cả|TRỊ ĐOẠN
-相,ソウ、ショウ,あい,TƯƠNG,,相談|そうだん|Trao đổi|TƯƠNG ĐÀM // 相手|あいて|Đối phương|TƯƠNG THỦ // 首相|しゅそう|Thủ tướng|THỦ TƯƠNG
-危,キ,あぶ・ない,NGUY,,危険|きけん|Nguy hiểm|NGUY HIỂM // 危ない|あぶない|Nguy hiểm|NGUY
-険,ケン,けわ・しい,HIỂM,,危険|きけん|Nguy hiểm|NGUY HIỂM // 保険|ほけん|Bảo hiểm|BẢO HIỂM // 険しい|けわしい|Hiểm trở|HIỂM
-捨,,す・てる,XẢ,,捨てる|すてる|Vứt bỏ|XẢ // 投げ捨てる|なげすてる|Ném vứt đi|ĐẦU XẢ
-線,セン,,TUYẾN,,路線|ろせん|Lộ tuyến|LỘ TUYẾN // 新幹線|しんかんせん|Tàu siêu tốc|TÂN CÁN TUYẾN // 白線|はくせん|Vạch trắng|BẠCH TUYẾN
-面,メン,おもて,DIỆN,,全面|ぜんめん|Toàn diện|TOÀN DIỆN // 画面|がめん|Màn hình|HỌA/HOẠCH DIỆN // 面接|めんせつ|Phỏng vấn|DIỆN TIẾP
-普,フ,,PHỔ,,"普通|ふつう|Phổ thông, bình thường|PHỔ THÔNG // 普及|ふきゅう|Phổ cập|PHỔ CẬP"
-各,カク,おのおの,CÁC,,各駅|かくえき|Các nhà ga|CÁC DỊCH // 各国|かっこく|Các nước|CÁC QUỐC // 各自|かくじ|Mỗi người|CÁC TỰ
-次,ジ,つぎ,THỨ,,目次|もくじ|Mục lục|MỤC THỨ // 次回|じかい|Lần tới|THỨ HỒI // 次|つぎ|Tiếp theo|THỨ
-快,カイ,,KHOÁI,,"快速|かいそく|Tàu nhanh|KHOÁI TỐC // 快適|かいてき|Sảng khoái, thoải mái|KHOÁI THÍCH"
-速,ソク,はや・い,TỐC,,速度|そくど|Tốc độ|TỐC ĐỘ // 快速|かいそく|Tàu nhanh|KHOÁI TỐC // 速い|はやい|Nhanh|TỐC
-過,カ,す・ぎる,QUÁ,,通過|つうか|Đi qua|THÔNG QUÁ // 過去|かこ|Quá khứ|QUÁ KHỨ // 過ぎる|すぎる|Vượt quá|QUÁ
-鉄,テツ,,THIẾT,,鉄道|てつどう|Đường sắt|THIẾT ĐẠO // 地下鉄|ちかてつ|Tàu điện ngầm|ĐỊA HẠ THIẾT
-指,シ,ゆび,CHỈ,,指定|してい|Chỉ định|CHỈ ĐỊNH // 指|ゆび|Ngón tay|CHỈ // 指輪|ゆびわ|Chiếc nhẫn|CHỈ LUÂN
-定,テイ、ジョウ,さだ・める,ĐỊNH,,定期|ていき|Định kỳ|ĐỊNH KỲ // 予定|よてい|Dự định|DỰ ĐỊNH // 安定|あんてい|Ổn định|AN ĐỊNH
-席,セキ,,TỊCH,,指定席|していせき|Ghế chỉ định|CHỈ ĐỊNH TỊCH // 自由席|じゆうせき|Ghế tự do|TỰ DO TỊCH // 出席|しゅっせき|Có mặt|XUẤT TỊCH
-由,ユウ、ユ,,DO,,"自由|じゆう|Tự do|TỰ DO // 理由|りゆう|Lý do|LÝ DO // 不自由|ふじゆう|Khuyết tật, không tự do|BẤT TỰ DO"
-番,バン,,PHIÊN,,番号|ばんごう|Số hiệu|PHIÊN HIỆU // 順番|じゅんばん|Thứ tự|THUẬN PHIÊN // 番線|ばんせん|Tuyến số|PHIÊN TUYẾN
-窓,ソウ,まど,SONG,,窓|まど|Cửa sổ|SONG // 窓口|まどぐち|Quầy giao dịch|SONG KHẨU
-側,ソク,がわ,TRẮC,,右側|みぎがわ|Bên phải|HỮU TRẮC // 左側|ひだりがわ|Bên trái|TẢ TRẮC // 窓側|まどがわ|Phía cửa sổ|SONG TRẮC
-路,ロ,じ,LỘ,,通路|つうろ|Lối đi|THÔNG LỘ // 道路|どうろ|Đường đi|ĐẠO LỘ // 線路|せんろ|Đường ray|TUYẾN LỘ
-停,テイ,,ĐÌNH,,停留所|ていりゅうじょ|Trạm xe buýt|ĐÌNH LƯU SỞ // 停車|ていしゃ|Dừng xe|ĐÌNH XA // 停電|ていでん|Cúp điện|ĐÌNH ĐIỆN
-整,セイ,,CHỈNH,,整理|せいり|Sắp xếp|CHỈNH LÝ // 調整|ちょうせい|Điều chỉnh|ĐIỀU CHỈNH // 整理券|せいりけん|Vé thứ tự|CHỈNH LÝ KHOÁN
-券,ケン,,KHOÁN,,乗車券|じょうしゃけん|Vé lên xe|THỪA XA KHOÁN // 旅券|りょけん|Hộ chiếu|LỮ KHOÁN // 回数券|かいすうけん|Tập vé|HỒI SỐ KHOÁN
-現,ゲン,あらわ・れる,HIỆN,,現金|げんきん|Tiền mặt|HIỆN KIM // 表現|ひょうげん|Biểu hiện|BIỂU HIỆN // 現実|げんじつ|Hiện thực|HIỆN THỰC
-両,リョウ,,LƯỠNG,,両親|りょうしん|Cha mẹ|LƯỠNG THÂN // 両方|りょうほう|Cả hai|LƯỠNG PHƯƠNG // 両替え|りょうがえ|Đổi tiền|LƯỠNG THẾ
-替,タイ,か・える,THẾ,,両替え|りょうがえ|Đổi tiền|LƯỠNG THẾ // 着替え|きがえ|Thay quần áo|TRƯỚC THẾ
-優,ユウ,やさ・しい,ƯU,,優先|ゆうせん|Ưu tiên|ƯU TIÊN // 優しい|やさしい|Hiền lành|ƯU // 俳優|はいゆう|Diễn viên|BÀI ƯU
-座,ザ,すわ・る,TỌA,,座席|ざせき|Chỗ ngồi|TỌA TỊCH // 座る|すわる|Ngồi|TỌA // 口座|こうざ|Tài khoản ngân hàng|KHẨU TỌA
-降,コウ,ふ・る、おり・る,GIÁNG,,降車|こうしゃ|Xuống xe|GIÁNG XA // 降る|ふる|Mưa rơi|GIÁNG // 降りる|おりる|Xuống xe|GIÁNG
-未,ミ,,VỊ,,未定|みてい|Chưa định|VỊ ĐỊNH // 未来|みらい|Tương lai|VỊ LAI // 未満|みまん|Chưa đầy|VỊ MÃN
-末,マツ、バツ,すえ,MẠC,,週末|しゅうまつ|Cuối tuần|CHU MẠC // 月末|げつまつ|Cuối tháng|NGUYỆT MẠC // 年末|ねんまつ|Cuối năm|NIÊN MẠC
-若,ジャク,わか・い,NHƯỢC,,若い|わかい|Trẻ|NHƯỢC // 若者|わかもの|Giới trẻ|NHƯỢC GIẢ
-晩,バン,,VÃN,,毎晩|まいばん|Mỗi tối|MỖI VÃN // 今晩|こんばん|Tối nay|KIM VÃN // 晩ご飯|ばんごはん|Cơm tối|VÃN PHẠN
-島,トウ,しま,ĐẢO,,島|しま|Hòn đảo|ĐẢO // 半島|はんとう|Bán đảo|BÁN ĐẢO
-皿,,さら,MẢNH,,皿|さら|Cái đĩa|MẢNH // 灰皿|はいざら|Gạt tàn|HÔI MẢNH
-血,ケツ,ち,HUYẾT,,出血|しゅっけつ|Chảy máu|XUẤT HUYẾT // 血|ち|Máu|HUYẾT // 血液|けつえき|Nhóm máu|HUYẾT DỊCH
-助,ジョ,たす・ける,TRỢ,,救助|きゅうじょ|Cứu trợ|CỨU TRỢ // 助ける|たすける|Giúp đỡ|TRỢ // 助詞|じょし|Trợ từ|TRỢ TỪ
-準,ジュン,,CHUẨN,,準備|じゅんび|Chuẩn bị|CHUẨN BỊ // 基準|きじゅん|Tiêu chuẩn|CƠ CHUẨN
-備,ビ,そな・える,BỊ,,準備|じゅんび|Chuẩn bị|CHUẨN BỊ // 設備|せつび|Thiết bị|THIẾT BỊ // 備える|そなえる|Trang bị|BỊ
-営,エイ,,DOANH,,営業|えいぎょう|Kinh doanh|DOANH NGHIỆP // 経営|けいえい|Quản lý kinh doanh|KINH DOANH
-閉,ヘイ,し・まる、と・じる,BẾ,,"開閉|かいへい|Đóng mở|KHAI BẾ // 閉まる|しまる|Đóng|BẾ // 閉じる|とじる|Nhắm, gấp|BẾ"
-案,アン,,ÁN,,案内|あんない|Hướng dẫn|ÁN NỘI // 提案|ていあん|Đề án|ĐỀ ÁN // 案|あん|Ý tưởng|ÁN
-内,ナイ,うち,NỘI,,案内|あんない|Hướng dẫn|ÁN NỘI // 国内|こくない|Trong nước|QUỐC NỘI // 室内|しつない|Trong phòng|THẤT NỘI
-予,ヨ,,DỰ,,予定|よてい|Dự định|DỰ ĐỊNH // 予約|よやく|Đặt trước|DỰ ƯỚC // 予測|よそく|Dự đoán|DỰ TRẮC
-約,ヤク,,ƯỚC,,予約|よやく|Đặt trước|DỰ ƯỚC // 約束|やくそく|Lời hứa|ƯỚC THÚC // 約|やく|Khoảng|ƯỚC
-煙,エン,けむり,YÊN,,禁煙|きんえん|Cấm hút thuốc|CẤM YÊN // 煙|けむり|Khói|YÊN // 喫煙|きつえん|Hút thuốc|KHIẾT YÊN
-当,トウ,あ・たる,ĐƯƠNG,,本当|ほんとう|Sự thật|BẢN ĐƯƠNG // 当たる|あたる|Trúng|ĐƯƠNG // 当たり前|あたりまえ|Đương nhiên|ĐƯƠNG TIỀN
-全,ゼン,,TOÀN,,安全|あんぜん|An toàn|AN TOÀN // 全部|ぜんぶ|Toàn bộ|TOÀN BỘ // 全員|ぜんいん|Toàn bộ thành viên|TOÀN VIÊN
-客,キャク、カク,,KHÁCH,,お客様|おきゃくさま|Quý khách|KHÁCH DẠNG // 観客|かんきゃく|Khán giả|QUAN KHÁCH // 乗客|じょうきゃく|Hành khách|THỪA KHÁCH
-様,ヨウ,さま,DẠNG,,"お客様|おきゃくさま|Quý khách|KHÁCH DẠNG // 様子|ようす|Dáng vẻ, tình trạng|DẠNG TỬ"
-解,カイ,,GIẢI,,理解|りかい|Lý giải|LÝ GIẢI // 解答|かいとう|Giải đáp|GIẢI ĐÁP // 解説|かいせつ|Giải thích|GIẢI THUYẾT
-協,キョウ,,HIỆP,,協力|きょうりょく|Hợp lực|HIỆP LỰC // 協会|きょうかい|Hiệp hội|HIỆP HỘI // 協定|きょうてい|Hiệp định|HIỆP ĐỊNH
-願,ガン,ねが・う,NGUYỆN,,"お願い|おねがい|Nhờ vả, cầu nguyện|NGUYỆN // 願書|がんしょ|Đơn xin|NGUYỆN THƯ"
-観,カン,み・る,QUAN,,観光|かんこう|Tham quan|QUAN QUANG // 観客|かんきゃく|Khán giả|QUAN KHÁCH // 観察|かんさつ|Quan sát|QUAN SÁT
-園,エン,,VIÊN,,公園|こうえん|Công viên|CÔNG VIÊN // 動物園|どうぶつえん|Sở thú|ĐỘNG VẬT VIÊN // 遊園地|ゆうえんち|Khu vui chơi|DU VIÊN ĐỊA
-港,コウ,みなと,CẢNG,,空港|くうこう|Sân bay|KHÔNG CẢNG // 港|みなと|Bến cảng|CẢNG
-遊,ユウ,あそ・ぶ,DU,,遊ぶ|あそぶ|Chơi|DU // 遊園地|ゆうえんち|Khu vui chơi|DU VIÊN ĐỊA
-美,ビ,うつく・しい,MỸ,,美しい|うつくしい|Đẹp|MỸ // 美術|びじゅつ|Mỹ thuật|MỸ THUẬT // 美人|びじん|Mỹ nhân|MỸ NHÂN
-術,ジュツ,,THUẬT,,技術|ぎじゅつ|Kỹ thuật|KĨ THUẬT // 手術|しゅじゅつ|Phẫu thuật|THỦ THUẬT // 美術|びじゅつ|Mỹ thuật|MỸ THUẬT
-神,シン、ジン,かみ,THẦN,,神社|じんじゃ|Đền thờ|THẦN XÃ // 神様|かみさま|Vị thần|THẦN DẠNG // 神経|しんけい|Thần kinh|THẦN KINH
-寺,ジ,てら,TỰ,,お寺|おてら|Ngôi chùa|TỰ // 寺院|じいん|Tự viện|TỰ VIỆN
-役,ヤク、エキ,,DỊCH,,市役所|しやくしょ|Tòa thị chính|THỊ DỊCH SỞ // 役員|やくいん|Cán bộ|DỊCH VIÊN // 役に立つ|やくにたつ|Có ích|DỊCH LẬP
-郵,ユウ,,BƯU,,郵便|ゆうびん|Bưu điện|BƯU TIỆN // 郵便局|ゆうびんきょく|Bưu điện|BƯU TIỆN CỤC
-局,キョク,,CỤC,,郵便局|ゆうびんきょく|Bưu điện|BƯU TIỆN CỤC // 薬局|やっきょく|Nhà thuốc|DƯỢC CỤC // 結局|けっきょく|Kết cục|KẾT CỤC
-交,コウ,ま・じる,GIAO,,交通|こうつう|Giao thông|GIAO THÔNG // 交番|こうばん|Đồn cảnh sát|GIAO PHIÊN // 交換|こうかん|Trao đổi|GIAO HOÁN
-差,サ,さ・す,SAI,,交差点|こうさてん|Ngã tư|GIAO SAI ĐIỂM // 差別|さべつ|Phân biệt đối xử|SAI BIỆT
-点,テン,,ĐIỂM,,点|てん|Điểm số|ĐIỂM // 交差点|こうさてん|Ngã tư|GIAO SAI ĐIỂM // 欠点|けってん|Khuyết điểm|KHIẾM ĐIỂM
-橋,キョウ,はし,KIỀU,,橋|はし|Cây cầu|KIỀU // 歩道橋|ほどうきょう|Cầu vượt đi bộ|BỘ ĐẠO KIỀU
-公,コウ,,CÔNG,,公園|こうえん|Công viên|CÔNG VIÊN // 公立|こうりつ|Công lập|CÔNG LẬP // 公平|こうへい|Công bằng|CÔNG BÌNH
-受,ジュ,う・ける,THỤ,,"受付|うけつけ|Quầy tiếp tân|THỤ PHÓ // 受ける|うける|Nhận, thi|THỤ // 受験|じゅけん|Dự thi|THỤ NGHIỆM"
-付,フ,つ・ける,PHÓ,,"受付|うけつけ|Quầy tiếp tân|THỤ PHÓ // 片付ける|かたづける|Dọn dẹp|PHIẾN PHÓ // 付く|つく|Dính, gắn|PHÓ"
-科,カ,,KHOA,,外科|げか|Ngoại khoa|NGOẠI KHOA // 内科|ないか|Nội khoa|NỘI KHOA // 教科書|きょうかしょ|Sách giáo khoa|GIÁO KHOA THƯ
-鼻,ビ,はな,TỊ,,鼻|はな|Cái mũi|TỊ // 耳鼻科|じびか|Khoa tai mũi họng|NHĨ TỊ KHOA
-婦,フ,,PHỤ,,主婦|しゅふ|Nội trợ|CHỦ PHỤ // 婦人|ふじん|Phụ nữ|PHỤ NHÂN // 産婦人科|さんふじんか|Khoa sản|SẢN PHỤ NHÂN KHOA
-形,ケイ、ケイ,かたち,HÌNH,,人形|にんぎょう|Búp bê|NHÂN HÌNH // 形|かたち|Hình dạng|HÌNH // 図形|ずけい|Hình vẽ|ĐỒ HÌNH
-骨,コツ,ほね,CỐT,,骨|ほね|Xương|CỐT // 骨折|こっせつ|Gãy xương|CỐT CHIẾT
-折,セツ,お・る,CHIẾT,,"折る|おる|Bẻ, gấp|CHIẾT // 折れる|おれる|Bị gãy|CHIẾT // 右折|うせつ|Rẽ phải|HỮU CHIẾT"
-困,コン,こま・る,KHỐN,,"困る|こまる|Khó khăn|KHỐN // 困難|こんなん|Khốn đốn, khó khăn|KHỐN NAN"
-消,ショウ,き・える、け・す,TIÊU,,"消防|しょうぼう|Phòng cháy|TIÊU PHÒNG // 消す||Tắt, xóa|TIÊU // 消しゴム|けしごむ|Cục tẩy|TIÊU"
-防,ボウ,ふせ・ぐ,PHÒNG,,予防|よぼう|Dự phòng|DỰ PHÒNG // 防止|ぼうし|Đề phòng|PHÒNG CHỈ // 消防|しょうぼう|Phòng cháy|TIÊU PHÒNG
-救,キュウ,すく・う,CỨU,,救急車|きゅうきゅうしゃ|Xe cấp cứu|CỨU CẤP XA // 救う|すくう|Cứu giúp|CỨU
-警,ケイ,,CẢNH,,警察|けいさつ|Cảnh sát|CẢNH SÁT // 警報|けいほう|Cảnh báo|CẢNH BÁO
-察,サツ,,SÁT,,警察|けいさつ|Cảnh sát|CẢNH SÁT // 観察|かんさつ|Quan sát|QUAN SÁT
-故,コ,,CỐ,,"事故|じこ|Sự cố, tai nạn|SỰ CỐ // 故障|こしょう|Hư hỏng|CỐ CHƯỚNG"
-伝,デン,つた・える,TRUYỀN,,伝言|でんごん|Lời nhắn|TRUYỀN NGÔN // 伝える|つたえる|Truyền đạt|TRUYỀN // 伝わる|つたわる|Lan truyền|TRUYỀN
-絵,カイ、エ,,HỘI,,絵|え|Bức tranh|HỘI // 絵本|えほん|Sách tranh|HỘI BẢN // 絵はがき|えはがき|Bưu thiếp|HỘI
-組,ソ,くみ、く・む,TỔ,,番組|ばんぐみ|Chương trình|PHIÊN TỔ // 組み立てる|くみたてる|Lắp ráp|TỔ LẬP
-束,ソク,たば,THÚC,,約束|やくそく|Lời hứa|ƯỚC THÚC // 花束|はなたば|Bó hoa|HOA THÚC
-授,ジュ,,THỤ,,授業|じゅぎょう|Tiết học|THỤ NGHIỆP // 教授|きょうじゅ|Giáo sư|GIÁO THỤ
-渡,ト,わた・る,ĐỘ,,渡る|わたる|Băng qua|ĐỘ // 渡す|わたす|Trao cho|ĐỘ
-昔,シャク,むかし,TÍCH,,昔|むかし|Ngày xưa|TÍCH // 昔話|むかしばなし|Truyện cổ tích|TÍCH THOẠI
-要,ヨウ,い・る,YẾU,,必要|ひつよう|Cần thiết|TẤT YẾU // 重要|じゅうよう|Quan trọng|TRỌNG YẾU // 要る|いる|Cần|YẾU
-冷,レイ,つめ・たい、ひ・える,LÃNH,,冷蔵庫|れいぞうこ|Tủ lạnh|LÃNH TÀNG KHỐ // 冷たい|つめたい|Lạnh|LÃNH // 冷える|ひえる|Bị lạnh|LÃNH
-蔵,ゾウ,,TÀNG,,冷蔵庫|れいぞうこ|Tủ lạnh|LÃNH TÀNG KHỐ // 貯蔵|ちょぞう|Tàng trữ|TRỮ TÀNG
-凍,トウ,こお・る,ĐÔNG,,冷凍|れいとう|Đông lạnh|LÃNH ĐÔNG // 凍る|こおる|Đóng băng|ĐÔNG
-庫,コ,,KHỐ,,金庫|きんこ|Két sắt|KIM KHỐ // 車庫|しゃこ|Nhà xe|XA KHỐ // 冷蔵庫|れいぞうこ|Tủ lạnh|LÃNH TÀNG KHỐ
-召,ショウ,め・す,TRIỆU,,"召し上がる|めしあがる|Ăn, uống (kính ngữ)|TRIỆU THƯỢNG"
-保,ホ,たも・つ,BẢO,,"保存|ほぞん|Bảo tồn, lưu trữ|BẢO TỒN // 保険|ほけん|Bảo hiểm|BẢO HIỂM"
-存,ソン、ゾン,,TỒN,,保存|ほぞん|Bảo tồn|BẢO TỒN // 存じる|ぞんじる|Biết (khiêm nhường)|TỒN
-必,ヒツ,かなら・ず,TẤT,,必要|ひつよう|Cần thiết|TẤT YẾU // 必死|ひっし|Liều mạng|TẤT TỬ // 必ず|かならず|Nhất định|TẤT
-費,ヒ,つい・やす,PHÍ,,費用|ひよう|Chi phí|PHÍ DỤNG // 消費者|しょうひしゃ|Người tiêu dùng|TIÊU PHÍ GIẢ // 会費|かいひ|Hội phí|HỘI PHÍ
-期,キ,,KỲ,,"期間|きかん|Thời gian, kỳ hạn|KỲ GIAN // 定期|ていき|Định kỳ|ĐỊNH KỲ // 長期|ちょうき|Dài hạn|TRƯỜNG KỲ"
-限,ゲン,限・る,HẠN,,期限|きげん|Kỳ hạn|KỲ HẠN // 限界|げんかい|Giới hạn|HẠN GIỚI // 限定|げんてい|Hạn định|HẠN ĐỊNH
-製,セイ,,CHẾ,,製品|せいひん|Sản phẩm|CHẾ PHẨM // 日本製|にほんせい|Hàng sản xuất tại Nhật|NHẬT BẢN CHẾ
-造,ゾウ,つく・る,TẠO,,製造|せいぞう|Chế tạo|CHẾ TẠO // 造る|つくる|Tạo ra|TẠO
-賞,ショウ,,THƯỞNG,,"賞金|しょうきん|Tiền thưởng|THƯỞNG KIM // 賞品|しょうひん|Phần thưởng, quà|THƯỞNG PHẨM"
-法,ホウ,,PHÁP,,方法|ほうほう|Phương pháp|PHƯƠNG PHÁP // 文法|ぶんぽう|Ngữ pháp|VĂN PHÁP // 法律|ほうりつ|Pháp luật|PHÁP LUẬT
-温,オン,あたた・かい,ÔN,,温度|おんど|Nhiệt độ|ÔN ĐỘ // 気温|きおん|Nhiệt độ không khí|KHÍ ÔN // 温かい|あたたかい|Ấm áp|ÔN
-販,ハン,,PHIẾN,,販売|はんばい|Buôn bán|PHIẾN MẠI // 自動販売機|じどうはんばいき|Máy bán hàng tự động|TỰ ĐỘNG PHIẾN MẠI CƠ
-機,キ,はた,CƠ,,飛行機|ひこうき|Máy bay|PHI HÀNH CƠ // 機械|きかい|Máy móc|CƠ GIỚI // 機会|きかい|Cơ hội|CƠ HỘI
-増,ゾウ,ふ・える、ふ・やす,TĂNG,,増加|ぞうか|Tăng lên|TĂNG GIA // 増える|ふえる|Tăng|TĂNG // 増やす|ふやす|Làm tăng|TĂNG
-減,ゲン,へ・る、へ・らす,GIẢM,,減少|げんしょう|Giảm đi|GIẢM THIỂU // 減る|へる|Giảm|GIẢM // 減らす|へらす|Làm giảm|GIẢM
-量,リョウ,はか・る,LƯỢNG,,数量|すうりょう|Số lượng|SỐ LƯỢNG // 大量|たいりょう|Số lượng lớn|ĐẠI LƯỢNG
-氷,ヒョウ,こおり,BĂNG,,"氷|こおり|Băng, đá|BĂNG // 氷山|ひょうざん|Núi băng|BĂNG SƠN"
-返,ヘン,かえ・す,PHẢN,,返事|へんじ|Trả lời|PHẢN SỰ // 返す|かえす|Trả lại|PHẢN
-湯,トウ,ゆ,THANG,,お湯|おゆ|Nước nóng|THANG // 湯船|ゆぶね|Bồn tắm|THANG THUYỀN
-材,ザイ,,TÀI,,"材料|ざいりょう|Nguyên liệu|TÀI LIỆU // 教材|きょうざい|Giáo trình, tài liệu|GIÁO TÀI"
-卵,ラン,たまご,NOÃN,,卵|たまご|Quả trứng|NOÃN // 卵焼き|たまごやき|Trứng rán|NOÃN THIÊU
-乳,ニュウ,ちち,NHỦ,,牛乳|ぎゅうにゅう|Sữa bò|NGƯU NHỦ // 乳歯|にゅうし|Răng sữa|NHỦ SĨ
-粉,フン,こな,PHẤN,,粉|こな|Bột|PHẤN // 小麦粉|こむぎこ|Bột mì|TIỂU MẠCH PHẤN
-袋,タイ,ふくろ,ĐẠI,,袋|ふくろ|Cái túi|ĐẠI // 手袋|てぶくろ|Găng tay|THỦ ĐẠI // ゴミ袋|ごみぶくろ|Túi rác|ĐẠI
-混,コン,ま・じる、ま・ぜる,HỖN,,"混雑|こんざつ|Hỗn tạp, đông đúc|HỖN TẠP // 混ぜる|まぜる|Trộn|HỖN"
-焼,ショウ,や・く、や・ける,THIÊU,,焼く|やく|Nướng|THIÊU // 焼肉|やきにく|Thịt nướng|THIÊU NHỤC
-表,ヒョウ,おもて、あらわ・す,BIỂU,,発表|はっぴょう|Phát biểu|PHÁT BIỂU // 表面|ひょうめん|Bề mặt|BIỂU DIỆN // 表|おもて|Mặt trước|BIỂU
-裏,リ,うら,LÝ,,裏|うら|Mặt sau|LÝ // 裏返し|うらがえし|Lộn ngược|LÝ PHẢN
-留,リュウ、ル,と・まる,LƯU,,留学|りゅうがく|Du học|LƯU HỌC // 留守|るす|Vắng nhà|LƯU THỦ // 書留|かきとめ|Thư đảm bảo|THƯ LƯU
-守,シュ、ス,まも・る,THỦ,,"守る|まもる|Bảo vệ, tuân thủ|THỦ // 留守|るす|Vắng nhà|LƯU THỦ"
-濃,ノウ,こ・い,NỒNG,,"濃い|こい|Đậm, nồng|NỒNG // 濃度|のうど|Nồng độ|NỒNG ĐỘ"
-薄,ハク,うす・い,BẠC,,"薄い|うすい|Mỏng, nhạt|BẠC // 薄める|うすめる|Làm nhạt|BẠC"
-部,ブ,,BỘ,,部長|ぶちょう|Trưởng phòng|BỘ TRƯỜNG // 部屋|へや|Căn phòng|BỘ ỐC // 部分|ぶぶん|Bộ phận|BỘ PHÂN
-数,スウ,かぞ・える,SỐ,,数学|すうがく|Môn toán|SỐ HỌC // 数字|すうじ|Chữ số|SỐ TỰ // 数える|かぞえる|Đếm|SỐ
-件,ケン,,KIỆN,,"事件|じけん|Sự kiện, vụ án|SỰ KIỆN // 条件|じょうけん|Điều kiện|ĐIỀU KIỆN // 件名|けんめい|Tiêu đề|KIỆN DANH"
-再,サイ、サ,ふたた・び,TÁI,,"再来週|さらいしゅう|Tuần sau nữa|TÁI LAI CHU // 再生|さいせい|Tái sinh, phát lại|TÁI SINH // 再び|ふたたび|Lần nữa|TÁI"
-接,セツ,つ・ぐ,TIẾP,,面接|めんせつ|Phỏng vấn|DIỆN TIẾP // 直接|ちょくせつ|Trực tiếp|TRỰC TIẾP // 接続|せつぞく|Kết nối|TIẾP TỤC
-続,ゾク,つづ・く、つづ・ける,TỤC,,継続|けいぞく|Tiếp tục|KẾ TỤC // 続ける|つづける|Tiếp tục làm|TỤC
-示,ジ、シ,しめ・す,THỊ,,指示|しじ|Chỉ thị|CHỈ THỊ // 表示|ひょうじ|Hiển thị|BIỂU THỊ
-戻,レイ,もど・る、もど・す,LỆ,,戻る|もどる|Quay lại|LỆ // 戻す|もどす|Để lại chỗ cũ|LỆ
-完,カン,,HOÀN,,完成|かんせい|Hoàn thành|HOÀN THÀNH // 完全|かんぜん|Hoàn toàn|HOÀN TOÀN
-了,リョウ,,LIỄU,,完了|かんりょう|Hoàn thành|HOÀN LIỄU // 終了|しゅうりょう|Kết thúc|CHUNG LIỄU
-登,トウ、ト,のぼ・る,ĐĂNG,,"登る|のぼる|Leo, trèo|ĐĂNG // 登山|とざん|Leo núi|ĐĂNG SƠN // 登録|とうろく|Đăng ký|ĐĂNG LỤC"
-録,ロク,,LỤC,,"記録|きろく|Kỷ lục, ghi chép|KÝ LỤC // 録音|ろくおん|Ghi âm|LỤC ÂM // 録画|ろくが|Ghi hình|LỤC HỌA/HOẠCH"
-育,イク,そだ・つ、そだ・てる,DỤC,,教育|きょういく|Giáo dục|GIÁO DỤC // 育てる|そだてる|Nuôi dưỡng|DỤC
-種,シュ,たね,CHỦNG,,種類|しゅるい|Chủng loại|CHỦNG LOẠI // 種|たね|Hạt giống|CHỦNG
-類,ルイ,,LOẠI,,"種類|しゅるい|Chủng loại|CHỦNG LOẠI // 書類|しょるい|Tài liệu, giấy tờ|THƯ LOẠI"
-師,シ,,SƯ,,医師|いし|Bác sĩ|Y SƯ // 教師|きょうし|Giáo viên|GIÁO SƯ // 看護師|かんごし|Y tá|KHÁN HỘ SƯ
-妻,サイ,つま,THÊ,,妻|つま|Vợ mình|THÊ // 夫妻|ふさい|Vợ chồng|PHU THÊ
-馬,バ,うま,MÃ,,乗馬|じょうば|Cưỡi ngựa|THỪA MÃ // 馬|うま|Con ngựa|MÃ
-石,セキ,いし,THẠCH,,石油|せきゆ|Dầu mỏ|THẠCH DU // 石鹸|せっけん|Xà phòng|THẠCH KIỀM // 石|いし|Hòn đá|THẠCH
-砂,サ、シャ,すな,SA,,砂糖|さとう|Đường ăn|SA ĐƯỜNG // 砂|すな|Hạt cát|SA
-塩,エン,しお,DIÊM,,食塩|しょくえん|Muối ăn|THỰC DIÊM // 塩|しお|Muối|DIÊM
-油,ユ,あぶら,DU,,石油|せきゆ|Dầu mỏ|THẠCH DU // 醤油|しょうゆ|Nước tương|TƯƠNG DU // 油|あぶら|Dầu ăn|DU
-緑,リョク,みどり,LỤC,,緑茶|りょくちゃ|Trà xanh|LỤC TRÀ // 緑|みどり|Màu xanh lá|LỤC
-紅,コウ,べに,HỒNG,,紅茶|こうちゃ|Hồng trà|HỒNG TRÀ // 口紅|くちべに|Son môi|KHẨU HỒNG
-冊,サツ,,SÁCH,,数冊|すうさつ|Số quyển sách|SỐ SÁCH // 1冊|いっさつ|1 cuốn sách|SÁCH
-個,コ,,CÁ,,個人|こじん|Cá nhân|CÁ NHÂN // 個数|こすう|Số lượng cái|CÁ SỐ
-枚,マイ,,MAI,,枚数|まいすう|Số tờ|MAI SỐ // 1枚|いちまい|1 tờ|MAI
-告,コク,つ・げる,CÁO,,広告|こうこく|Quảng cáo|QUẢNG CÁO // 報告|ほうこく|Báo cáo|BÁO CÁO
-利,リ,き・く,LỢI,,便利|べんり|Tiện lợi|TIỆN LỢI // 利用|りよう|Sử dụng|LỢI DỤNG // 利益|りえき|Lợi ích|LỢI ÍCH
-割,カツ,わ・る、わり,CÁT,,割合|わりあい|Tỷ lệ|CÁT HỢP // 割引|わりびき|Giảm giá|CÁT DẪN // 割る|わる|Làm vỡ|CÁT
-倍,バイ,,BỘI,,倍|ばい|Gấp bội|BỘI // 2倍|にばい|Gấp đôi|BỘI
-値,チ,ね、あたい,TRỊ,,値段|ねだん|Giá cả|TRỊ ĐOẠN // 値上げ|ねあげ|Tăng giá|TRỊ THƯỢNG // 値下げ|ねさげ|Giảm giá|TRỊ HẠ
-商,ショウ,商・う,THƯƠNG,,商品|しょうひん|Hàng hóa|THƯƠNG PHẨM // 商店|しょうてん|Cửa hàng|THƯƠNG ĐIẾM
-支,シ,ささ・える,CHI,,支店|してん|Chi nhánh|CHI ĐIẾM // 支払う|しはらう|Chi trả|CHI PHẤT
-払,フツ,はら・う,PHẤT,,支払い|しはらい|Sự chi trả|CHI PHẤT // 払う|はらう|Trả tiền|PHẤT
-米,ベイ、マイ,こめ,MỄ,,米国|べいこく|Nước Mỹ|MỄ QUỐC // 米|こめ|Hạt gạo|MỄ
-級,キュウ,,CẤP,,初級|しょきゅう|Sơ cấp|SƠ CẤP // 中級|ちゅうきゅう|Trung cấp|TRUNG CẤP // 上級|じょうきゅう|Thượng cấp|THƯỢNG CẤP
-残,ザン,のこ・る,TÀN,,残業|ざんぎょう|Tăng ca|TÀN NGHIỆP // 残念|ざんねん|Đáng tiếc|TÀN NIỆM // 残る|のこる|Còn lại|TÀN
-型,ケイ,かた,HÌNH,,大型|おおがた|Cỡ lớn|ĐẠI HÌNH // 小型|こがた|Cỡ nhỏ|TIỂU HÌNH // 新型|しんがた|Kiểu mới|TÂN HÌNH
-税,ゼイ,,THUẾ,,消費税|しょうひぜい|Thuế tiêu dùng|TIÊU PHÍ THUẾ // 税金|ぜいきん|Tiền thuế|THUẾ KIM
-込,,こ・む,VU / NHẬP,,込む|こむ|Đông đúc|VU/NHẬP // 申込む|もうしこむ|Đăng ký|THÂN VU/NHẬP
-価,カ,あたい,GIÁ,,価格|かかく|Giá cả|GIÁ CÁCH // 定価|ていか|Giá niêm yết|ĐỊNH GIÁ // 価値|かち|Giá trị|GIÁ TRỊ
-格,カク,,CÁCH,,合格|ごうかく|Thi đậu|HỢP CÁCH // 価格|かかく|Giá cả|GIÁ CÁCH
-申,シン,もう・す,THÂN,,申込む|もうしこむ|Đăng ký|THÂN VU/NHẬP // 申し上げる|もうしあげる|Nói (khiêm nhường)|THÂN THƯỢNG
-記,キ,しる・す,KÝ,,日記|にっき|Nhật ký|NHẬT KÝ // 記入|きにゅう|Điền vào|KÝ NHẬP // 記事|きじ|Bài báo|KÝ SỰ
-例,レイ,たと・える,LỆ,,例|れい|Ví dụ|LỆ // 例えば|たとえば|Chẳng hạn như|LỆ
-齢,レイ,,LINH,,年齢|ねんれい|Tuổi tác|NIÊN LINH // 高齢|こうれい|Cao tuổi|CAO LINH
-歳,サイ、セイ,,TUẾ,,20歳|はたち、にじゅっさい|20 tuổi|TUẾ
-性,セイ、ショウ,,TÍNH,,性別|せいべつ|Giới tính|TÍNH BIỆT // 性格|せいかく|Tính cách|TÍNH CÁCH // 男性|だんせい|Nam giới|NAM TÍNH
-連,レン,つら・なる、つ・れる,LIÊN,,連絡|れんらく|Liên lạc|LIÊN LẠC // 連れ|つれ|Dẫn theo|LIÊN
-絡,ラク,,LẠC,,連絡|れんらく|Liên lạc|LIÊN LẠC
-届,,とど・く、とど・ける,GIỚI,,届く|とどく|Được giao đến|GIỚI // 届ける|とどける|Giao đến|GIỚI
-宅,タク,,TRẠCH,,自宅|じたく|Nhà mình|TỰ TRẠCH // 宅急便|たっきゅうびん|Chuyển phát nhanh|TRẠCH CẤP TIỆN
-配,ハイ,くば・る,PHỐI,,配達|はいたつ|Giao hàng|PHỐI ĐẠT // 心配|しんぱい|Lo lắng|TÂM PHỐI // 配る|くばる|Phân phát|PHỐI
-望,ボウ、モウ,のぞ・む,VỌNG,,希望|きぼう|Hy vọng|HI VỌNG // 失望|しつぼう|Thất vọng|THẤT VỌNG
-荷,カ,に,HÀ,,荷物|にもつ|Hành lý|HÀ VẬT // 出荷|しゅっか|Xuất hàng|XUẤT HÀ
-換,カン,か・える,HOÁN,,交換|こうかん|Trao đổi|GIAO HOÁN // 乗り換え|のりかえ|Đổi tàu xe|THỪA HOÁN
-額,ガク,ひたい,NGẠCH,,金額|きんがく|Số tiền|KIM NGẠCH // 半額|はんがく|Nửa giá|BÁN NGẠCH
-在,ザイ,,TẠI,,現在|げんざい|Hiện tại|HIỆN TẠI // 不在|ふざい|Vắng mặt|BẤT TẠI // 存在|そんざい|Tồn tại|TỒN TẠI
-取,シュ,と・る,THỦ,,取る|とる|Lấy|THỦ // 受け取る|うけとる|Nhận lấy|THỤ THỦ
-預,ヨ,あず・ける、あず・かる,DỰ,,預金|よきん|Tiền gửi ngân hàng|DỰ KIM // 預ける|あずける|Gửi giữ|DỰ
-衣,イ,ころも,Y,,衣服|いふく|Trang phục|Y PHỤC // 衣類|いるい|Quần áo|Y LOẠI
-参,サン,まい・る,THAM,,"参加|さんか|Tham gia|THAM GIA // 参考|さんこう|Tham khảo|THAM KHẢO // 参る|まいる|Đi, đến|THAM"
-達,タツ,,ĐẠT,,友達|ともだち|Bạn bè|HỮU ĐẠT // 配達|はいたつ|Giao hàng|PHỐI ĐẠT // 上達|じょうたつ|Tiến bộ|THƯỢNG ĐẠT
-勤,キン,つと・める,CẦN,,通勤|つうきん|Đi làm|THÔNG CẦN // 勤める|つとめる|Làm việc|CẦN
-帯,タイ,おび,ĐỚI,,携帯電話|けいたいでんわ|Điện thoại di động|HUỀ ĐỚI ĐIỆN THOẠI // 時間帯|じかんたい|Khung giờ|THỜI GIAN ĐỚI
-細,サイ,ほそ・い、こま・かい,TẾ,,"細かい|こまかい|Chi tiết, tiền lẻ|TẾ // 細い|ほそい|Gầy, mảnh|TẾ"
-戸,コ,と,HỘ,,戸|と|Cánh cửa|HỘ // 雨戸|あまど|Cửa chắn mưa|VŨ HỘ
-湖,コ,みずうみ,HỒ,,琵琶湖|びわこ|Hồ Biwa|TỲ BÀ HỒ // 湖|みずうみ|Cái hồ|HỒ
-船,セン,ふね,THUYỀN,,船|ふね|Thuyền|THUYỀN // 船長|せんちょう|Thuyền trưởng|THUYỀN TRƯỜNG
-角,カク,かど、つの,GIÁC,,四角い|しかくい|Hình vuông|TỨ GIÁC // 三角形|さんかくけい|Hình tam giác|TAM GIÁC HÌNH // 角|かど|Góc|GIÁC
-夫,フ、フウ,おっと,PHU,,夫婦|ふうふ|Vợ chồng|PHU PHỤ // 夫|おっと|Chồng mình|PHU
-苦,ク,くる・しい、にが・い,KHỔ,,苦しい|くるしい|Vất vả|KHỔ // 苦手|にがて|Yếu kém|KHỔ THỦ // 苦い|にがい|Đắng|KHỔ
-礼,レイ,,LỄ,,お礼|おれい|Sự cảm ơn|LỄ // 礼儀|れいぎ|Lễ nghi|LỄ NGHI // 失礼|しつれい|Thất lễ|THẤT LỄ
-持,ジ,,TRÌ,,気持ち|きもち|Tâm trạng|KHÍ TRÌ // 持ち物|もちもの|Đồ mang theo|TRÌ VẬT
-失,シツ,,THẤT,,失敗|しっぱい|Thất bại|THẤT BẠI // 失業|しつぎょう|Thất nghiệp|THẤT NGHIỆP
-汗,カン,あせ,HÃN,,汗|あせ|Mồ hôi|HÃN // 汗をかく|あせをかく|Đổ mồ hôi|HÃN
-念,ネン,,NIỆM,,残念|ざんねん|Đáng tiếc|TÀN NIỆM // 記念|きねん|Kỷ niệm|KÝ NIỆM
-涙,ルイ,なみだ,LỆ,,涙|なみだ|Nước mắt|LỆ // 涙が出る|なみだがでる|Chảy nước mắt|LỆ XUẤT
-笑,ショウ,わら・う、え・む,TIẾU,,笑う|わらう|Cười|TIẾU // 笑顔|えがお|Khuôn mặt tươi cười|TIẾU NHAN
-調,チョウ,しら・べる,ĐIỀU,,"調べる|しらべる|Điều tra, tìm kiếm|ĐIỀU // 体調|たいちょう|Tình trạng cơ thể|THỂ ĐIỀU // 調整|ちょうせい|Điều chỉnh|ĐIỀU CHỈNH"
-査,サ,,TRA,,調査|ちょうさ|Điều tra|ĐIỀU TRA // 検査|けんさ|Kiểm tra|KIỂM TRA
-移,イ,,DI,,"移動|いどう|Di chuyển|DI ĐỘNG // 移る|うつる|Di chuyển, lây|DI"
-難,ナン,むずか・しい,NAN,,難しい|むずかしい|Khó|NAN // 困難|こんなん|Khó khăn|KHỐN NAN
-簡,カン,,GIẢNG,,簡単|かんたん|Đơn giản|GIẢNG ĐƠN
-単,タン,,ĐƠN,,単語|たんご|Từ vựng|ĐƠN NGỮ // 単位|たんい|Đơn vị|ĐƠN VỊ // 簡単|かんたん|Đơn giản|GIẢNG ĐƠN
-感,カン,,CẢM,,感動|かんどう|Cảm động|CẢM ĐỘNG // 感想|かんそう|Cảm tưởng|CẢM TƯỞNG // 感じる|かんじる|Cảm thấy|CẢM
-想,ソウ、ソ,,TƯỞNG,,想像|そうぞう|Tưởng tượng|TƯỞNG TƯỢNG // 感想|かんそう|Cảm tưởng|CẢM TƯỞNG
-練,レン,,LUYỆN,,練習|れんしゅう|Luyện tập|LUYỆN TẬP // 訓練|くんれん|Huấn luyện|HUẤN LUYỆN
-最,サイ,,TỐI,,最近|さいきん|Dạo gần đây|TỐI CẬN // 最初|さいしょ|Đầu tiên|TỐI SƠ // 最後|さいご|Cuối cùng|TỐI HẬU
-適,テキ,,THÍCH,,"快適|かいてき|Sảng khoái, thoải mái|KHOÁI THÍCH // 適当|てきとう|Thích hợp|THÍCH ĐƯƠNG"
-選,セン,えら・ぶ,TUYỂN,,選ぶ|えらぶ|Lựa chọn|TUYỂN // 選手|せんしゅ|Tuyển thủ|TUYỂN THỦ // 選挙|せんきょ|Bầu cử|TUYỂN CỬ
-違,イ,ちが・う,VI,,"違う|ちがう|Khác, sai|VI // 間違い|まちがい|Nhầm lẫn|GIAN VI"
-直,チョク、ジキ,なお・す、なお・る,TRỰC,,直接|ちょくせつ|Trực tiếp|TRỰC TIẾP // 直す|なおす|Sửa chữa|TRỰC
-復,フク,,PHỤC,,復習|ふくしゅう|Ôn tập|PHỤC TẬP // 回復|かいふく|Hồi phục|HỒI PHỤC // 往復|おうふく|Vé khứ hồi|VÃNG PHỤC
-辞,ジ,や・める,TỪ,,辞書|じしょ|Từ điển|TỪ THƯ // 辞める|やめる|Nghỉ việc|TỪ
-宿,シュク,,TÚC,,宿題|しゅくだい|Bài tập về nhà|TÚC ĐỀ // 宿泊|しゅくはく|Trọ lại|TÚC BẠC
-昨,サク,,TẠC,,昨日|きのう|Hôm qua|TẠC NHẬT // 昨年|さくねん|Năm ngoái|TẠC NIÊN
-君,クン,きみ,QUÂN,,"君|きみ|Em, cậu|QUÂN // 〜君||Cậu (hậu tố)|QUÂN"
-結,ケツ,,KẾT,,結婚|けっこん|Kết hôn|KẾT HÔN // 結果|けっか|Kết quả|KẾT QUẢ // 結論|けつろん|Kết luận|KẾT LUẬN
-婚,コン,,HÔN,,結婚|けっこん|Kết hôn|KẾT HÔN // 婚約|こんやく|Đính hôn|HÔN ƯỚC
-祝,シュク,,CHÚC,,お祝い|おいわい|Chúc mừng|CHÚC // 祝日|しゅくじつ|Ngày lễ|CHÚC NHẬT
-曲,キョク,ま・がる,KHÚC,,"曲がる|まがる|Rẽ, quẹo|KHÚC // 曲|きょく|Bài hát|KHÚC"
-奥,オウ,おく,ÁO,,奥|おく|Bên trong cùng|ÁO // 奥さん|おくさん|Vợ người khác|ÁO
-寝,シン,ね・る,TẨM,,寝る|ねる|Ngủ|TẨM // 寝室|しんしつ|Phòng ngủ|TẨM THẤT
-痛,ツウ,いた・い、いた・む,THỐNG,,痛い|いたい|Đau|THỐNG // 頭痛|つう|Đau đầu|ĐẦU THỐNG
-熱,ネツ,あつ・い,NHIỆT,,熱|ねつ|Cơn sốt|NHIỆT // 熱い|あつい|Nóng|NHIỆT
-虫,チュウ,むし,TRÙNG,,虫|むし|Côn trùng|TRÙNG // 虫歯|むしば|Sâu răng|TRÙNG SĨ
-歯,シ,は,SĨ,,歯|は|Răng|SĨ // 歯医者|はいしゃ|Nha sĩ|SĨ Y GIẢ
-治,ジ、チ,なお・る、なお・す,TRỊ,,政治|せいじ|Chính trị|CHÍNH TRỊ // 治療|ちりょう|Trị liệu|TRỊ LIỆU // 治る|なおる|Khỏi bệnh|TRỊ
-汚,オ,きたな・い、よご・れる,Ô,,汚い|きたない|Bẩn|Ô // 汚れる|よごれる|Bị bẩn|Ô
-並,ヘイ,なら・ぶ、なら・べる,TỊNH,,並ぶ|ならぶ|Xếp hàng|TỊNH // 並べる|ならべる|Sắp xếp|TỊNH
-他,タ,ほか,THA,,他の|ほかの|Khác|THA // その他|そのた|Cái khác|THA
-身,シン,み,THÂN,,身長|しんちょう|Chiều cao|THÂN TRƯỜNG // 身分|みぶん|Thân phận|THÂN PHÂN
-酒,シュ,さけ、さか,TỬU,,お酒|おさけ|Rượu|TỬU // 酒屋|さかや|Tiệm rượu|TỬU ỐC
-吸,キュウ,す・う,HẤP,,吸う|すう|Hút|HẤP // 呼吸|こきゅう|Hô hấp|HÔ HẤP
-欲,ヨク,ほ・しい,DỤC,,欲しい|ほしい|Muốn|DỤC // 意欲|いよく|Ý muốn|Ý DỤC
-眠,ミン,ねむ・い、ねむ・る,MIÊN,,睡眠|すいみん|Giấc ngủ|THỤY MIÊN // 眠い|ねむい|Buồn ngủ|MIÊN
-皮,ヒ,かわ,BÌ,,"皮|かわ|Da, vỏ|BÌ // 皮肉|ひにく|Mỉa mai|BÌ NHỤC"
-息,ソク,いき,TỨC,,息|いき|Hơi thở|TỨC // 息子|むすこ|Con trai|TỨC TỬ
-厚,コウ,あつ・い,HẬU,,厚い|あつい|Dày|HẬU
-泣,キュウ,な・く,KHẤP,,泣く|なく|Khóc|KHẤP
-鳴,メイ,な・く、な・る,MINH,,"鳴く|なく|Con vật kêu|MINH // 鳴る|なる|Reo, kêu|MINH"
-初,ショ,はじ・め、はじ・めて,SƠ,,最初|さいしょ|Đầu tiên|TỐI SƠ // 初めて|はじめて|Lần đầu|SƠ
-泊,ハク,と・まる,BẠC,,泊まる|とまる|Trọ lại|BẠC // 宿泊|しゅくはく|Trú trọ|TÚC BẠC
-葉,ヨウ,は,DIỆP,,葉|は|Lá cây|DIỆP // 言葉|ことば|Từ ngữ|NGÔN DIỆP // 紅葉|もみじ|Lá đỏ|HỒNG DIỆP
-報,ホウ,むく・いる,BÁO,,報告|ほうこく|Báo cáo|BÁO CÁO // 天気予報|てんきよほう|Dự báo thời tiết|THIÊN KHÍ DỰ BÁO
-晴,セイ,は・れる,TÌNH,,晴れ|はれ|Trời nắng|TÌNH // 晴れる|はれる|Hửng nắng|TÌNH
-雲,ウン,くも,VÂN,,雲|くも|Đám mây|VÂN
-吹,スイ,ふ・く,XUY,,吹く|ふく|Thổi|XUY
-暖,ダン,あたた・かい,NOÃN,,暖房|だんぼう|Sưởi ấm|NOÃN PHÒNG // 暖かい|あたたかい|Ấm áp|NOÃN
-雪,セツ,ゆき,TUYẾT,,雪|ゆき|Tuyết|TUYẾT // 大雪|おおゆき|Tuyết rơi nhiều|ĐẠI TUYẾT
-震,シン,ふる・える,CHẤN,,地震|じしん|Động đất|ĐỊA CHẤN // 震度|しんど|Độ chấn động|CHẤN ĐỘ
-波,ハ,なみ,BA,,波|なみ|Sóng|BA // 津波|つなみ|Sóng thần|TÂN BA
-求,キュウ,,CẦU,,要求|ようきゅう|Yêu cầu|YẾU CẦU // 求人|きゅうじん|Tuyển dụng|CẦU NHÂN
-募,ボ,つの・る,MỘ,,"募集|ぼしゅう|Chiêu mộ, tuyển|MỘ TẬP // 募金|ぼきん|Quyên góp|MỘ KIM"
-職,ショク,,CHỨC,,職業|しょくぎょう|Nghề nghiệp|CHỨC NGHIỆP // 職場|しょくば|Nơi làm việc|CHỨC TRƯỜNG
-容,ヨウ,,DUNG,,内容|ないよう|Nội dung|NỘI DUNG // 美容院|びよういん|Thẩm mỹ viện|MỸ DUNG VIỆN
-課,カ,,KHÓA,,課長|かちょう|Trưởng phòng|KHÓA TRƯỜNG // 第1課|だいいっか|Bài 1|ĐỆ KHÓA
-務,ム,,VỤ,,事務所|じむしょ|Văn phòng|SỰ VỤ SỞ // 公務員|こうむいん|Công chức|CÔNG VỤ VIÊN
-板,ハン、バン,いた,BẢN,,看板|かんばん|Biển hiệu|KHÁN BẢN // 黒板|こくばん|Bảng đen|HẮC BẢN
-勝,ショウ,か・つ,THẮNG,,優勝|ゆうしょう|Vô địch|ƯU THẮNG // 勝つ|かつ|Thắng|THẮNG
-負,フ,ま・ける、お・う,PHỤ,,勝負|しょうぶ|Thắng thua|THẮNG PHỤ // 負ける|まける|Thua|PHỤ
-投,トウ,な・げる,ĐẦU,,投手|とうしゅ|Người ném bóng|ĐẦU THỦ // 投げる|なげる|Ném|ĐẦU
-果,カ,は・たす,QUẢ,,結果|けっか|Kết quả|KẾT QUẢ // 果物|くだもの|Hoa quả|QUẢ VẬT
-戦,セン,,CHIẾN,,戦争|せんそう|Chiến tranh|CHIẾN TRANH // 戦う|たたかう|Chiến đấu|CHIẾN
-経,ケイ、キョウ,へ・る,KINH,,経済|けいざい|Kinh tế|KINH TẾ // 経験|けいけん|Kinh nghiệm|KINH NGHIỆM // 経つ|たつ|Trôi qua|KINH
-済,サイ、ザイ,す・む,TẾ,,"経済|けいざい|Kinh tế|KINH TẾ // 済む|すむ|Kết thúc, xong|TẾ"
-成,セイ、ジョウ,な・る,THÀNH,,完成|かんせい|Hoàn thành|HOÀN THÀNH // 成長|せいちょう|Trưởng thành|THÀNH TRƯỜNG
-貿,ボウ,,MẬU,,"貿易|ぼうえき|Thương mại, mậu dịch|MẬU DỊCH"
-易,エキ、イ,やさ・しい,DỊCH,,貿易|ぼうえき|Mậu dịch|MẬU DỊCH // 易しい|やさしい|Dễ|DỊCH
-輸,ユ,,THÂU,,輸出|ゆしゅつ|Xuất khẩu|THÂU XUẤT // 輸入|ゆんにゅう|Nhập khẩu|THÂU NHẬP
-化,カ、ケ,,HÓA,,文化|ぶんか|Văn hóa|VĂN HÓA // 化学|かがく|Hóa học|HÓA HỌC // 化粧|けしょう|Trang điểm|HÓA TRANG
-比,ヒ,くら・べる,TỶ,,比較|ひかく|So sánh|TỶ GIẢO // 比べる|くらべる|So sánh|TỶ
-原,ゲン,,NGUYÊN,,原料|げんりょう|Nguyên liệu|NGUYÊN LIỆU // 原因|げんいん|Nguyên nhân|NGUYÊN NHÂN
-因,イン,,NHÂN,,原因|げんいん|Nguyên nhân|NGUYÊN NHÂN
-際,サイ,,TẾ,,国際|こくさい|Quốc tế|QUỐC TẾ // 実際|じっさい|Thực tế|THỰC TẾ
-議,ギ,,NGHỊ,,会議|かいぎ|Cuộc họp|HỘI NGHỊ // 議員|ぎいん|Nghị viên|NGHỊ VIÊN
-活,カツ,,HOẠT,,"生活|せいかつ|Sinh hoạt, cuộc sống|SINH HOẠT // 活動|かつどう|Hoạt động|HOẠT ĐỘNG"
-変,ヘン,か・わる、か・える,BIẾN,,大変|たいへん|Vất vả|ĐẠI BIẾN // 変化|へんか|Biến hóa|BIẾN HÓA // 変える|かえる|Thay đổi|BIẾN
-政,セイ、ショウ,,CHÍNH,,政治|せいじ|Chính trị|CHÍNH TRỊ // 政府|せいふ|Chính phủ|CHÍNH PHỦ
-府,フ,,PHỦ,,政府|せいふ|Chính phủ|CHÍNH PHỦ
-改,カイ,,CẢI,,"改正|かいせい|Cải chính, sửa đổi|CẢI CHÍNH // 改札|かいさつ|Soát vé|CẢI TRÁT"
-否,ヒ,,PHỦ,,否定|ひてい|Phủ định|PHỦ ĐỊNH
-的,テキ,,ĐÍCH,,目的|もくてき|Mục đích|MỤC ĐÍCH // 具体的|ぐたいてき|Cụ thể|CỤ THỂ ĐÍCH
-実,ジツ,み、みの・る,THỰC,,実験|じっけん|Thực nghiệm|THỰC NGHIỆM // 実際|じっさい|Thực tế|THỰC TẾ // 実|み|Trái quả|THỰC
-欠,ケツ,,KHIẾM,,欠点|けってん|Khuyết điểm|KHIẾM ĐIỂM // 欠席|けっせき|Vắng mặt|KHIẾM TỊCH
-専,セン,,CHUYÊN,,専門|せんもん|Chuyên môn|CHUYÊN MÔN // 専門家|せんもんか|Chuyên gia|CHUYÊN MÔN GIA
-亡,ボウ、モウ,,VONG,,死亡|しぼう|Tử vong|TỬ VONG // 亡くなる|なくなる|Qua đời|VONG
-忙,ボウ,,MANG,,忙しい|いそがしい|Bận rộn|MANG
-忘,ボウ,,VONG,,忘年会|ぼうねんかい|Tiệc tất niên|VONG NIÊN HỘI // 忘れる|わすれる|Quên|VONG
+﻿char,on,kun,hanviet,meaning,compounds,note
+駐,,,CHÚ,,駐車場|ちゅうしゃじょう|Bãi đỗ xe ô tô|CHÚ XA TRƯỜNG // 駐輪場|ちゅうりんじょう|Bãi đỗ xe đạp|CHÚ LUÂN TRƯỜNG // 駐車|ちゅうしゃ|Sự đỗ xe|CHÚ XA // 常駐|じょうちゅう|Thường trú / Thường trực|THƯỜNG CHÚ // 駐在|ちゅうざい|Thường trú / Tạm trú dài hạn|CHÚ TẠI,Cách đọc trong DOCX (chưa tách On/Kun): ちゅう
+無,,,VÔ,,"無料|むりょう|Miễn phí|VÔ LIỆU // 無理|むり|Quá sức|VÔ LÝ // 無断|むだん|Tự ý, không xin phép|VÔ ĐOẠN // 無休|むきゅう|Không nghỉ / Làm liên tục|VÔ HƯU",Cách đọc trong DOCX (chưa tách On/Kun): む／な・い
+満,,,MÃN,,満車|まんしゃ|Xe đầy|MÃN XA // 満員|まんいん|Đầy người|MÃN VIÊN // 不満|ふまん|Bất mãn|BẤT MÃN,Cách đọc trong DOCX (chưa tách On/Kun): まん
+向,,,HƯỚNG,,方向|ほうこう|Phương hướng|PHƯƠNG HƯỚNG // 向かう|むかう|Hướng đến|HƯỚNG // 向こう|むこう|Phía bên kia|HƯỚNG // ～向け|～むけ|Dành cho (đối tượng)|HƯỚNG,Cách đọc trong DOCX (chưa tách On/Kun): こう／む・かう／む・こう
+禁,,,CẤM,,禁止|きんし|Cấm chỉ|CẤM CHỈ // 禁煙|きんえん|Cấm hút thuốc|CẤM YÊN,Cách đọc trong DOCX (chưa tách On/Kun): きん
+関,,,QUAN,,"関係|かんけい|Quan hệ|QUAN HỆ // 関連|かんれん|Liên quan|QUAN LIÊN // ～に関する|～にかんする|Liên quan tới...|QUAN // 関心|かんしん|Quan tâm, hứng thú|QUAN TÂM",Cách đọc trong DOCX (chưa tách On/Kun): かん／せき
+係,,,HỆ,Người phụ trách,関係|かんけい|Quan hệ|QUAN HỆ,Cách đọc trong DOCX (chưa tách On/Kun): けい／かかり
+断,,,ĐOẠN,,断水|だんすい|Cúp nước|ĐOẠN THỦY // 断る|ことわる|Từ chối|ĐOẠN // 無断|むだん|Tự tiện|VÔ ĐOẠN,Cách đọc trong DOCX (chưa tách On/Kun): だん／た・つ／ことわ・る
+横,,,HOÀNH,Bên cạnh,横断歩道|おうだんほどう|Vạch qua đường|HOÀNH ĐOẠN BỘ ĐẠO // 横になる|よこになる|Nằm ngả lưng|HOÀNH // 横断|おうだん|Băng qua đường|HOÀNH ĐOẠN,Cách đọc trong DOCX (chưa tách On/Kun): おう／よこ
+押,,,ÁP,,"押す|おす|Ấn, bấm|ÁP // 押しボタン|おしぼたん|Nút bấm|ÁP",Cách đọc trong DOCX (chưa tách On/Kun): お・す
+式,,,THỨC,Lễ / Công thức,入学式|にゅうがくしき|Lễ nhập học|NHẬP HỌC THỨC,Cách đọc trong DOCX (chưa tách On/Kun): しき
+信,,,TÍN,,"送信|そうしん|Gửi đi|TỐNG TÍN // 受信|じゅしん|Nhận tin nhắn / Nhận dữ liệu|THỤ TÍN // 信用|しんよう|Tín dụng, tin tưởng|TÍN DỤNG // 自信|じしん|Tự tin|TỰ TÍN // 信号|しんごう|Đèn giao thông / Tín hiệu|TÍN HIỆU",Cách đọc trong DOCX (chưa tách On/Kun): しん
+号,,,HIỆU,,"信号|しんごう|Đèn tín hiệu|TÍN HIỆU // 番号|ばんごう|Số hiệu, số phòng|PHIÊN HIỆU // 号車|ごうしゃ|Số toa xe|HIỆU XA // 号室|ごうしつ|Số phòng|HIỆU",Cách đọc trong DOCX (chưa tách On/Kun): ごう
+確,,,XÁC,,"正確|せいかく|Chính xác|CHÍNH XÁC // 確認|かくにん|Xác nhận|XÁC NHẬN // 確かめる|たしかめる|Xác minh, kiểm tra lại|XÁC // 確か|たしか|Chắc là, xác thực|XÁC",Cách đọc trong DOCX (chưa tách On/Kun): かく／たしか・める
+認,,,NHẬN,,"確認|かくにん|Xác nhận|XÁC NHẬN // 認める|みとめる|Thừa nhận, công nhận|NHẬN",Cách đọc trong DOCX (chưa tách On/Kun): にん／みとめ・る
+飛,,,PHI,,飛行機|ひこうき|Máy bay|PHI HÀNH CƠ // 飛ぶ|とぶ|Bay|PHI // 飛行場|ひこうじょう|Sân bay|PHI HÀNH TRƯỜNG,Cách đọc trong DOCX (chưa tách On/Kun): ひ／と・ぶ
+非,,,PHI,,"非常|ひじょう|Phi thường, khẩn cấp|PHI THƯỜNG // 非常口|ひじょうぐち|Cửa thoát hiểm|PHI THƯỜNG KHẨU // 非常識|ひじょうしき|Thiếu thường thức / vô ý thức|PHI THƯỜNG THỨC",Cách đọc trong DOCX (chưa tách On/Kun): ひ
+常,,,THƯỜNG,,日常|にちじょう|Hàng ngày|NHẬT THƯỜNG // 非常|ひじょう|Khẩn cấp|PHI THƯỜNG // 常識|じょうしき|Kiến thức phổ thông / Thường thức|THƯỜNG THỨC,Cách đọc trong DOCX (chưa tách On/Kun): じょう／つね
+階,,,GIAI,,階段|かいだん|Cầu thang|GIAI ĐOẠN,Cách đọc trong DOCX (chưa tách On/Kun): かい
+段,,,ĐOẠN,,"階段|かいだん|Cầu thang|GIAI ĐOẠN // 段階|だんかい|Giai đoạn, cấp độ|ĐOẠN // 手段|しゅだん|Phương pháp, thủ đoạn|THỦ ĐOẠN // 値段|ねだん|Giá cả|TRỊ ĐOẠN",Cách đọc trong DOCX (chưa tách On/Kun): だん
+危,,,NGUY,,危険|きけん|Nguy hiểm|NGUY HIỂM // 危ない|あぶない|Nguy hiểm|NGUY,Cách đọc trong DOCX (chưa tách On/Kun): き／あぶ・ない
+険,,,HIỂM,,危険|きけん|Nguy hiểm|NGUY HIỂM // 保険証|ほけんしょう|Thẻ bảo hiểm|BẢO HIỂM // 険しい|けわしい|Hiểm trở|HIỂM,Cách đọc trong DOCX (chưa tách On/Kun): けん／けわ・しい
+捨,,,XẢ,,"捨てる|すてる|Vứt bỏ|XẢ // 投げ捨てる|なげすてる|Ném bỏ, vứt bỏ|XẢ",Cách đọc trong DOCX (chưa tách On/Kun): す・てる
+線,,,TUYẾN,"Đường, nét",番線|ばんせん|Tuyến số|PHIÊN TUYẾN // 新幹線|しんかんせん|Tàu Shinkansen|TÂN CÁN TUYẾN // 路線|ろせん|Tuyến đường|LỘ TUYẾN,Cách đọc trong DOCX (chưa tách On/Kun): せん
+過,,,QUÁ,,通過|つうか|Đi qua|THÔNG QUÁ // 過去|かこ|Quá khứ|QUÁ KHỨ // 過ぎる|すぎる|Vượt quá|QUÁ // 過労|かろう|Làm việc quá sức|QUÁ LAO,Cách đọc trong DOCX (chưa tách On/Kun): か／す・ぎる
+指,,,CHỈ,Ngón tay,指定|してい|Chỉ định|CHỈ ĐỊNH // 指す|さす|Chỉ trỏ|CHỈ,Cách đọc trong DOCX (chưa tách On/Kun): し／ゆび
+定,,,ĐỊNH,,定休日|ていきゅうび|Ngày nghỉ cố định của quán|ĐỊNH HƯU NHẬT // 安定|あんてい|Ổn định|ĐỊNH // 不安定|ふあんてい|Không ổn định|BẤT ĐỊNH // 予定|よてい|Dự định|DỰ ĐỊNH,Cách đọc trong DOCX (chưa tách On/Kun): てい／じょう／さだ・める
+席,,,TỊCH,,"指定席|していせき|Ghế chỉ định|CHỈ ĐỊNH TỊCH // 出席|しゅっせき|Có mặt, tham dự|TỊCH // 欠席|けっせき|Vắng mặt|TỊCH // 自由席|じゆうせき|Ghế tự do|TỰ DO TỊCH // 優先席|ゆうせんせき|Ghế ưu tiên|ƯU TỊCH // 座席|ざせき|Chỗ ngồi|TỌA TỊCH",Cách đọc trong DOCX (chưa tách On/Kun): せき
+側,,,TRẮC,,右側|みぎがわ|Bên phải|HỮU TRẮC // 左側|ひだりがわ|Bên trái|TẢ TRẮC,Cách đọc trong DOCX (chưa tách On/Kun): そく／がわ
+路,,,LỘ,,通路|つうろ|Lối đi|THÔNG LỘ // 線路|せんろ|Đường ray|TUYẾN LỘ // 路線|ろせん|Tuyến đường|LỘ TUYẾN,Cách đọc trong DOCX (chưa tách On/Kun): ろ／じ
+停,,,ĐÌNH,,停車|ていしゃ|Dừng xe|ĐÌNH XA // 停電|ていでん|Cúp điện|ĐÌNH ĐIỆN // 停止|ていし|Đình chỉ / Dừng lại|ĐÌNH CHỈ // バス停|バスてい|Trạm xe buýt|ĐÌNH,Cách đọc trong DOCX (chưa tách On/Kun): てい
+整,,,CHỈNH,,"整理券|せいりけん|Vé thứ tự|CHỈNH LÝ KHOÁN // 整える|ととのえる|Sắp xếp, chuẩn bị|CHỈNH // 整理|せいり|Sắp xếp, chỉnh lý|CHỈNH LÝ",Cách đọc trong DOCX (chưa tách On/Kun): せい／ととの・える
+現,,,HIỆN,,"現金|げんきん|Tiền mặt|HIỆN KIM // 表現|ひょうげん|Biểu hiện|BIỂU HIỆN // 現実|げんじつ|Hiện thực|HIỆN THỰC // 現れる|あらわれる|Xuất hiện / Hiện ra|HIỆN // 現す|あらわす|Làm hiện ra, thể hiện|HIỆN",Cách đọc trong DOCX (chưa tách On/Kun): げん／あらわ・れる
+降,,,GIÁNG,,降りる|おりる|Xuống xe|GIÁNG // 降雪|こうせつ|Tuyết rơi|GIÁNG TUYẾT // 降る|ふる|Mưa/tuyết rơi|GIÁNG // 降車|こうしゃ|Xuống xe|GIÁNG XA,Cách đọc trong DOCX (chưa tách On/Kun): こう／ふ・る／おり・る
+準,,,CHUẨN,,準備|じゅんび|Chuẩn bị|CHUẨN BỊ // 基準|きじゅん|Tiêu chuẩn|CƠ CHUẨN,Cách đọc trong DOCX (chưa tách On/Kun): じゅん
+備,,,BỊ,,準備|じゅんび|Chuẩn bị|CHUẨN BỊ // 設備|せつび|Thiết bị|BỊ,Cách đọc trong DOCX (chưa tách On/Kun): び／そな・える
+閉,,,BẾ,,"開閉|かいへい|Đóng mở|KHAI BẾ // 閉まる|しまる|Đóng|BẾ // 閉じる|とじる|Nhắm, gấp|BẾ",Cách đọc trong DOCX (chưa tách On/Kun): へい／し・まる／と・じる
+案,,,ÁN,,"案内|あんない|Hướng dẫn|ÁN NỘI // 提案|ていあん|Đề án|ĐỀ ÁN // 案外|あんがい|Ngoài dự tính, bất ngờ|ÁN",Cách đọc trong DOCX (chưa tách On/Kun): あん
+内,,,NỘI,,"案内|あんない|Hướng dẫn|ÁN NỘI // 以内|いない|Trong vòng, trong phạm vi|NỘI // 内側|うちがわ|Phía bên trong|NỘI TRẮC // 家内|かない|Vợ tôi|GIA NỘI",Cách đọc trong DOCX (chưa tách On/Kun): ない／うち
+煙,,,YÊN,Khói,禁煙|きんえん|Cấm hút thuốc|CẤM YÊN // 喫煙|きつえん|Hút thuốc|KHIẾT YÊN // 喫煙所|きつえんじょ|Khu vực hút thuốc|KHIẾT YÊN SỞ,Cách đọc trong DOCX (chưa tách On/Kun): えん／けむり
+当,,,ĐƯƠNG,,"当たる|あたる|Trúng|ĐƯƠNG // 本当|ほんとう|Sự thật, thật sự|BẢN ĐƯƠNG // 当てる|あてる|Đánh trúng, dán vào|ĐƯƠNG",Cách đọc trong DOCX (chưa tách On/Kun): とう／あ・たる
+観,,,QUAN,,観光|かんこう|Tham quan|QUAN QUANG // 観客|かんきゃく|Khán giả|QUAN KHÁCH // 人生観|じんせいかん|Nhân sinh quan / quan niệm về cuộc sống|NHÂN SINH QUAN,Cách đọc trong DOCX (chưa tách On/Kun): かん／み・る
+港,,,CẢNG,Bến cảng,空港|くうこう|Sân bay|KHÔNG CẢNG // 港町|みなとまち|Thành phố cảng|CẢNG ĐINH // 神戸|こうべ|Kobe|THẦN HỘ,Cách đọc trong DOCX (chưa tách On/Kun): こう／みなと
+美,,,MỸ,,美術|びじゅつ|Mỹ thuật|MỸ THUẬT // 美人|びじん|Mỹ nhân|MỸ NHÂN // 美術館|びじゅつかん|Bảo tàng mỹ thuật|MỸ THUẬT QUÁN // 美男|びなん|Mỹ nam|MỸ NAM,Cách đọc trong DOCX (chưa tách On/Kun): び／うつく・しい
+術,,,THUẬT,,技術|ぎじゅつ|Kỹ thuật|KỸ THUẬT // 美術|びじゅつ|Mỹ thuật|MỸ THUẬT // 手術|しゅじゅつ|Phẫu thuật|THỦ THUẬT // 芸術|げいじゅつ|Nghệ thuật|NGHỆ THUẬT,Cách đọc trong DOCX (chưa tách On/Kun): じゅつ
+神,,,THẦN,,神社|じんじゃ|Đền thờ|THẦN XÃ // 神様|かみさま|Vị thần|THẦN DẠNG // 神経|しんけい|Thần kinh|THẦN KINH,Cách đọc trong DOCX (chưa tách On/Kun): しん／じん／かみ
+寺,,,TỰ,,お寺|おてら|Ngôi chùa|TỰ // 金閣寺|きんかくじ|Chùa Vàng (Kinkaku-ji)|KIM CÁC TỰ,Cách đọc trong DOCX (chưa tách On/Kun): じ／てら
+役,,,DỊCH,,"市役所|しやくしょ|Tòa thị chính|THỊ DỊCH SỞ // 役員|やくいん|Cán bộ|DỊCH VIÊN // 役に立つ|やくにたつ|Có ích|DỊCH LẬP // 役目|やくめ|Vai trò, nhiệm vụ|DỊCH MỤC",Cách đọc trong DOCX (chưa tách On/Kun): やく／えき
+郵,,,BƯU,,郵便局|ゆうびんきょく|Bưu điện|BƯU TIỆN CỤC,Cách đọc trong DOCX (chưa tách On/Kun): ゆう
+局,,,CỤC,,郵便局|ゆうびんきょく|Bưu điện|BƯU TIỆN CỤC // 薬局|やっきょく|Nhà thuốc|DƯỢC CỤC // 結局|けっきょく|Kết cục|KẾT CỤC,Cách đọc trong DOCX (chưa tách On/Kun): きょく
+交,,,GIAO,,交通|こうつう|Giao thông|GIAO THÔNG // 交番|こうばん|Đồn cảnh sát|GIAO PHIÊN // 交換|こうかん|Trao đổi|GIAO HOÁN // 交差|こうさ|Giao cắt|GIAO SAI,Cách đọc trong DOCX (chưa tách On/Kun): こう／ま・じる
+差,,,SAI,,"交差点|こうさてん|Ngã tư|GIAO SAI ĐIỂM // 差す|さす|Giương ô, cắm, chỉ|SAI",Cách đọc trong DOCX (chưa tách On/Kun): さ／さ・す
+点,,,ĐIỂM,,交差点|こうさてん|Ngã tư|GIAO SAI ĐIỂM // 句点|くてん|Dấu chấm câu (。)|CÚ ĐIỂM // 読点|とうてん|Dấu phẩy (、)|ĐỘC ĐIỂM // 点数|てんすう|Điểm số|ĐIỂM // 拠点|きょてん|Cứ điểm|CỨ ĐIỂM,Cách đọc trong DOCX (chưa tách On/Kun): てん
+受,,,THỤ,,"受付|うけつけ|Quầy tiếp tân|THỤ PHÓ // 受ける|うける|Nhận, thi|THỤ",Cách đọc trong DOCX (chưa tách On/Kun): じゅ／う・ける
+付,,,PHÓ,,受付|うけつけ|Quầy tiếp tân|THỤ PHÓ,Cách đọc trong DOCX (chưa tách On/Kun): ふ／つ・ける
+科,,,KHOA,,外科|げか|Ngoại khoa|NGOẠI KHOA // 内科|ないか|Nội khoa|NỘI KHOA,Cách đọc trong DOCX (chưa tách On/Kun): か
+鼻,,,TỊ,Cái mũi,耳鼻科|じびか|Khoa tai mũi họng|NHĨ TỊ KHOA,Cách đọc trong DOCX (chưa tách On/Kun): び／はな
+婦,,,PHỤ,,主婦|しゅふ|Nội trợ|CHỦ PHỤ // 産婦人科|さんふじんか|Khoa sản|SẢN PHỤ NHÂN KHOA,Cách đọc trong DOCX (chưa tách On/Kun): ふ
+形,,,HÌNH,Hình dạng,人形|にんぎょう|Búp bê|NHÂN HÌNH // 図形|ずけい|Hình vẽ|ĐỒ HÌNH // 整形外科|せいけいげか|Khoa chấn thương chỉnh hình|CHỈNH HÌNH // 形式|けいしき|Hình thức|HÌNH THỨC,Cách đọc trong DOCX (chưa tách On/Kun): けい／けい／かたち
+骨,,,CỐT,Xương,骨折|こっせつ|Gãy xương|CỐT CHIẾT,Cách đọc trong DOCX (chưa tách On/Kun): こつ／ほね
+折,,,CHIẾT,,"折る|おる|Bẻ, gấp|CHIẾT // 折れる|おれる|Bị gãy, bị gấp|CHIẾT",Cách đọc trong DOCX (chưa tách On/Kun): せつ／お・る
+消,,,TIÊU,,"消防|しょうぼう|Phòng cháy|TIÊU PHÒNG // 消しゴム|けしごむ|Cục tẩy|TIÊU // 消す|けす|Tắt, xóa|TIÊU // 消える|きえる|Biến mất, tắt|TIÊU",Cách đọc trong DOCX (chưa tách On/Kun): しょう／き・える／け・す
+防,,,PHÒNG,,"予防|よぼう|Dự phòng|DỰ PHÒNG // 消防|しょうぼう|Phòng cháy|TIÊU PHÒNG // 防ぐ|ふせぐ|Phòng ngừa / Ngăn chặn|PHÒNG // 消防車|しょうぼうしゃ|Xe chữa cháy|TIÊU PHÒNG XA // 防止|ぼうし|Đề phòng, ngăn chặn|PHÒNG",Cách đọc trong DOCX (chưa tách On/Kun): ぼう／ふせ・ぐ
+救,,,CỨU,,救急車|きゅうきゅうしゃ|Xe cấp cứu|CỨU CẤP XA // 救う|すくう|Cứu giúp|CỨU // 救助|きゅうじょ|Cứu trợ|CỨU,Cách đọc trong DOCX (chưa tách On/Kun): きゅう／すく・う
+警,,,CẢNH,,警察|けいさつ|Cảnh sát|CẢNH SÁT // 警報|けいほう|Cảnh báo|CẢNH BÁO // 警察署|けいさつしょ|Sở/đồn cảnh sát|CẢNH SÁT // 警官|けいかん|Cảnh sát|CẢNH,Cách đọc trong DOCX (chưa tách On/Kun): けい
+察,,,SÁT,,警察|けいさつ|Cảnh sát|CẢNH SÁT,Cách đọc trong DOCX (chưa tách On/Kun): さつ
+故,,,CỐ,,"事故|じこ|Sự cố, tai nạn|SỰ CỐ // 故障|こしょう|Hư hỏng|CỐ CHƯỚNG // 故郷|こきょう|Quê hương|CỐ",Cách đọc trong DOCX (chưa tách On/Kun): こ
+求,,,CẦU,,要求|ようきゅう|Yêu cầu|YÊU CẦU,Cách đọc trong DOCX (chưa tách On/Kun): きゅう／もと・める
+要,,,YẾU,,必要|ひつよう|Cần thiết|TẤT YẾU // 重要|じゅうよう|Quan trọng|TRỌNG YẾU // 要る|いる|Cần|YẾU,Cách đọc trong DOCX (chưa tách On/Kun): よう／い・る
+冷,,,LÃNH,,冷蔵庫|れいぞうこ|Tủ lạnh|LÃNH TÀNG KHỐ // 冷房|れいぼう|Điều hòa làm lạnh|LÃNH PHÒNG // 冷たい|つめたい|Lạnh|LÃNH // 冷やす|ひやす|Làm lạnh|LÃNH // 冷める|さめる|Bị nguội|LÃNH // 冷ます|さます|Làm nguội|LÃNH,Cách đọc trong DOCX (chưa tách On/Kun): れい／つめ・たい／ひ・える
+蔵,,,TÀNG,,冷蔵庫|れいぞうこ|Tủ lạnh|LÃNH TÀNG KHỐ,Cách đọc trong DOCX (chưa tách On/Kun): ぞう
+庫,,,KHỐ,,金庫|きんこ|Két sắt|KIM KHỐ // 車庫|しゃこ|Nhà xe|XA KHỐ // 冷蔵庫|れいぞうこ|Tủ lạnh|LÃNH TÀNG KHỐ,Cách đọc trong DOCX (chưa tách On/Kun): こ
+保,,,BẢO,,"保存|ほぞん|Bảo tồn, lưu trữ|BẢO TỒN // 保護|ほご|Bảo hộ / Bảo vệ|BẢO HỘ // 保つ|たもつ|Giữ gìn, bảo tồn|BẢO",Cách đọc trong DOCX (chưa tách On/Kun): ほ／たも・つ
+存,,,TỒN,,保存|ほぞん|Bảo tồn|BẢO TỒN // 存じる|ぞんじる|Biết (khiêm nhường)|TỒN,Cách đọc trong DOCX (chưa tách On/Kun): そん／ぞん
+必,,,TẤT,,必要|ひつよう|Cần thiết|TẤT YẾU,Cách đọc trong DOCX (chưa tách On/Kun): ひつ／かなら・ず
+費,,,PHÍ,,費用|ひよう|Chi phí|PHÍ DỤNG // 消費者|しょうひしゃ|Người tiêu dùng|TIÊU PHÍ GIẢ // 旅費|りょひ|Chi phí du lịch|PHÍ // 会費|かいひ|Hội phí|PHÍ,Cách đọc trong DOCX (chưa tách On/Kun): ひ／つい・やす
+期,,,KỲ,,"期間|きかん|Thời gian, kỳ hạn|KỲ GIAN // 定期券|ていきけん|Vé định kỳ, vé tháng|ĐỊNH KỲ KHOÁN // 長期|ちょうき|Dài hạn|KỲ // 短期|たんき|Ngắn hạn|KỲ",Cách đọc trong DOCX (chưa tách On/Kun): き
+限,,,HẠN,,期限|きげん|Kỳ hạn|KỲ HẠN // 限界|げんかい|Giới hạn|HẠN GIỚI // 限度|げんど|Mức giới hạn|HẠN ĐỘ // 限定|げんてい|Giới hạn|HẠN ĐỊNH,Cách đọc trong DOCX (chưa tách On/Kun): げん／かぎ・る
+製,,,CHẾ,,"製品|せいひん|Sản phẩm|CHẾ PHẨM // 製造|せいぞう|Chế tạo, sản xuất|TẠO",Cách đọc trong DOCX (chưa tách On/Kun): せい
+賞,,,THƯỞNG,,賞味期限|しょうみきげん|Hạn sử dụng tốt nhất|THƯỞNG VỊ KỲ HẠN // 賞金|しょうきん|Tiền thưởng|THƯỞNG KIM // 賞品|しょうひん|Phần thưởng|THƯỞNG PHẨM,Cách đọc trong DOCX (chưa tách On/Kun): しょう
+販,,,PHIẾN,,自動販売機|じどうはんばいき|Máy bán hàng tự động|TỰ ĐỘNG PHIẾN MẠI CƠ // 販売|はんばい|Buôn bán|PHIẾN MẠI // 販路|はんろ|Kênh bán hàng|PHIẾN LỘ,Cách đọc trong DOCX (chưa tách On/Kun): はん
+機,,,CƠ,,"機械|きかい|Máy móc|CƠ GIỚI // 機会|きかい|Cơ hội|CƠ HỘI // 機器|きき|Thiết bị, máy móc|CƠ",Cách đọc trong DOCX (chưa tách On/Kun): き／はた
+増,,,TĂNG,,増加|ぞうか|Tăng lên|TĂNG GIA // 増える|ふえる|Tăng (tự động từ)|TĂNG // 増やす|ふやす|Làm tăng (tha động từ)|TĂNG // 増量|ぞうりょう|Tăng số lượng|TĂNG LƯỢNG,Cách đọc trong DOCX (chưa tách On/Kun): ぞう／ふ・える／ふ・やす
+減,,,GIẢM,,減少|げんしょう|Giảm đi|GIẢM THIỂU // 減る|へる|Giảm|GIẢM // 減らす|へらす|Làm giảm|GIẢM // 減量|げんりょう|Giảm số lượng|GIẢM LƯỢNG,Cách đọc trong DOCX (chưa tách On/Kun): げん／へ・る／へ・らす
+量,,,LƯỢNG,,数量|すうりょう|Số lượng|SỐ LƯỢNG // 増量|ぞうりょう|Tăng lượng|TĂNG LƯỢNG // 減量|げんりょう|Giảm lượng|GIẢM LƯỢNG // 大量|たいりょう|Số lượng lớn|ĐẠI LƯỢNG,Cách đọc trong DOCX (chưa tách On/Kun): りょう／はか・る
+氷,,,BĂNG,"Băng, đá",,Cách đọc trong DOCX (chưa tách On/Kun): ひょう／こおり
+返,,,PHẢN,,返事|へんじ|Trả lời|PHẢN SỰ // 返す|かえす|Trả lại|PHẢN // 返却|へんきゃく|Hoàn trả|PHẢN,Cách đọc trong DOCX (chưa tách On/Kun): へん／かえ・す
+湯,,,THANG,,お湯|おゆ|Nước nóng|THANG,Cách đọc trong DOCX (chưa tách On/Kun): とう／ゆ
+材,,,TÀI,,"材料|ざいりょう|Nguyên liệu|TÀI LIỆU // 教材|きょうざい|Giáo trình, tài liệu|GIÁO TÀI",Cách đọc trong DOCX (chưa tách On/Kun): ざい
+乳,,,NHỦ,,牛乳|ぎゅうにゅう|Sữa bò|NGƯU NHỦ,Cách đọc trong DOCX (chưa tách On/Kun): にゅう／ちち
+粉,,,PHẤN,Bột,小麦粉|こむぎこ|Bột mì|TIỂU MẠCH PHẤN,Cách đọc trong DOCX (chưa tách On/Kun): ふん／こな
+袋,,,ĐẠI,,手袋|てぶくろ|Găng tay|THỦ ĐẠI // ゴミ袋|ごみぶくろ|Túi rác|ĐẠI // 紙袋|かみぶくろ|Túi giấy|ĐẠI,Cách đọc trong DOCX (chưa tách On/Kun): たい／ふくろ
+混,,,HỖN,,"混雑|こんざつ|Hỗn tạp, đông đúc|HỖN TẠP // 混じる|まじる|Trộn/lẫn (tự động từ)|HỖN // 混ぜる|まぜる|Trộn (tha động từ)|HỖN // 混む|こむ|Đông đúc|HỖN",Cách đọc trong DOCX (chưa tách On/Kun): こん／ま・じる／ま・ぜる
+焼,,,THIÊU,,"焼く|やく|Nướng|THIÊU // 焼肉|やきにく|Thịt nướng|THIÊU NHỤC // 焼ける|やける|Bị cháy, được nướng|THIÊU",Cách đọc trong DOCX (chưa tách On/Kun): しょう／や・く／や・ける
+表,,,BIỂU,"Mặt trước, bề mặt",発表|はっぴょう|Phát biểu|PHÁT BIỂU // 表面|ひょうめん|Bề mặt|BIỂU DIỆN // 表す|あらわす|Thể hiện|BIỂU // 表れる|あらわれる|Hiện ra|BIỂU,Cách đọc trong DOCX (chưa tách On/Kun): ひょう／おもて／あらわ・す
+裏,,,LÝ,Mặt sau,裏返す|うらがえす|Lật ngược mặt sau|LÝ PHẢN,Cách đọc trong DOCX (chưa tách On/Kun): り／うら
+留,,,LƯU,,留守|るす|Vắng nhà|LƯU THỦ // 留学|りゅうがく|Du học|LƯU HỌC // 留学生|りゅうがくせい|Du học sinh|LƯU HỌC // 留守番|るすばん|Trông nhà|LƯU THỦ PHIÊN // 留守電|るすでん|Thư thoại|LƯU THỦ ĐIỆN // 留守番電話|るすばんでんわ|Điện thoại trả lời tự động|LƯU THỦ PHIÊN ĐIỆN THOẠI // 書留|かきとめ|Thư bảo đảm|LƯU // 保留|ほりゅう|Bảo lưu|BẢO LƯU,Cách đọc trong DOCX (chưa tách On/Kun): りゅう／る／と・まる
+守,,,THỦ,,"守る|まもる|Bảo vệ, tuân thủ|THỦ // 留守|るす|Vắng nhà|LƯU THỦ",Cách đọc trong DOCX (chưa tách On/Kun): しゅ／す／まも・る
+濃,,,NỒNG,,"濃い|こい|Đậm, nồng|NỒNG // 濃度|のうど|Nồng độ|NỒNG ĐỘ",Cách đọc trong DOCX (chưa tách On/Kun): のう／こ・い
+薄,,,BẠC,,"薄い|うすい|Mỏng, nhạt|BẠC // 薄める|うすめる|Pha loãng, làm nhạt|BẠC",Cách đọc trong DOCX (chưa tách On/Kun): はく／うす・い
+育,,,DỤC,,"教育|きょういく|Giáo dục|GIÁO DỤC // 育児|いくじ|Chăm sóc, nuôi dạy trẻ|DỤC NHI // 育つ|そだつ|Lớn lên, được nuôi dưỡng|DỤC // 育てる|そだてる|Nuôi dưỡng, đào tạo|DỤC",Cách đọc trong DOCX (chưa tách On/Kun): いく／そだ・つ／そだ・てる
+種,,,CHỦNG,,種類|しゅるい|Chủng loại|CHỦNG LOẠI,Cách đọc trong DOCX (chưa tách On/Kun): しゅ／たね
+類,,,LOẠI,,"種類|しゅるい|Chủng loại|CHỦNG LOẠI // 書類|しょるい|Giấy tờ, tài liệu|LOẠI",Cách đọc trong DOCX (chưa tách On/Kun): るい
+油,,,DU,Dầu ăn,石油|せきゆ|Dầu mỏ|THẠCH DU // 醤油|しょうゆ|Nước tương|TƯƠNG DU,Cách đọc trong DOCX (chưa tách On/Kun): ゆ／あぶら
+告,,,CÁO,,広告|こうこく|Quảng cáo|QUẢNG CÁO // 報告|ほうこく|Báo cáo|BÁO CÁO // 告白|こくはく|Tỏ tình|CÁO BẠCH,Cách đọc trong DOCX (chưa tách On/Kun): こく／つ・げる
+利,,,LỢI,,便利|べんり|Tiện lợi|TIỆN LỢI // 利用|りよう|Sử dụng|LỢI DỤNG // 利益|りえき|Lợi ích|LỢI ÍCH // 権利|けんり|Quyền lợi|QUYỀN LỢI,Cách đọc trong DOCX (chưa tách On/Kun): り／き・く
+割,,,CÁT,,割引|わりびき|Giảm giá|CÁT DẪN // 割る|わる|Làm vỡ|CÁT // 割合|わりあい|Tỷ lệ|CÁT HỢP,Cách đọc trong DOCX (chưa tách On/Kun): かつ／わ・る／わり
+値,,,TRỊ,Giá trị,値段|ねだん|Giá cả|TRỊ ĐOẠN // 値上げ|ねあげ|Tăng giá|TRỊ THƯỢNG // 値下げ|ねさげ|Giảm giá|TRỊ HẠ,Cách đọc trong DOCX (chưa tách On/Kun): ち／ね／あたい
+商,,,THƯƠNG,,"商品|しょうひん|Hàng hóa|THƯƠNG PHẨM // 商売|しょうばい|Buôn bán, kinh doanh|THƯƠNG MẠI",Cách đọc trong DOCX (chưa tách On/Kun): しょう／あきな・う
+録,,,LỤC,,記録|きろく|Ghi chép / Kỷ lục|KÝ LỤC // 録音|ろくおん|Ghi âm|LỤC ÂM,Cách đọc trong DOCX (chưa tách On/Kun): ろく
+税,,,THUẾ,,消費税|しょうひぜい|Thuế tiêu dùng|TIÊU PHÍ THUẾ // 税金|ぜいきん|Tiền thuế|THUẾ KIM // 税込|ぜいこみ|Đã bao gồm thuế|THUẾ,Cách đọc trong DOCX (chưa tách On/Kun): ぜい
+込,,,VU/NHẬP,,"込める|こめる|Dồn vào, bao gồm|— // 人込|ひとごみ|Đám đông, đông người|NHÂN // 振込|ふりこみ|Chuyển khoản ngân hàng|CHẤN",Cách đọc trong DOCX (chưa tách On/Kun): こ・む
+格,,,CÁCH,,"合格|ごうかく|Thi đậu|HỢP CÁCH // 不合格|ふごうかく|Trượt, không đạt|BẤT HỢP CÁCH // 資格|しかく|Bằng cấp, chứng chỉ|CÁCH // 価格|かかく|Giá cả|GIÁ CÁCH",Cách đọc trong DOCX (chưa tách On/Kun): かく
+申,,,THÂN,,"申込|もうしこみ|Đăng ký, nộp đơn|THÂN // 申す|もうす|Nói, trình bày (khiêm nhường ngữ)|THÂN // 申請|しんせい|Xin cấp, đăng ký|THÂN",Cách đọc trong DOCX (chưa tách On/Kun): しん／もう・す
+記,,,KÝ,,"日記|にっき|Nhật ký|NHẬT KÝ // 記事|きじ|Bài báo|KÝ SỰ // 記号|きごう|Ký hiệu|KÝ HIỆU // 記入|きにゅう|Điền vào, viết vào|KÝ NHẬP",Cách đọc trong DOCX (chưa tách On/Kun): き／しる・す
+齢,,,LINH,,年齢|ねんれい|Tuổi tác|NIÊN LINH,Cách đọc trong DOCX (chưa tách On/Kun): れい
+届,,,GIỚI,,"届く|とどく|Được giao đến|GIỚI // 届ける|とどける|Giao đến|GIỚI // 届け出|とどけで|Đơn báo, thông báo|GIỚI XUẤT // 欠席届|けっせきとどけ|Đơn xin vắng mặt|KHIẾM TỊCH GIỚI",Cách đọc trong DOCX (chưa tách On/Kun): とど・く／とど・ける
+宅,,,TRẠCH,,自宅|じたく|Nhà mình|TỰ TRẠCH // お宅|おたく|Nhà của bạn (cách nói lịch sự)|TRẠCH // 宅配|たくはい|Giao hàng tận nhà|TRẠCH PHỐI,Cách đọc trong DOCX (chưa tách On/Kun): たく
+配,,,PHỐI,,配達|はいたつ|Giao hàng|PHỐI ĐẠT // 配送料|はいそうりょう|Phí giao hàng|PHỐI TỐNG LIỆU,Cách đọc trong DOCX (chưa tách On/Kun): はい／くば・る
+換,,,HOÁN,,交換|こうかん|Trao đổi|GIAO HOÁN // 乗り換え|のりかえ|Đổi tàu xe|THỪA HOÁN,Cách đọc trong DOCX (chưa tách On/Kun): かん／か・える
+額,,,NGẠCH,,金額|きんがく|Số tiền|KIM NGẠCH // 半額|はんがく|Nửa giá|BÁN NGẠCH,Cách đọc trong DOCX (chưa tách On/Kun): がく／ひたい
+在,,,TẠI,,現在|げんざい|Hiện tại|HIỆN TẠI // 不在|ふざい|Vắng mặt|BẤT TẠI // 存在|そんざい|Tồn tại|TỒN TẠI,Cách đọc trong DOCX (chưa tách On/Kun): ざい／あ・る
+達,,,ĐẠT,,配達|はいたつ|Giao hàng|PHỐI ĐẠT // 速達|そくたつ|Chuyển phát nhanh|TỐC ĐẠT // 上達|じょうたつ|Tiến bộ|ĐẠT,Cách đọc trong DOCX (chưa tách On/Kun): たつ／たち
+帯,,,ĐỚI,Thắt lưng kimono (obi),熱帯|ねったい|Nhiệt đới|NHIỆT ĐỚI // 携帯電話|けいたいでんわ|Điện thoại di động|HUỀ ĐỚI ĐIỆN THOẠI // 時間帯|じかんたい|Khung giờ|THỜI GIAN ĐỚI,Cách đọc trong DOCX (chưa tách On/Kun): たい／おび
+苦,,,KHỔ,,"苦しい|くるしい|Vất vả|KHỔ // 苦手|にがて|Yếu kém|KHỔ THỦ // 苦い|にがい|Đắng|KHỔ // 苦労|くろう|Vất vả, gian khổ|KHỔ LAO // ご苦労様|ごくろうさま|Anh/chị đã vất vả rồi|KHỔ LAO",Cách đọc trong DOCX (chưa tách On/Kun): く／くる・しい／にが・い
+礼,,,LỄ,,お礼|おれい|Sự cảm ơn|LỄ // 礼儀|れいぎ|Lễ nghi|LỄ NGHI // 失礼|しつれい|Thất lễ|THẤT LỄ // 礼金|れいきん|Tiền lễ trả cho chủ nhà khi thuê nhà|LỄ KIM,Cách đọc trong DOCX (chưa tách On/Kun): れい
+失,,,THẤT,,失敗|しっぱい|Thất bại|THẤT BẠI // 失業|しつぎょう|Thất nghiệp|THẤT NGHIỆP,Cách đọc trong DOCX (chưa tách On/Kun): しつ／うしな・う
+汗,,,HÃN,Mồ hôi,,Cách đọc trong DOCX (chưa tách On/Kun): かん／あせ
+念,,,NIỆM,,残念|ざんねん|Đáng tiếc|TÀN NIỆM // 記念|きねん|Kỷ niệm|KÝ NIỆM,Cách đọc trong DOCX (chưa tách On/Kun): ねん
+涙,,,LỆ,Nước mắt,,Cách đọc trong DOCX (chưa tách On/Kun): るい／なみだ
+笑,,,TIẾU,,笑う|わらう|Cười|TIẾU // 笑顔|えがお|Khuôn mặt tươi cười|TIẾU NHAN // 大笑い|おおわらい|Cười lớn|ĐẠI TIẾU,Cách đọc trong DOCX (chưa tách On/Kun): しょう／わら・う／え・む
+調,,,ĐIỀU,,"調べる|しらべる|Điều tra, tìm kiếm|ĐIỀU // 調整|ちょうせい|Điều chỉnh|ĐIỀU CHỈNH // 調子|ちょうし|Tình trạng, phong độ|ĐIỀU TỬ // 強調|きょうちょう|Nhấn mạnh|CƯỜNG ĐIỀU",Cách đọc trong DOCX (chưa tách On/Kun): ちょう／しら・べる
+査,,,TRA,,"調査|ちょうさ|Điều tra|ĐIỀU TRA // 検査|けんさ|Kiểm tra, xét nghiệm|TRA",Cách đọc trong DOCX (chưa tách On/Kun): さ
+移,,,DI,,"移動|いどう|Di chuyển|DI ĐỘNG // 移る|うつる|Di chuyển, lây|DI // 移す|うつす|Chuyển, dời (tha động từ)|DI",Cách đọc trong DOCX (chưa tách On/Kun): い／うつ・る／うつ・す
+難,,,NAN,,難しい|むずかしい|Khó|NAN // 困難|こんなん|Khó khăn|KHỐN NAN // 難問|なんもん|Câu hỏi khó|NAN VẤN,Cách đọc trong DOCX (chưa tách On/Kun): なん／むずか・しい
+感,,,CẢM,,"感動|かんどう|Cảm động|CẢM ĐỘNG // 感想|かんそう|Cảm tưởng|CẢM TƯỞNG // 感情|かんじょう|Cảm xúc, tình cảm|CẢM TÌNH // 感謝|かんしゃ|Biết ơn, cảm tạ|CẢM TẠ // 感心|かんしん|Khâm phục, cảm kích|CẢM TÂM",Cách đọc trong DOCX (chưa tách On/Kun): かん
+想,,,TƯỞNG,,感想|かんそう|Cảm tưởng|CẢM TƯỞNG // 予想|よそう|Dự đoán|DỰ TƯỞNG // 理想|りそう|Lý tưởng|LÝ TƯỞNG,Cách đọc trong DOCX (chưa tách On/Kun): そう／そ
+遅,,,TRÌ,,"遅れる|おくれる|Bị trễ, bị muộn|TRÌ // 遅い|おそい|Chậm, muộn|TRÌ // 遅刻|ちこく|Đến muộn, đi trễ|TRÌ KHẮC",Cách đọc trong DOCX (chưa tách On/Kun): おく・れる／おそ・い
+最,,,TỐI,,最近|さいきん|Dạo gần đây|TỐI CẬN // 最初|さいしょ|Đầu tiên|TỐI SƠ,Cách đọc trong DOCX (chưa tách On/Kun): さい／もっと・も
+適,,,THÍCH,,"快適|かいてき|Sảng khoái, thoải mái|KHOÁI THÍCH // 適当|てきとう|Thích hợp|THÍCH ĐƯƠNG",Cách đọc trong DOCX (chưa tách On/Kun): てき
+選,,,TUYỂN,,選ぶ|えらぶ|Lựa chọn|TUYỂN // 選手|せんしゅ|Tuyển thủ|TUYỂN THỦ // 選挙|せんきょ|Bầu cử|TUYỂN CỬ,Cách đọc trong DOCX (chưa tách On/Kun): せん／えら・ぶ
+直,,,TRỰC,,"直接|ちょくせつ|Trực tiếp|TRỰC TIẾP // 直す|なおす|Sửa chữa|TRỰC // 直る|なおる|Được sửa, khỏi bệnh (tự động từ)|TRỰC // 正直|しょうじき|Thành thật, trung thực|CHÍNH TRỰC // 直線|ちょくせん|Đường thẳng|TUYẾN",Cách đọc trong DOCX (chưa tách On/Kun): ちょく／じき／なお・す／なお・る
+復,,,PHỤC,,復習|ふくしゅう|Ôn tập|PHỤC TẬP // 回復|かいふく|Hồi phục|HỒI PHỤC // 往復|おうふく|Vé khứ hồi|VÃNG PHỤC,Cách đọc trong DOCX (chưa tách On/Kun): ふく
+宿,,,TÚC,,宿題|しゅくだい|Bài tập về nhà|TÚC ĐỀ // 宿泊|しゅくはく|Trọ lại|TÚC BẠC,Cách đọc trong DOCX (chưa tách On/Kun): しゅく／やど
+昨,,,TẠC,,昨日|きのう|Hôm qua|TẠC NHẬT // 昨年|さくねん|Năm ngoái|TẠC NIÊN // 昨夜|さくや|Tối qua|TẠC DẠ,Cách đọc trong DOCX (chưa tách On/Kun): さく
+結,,,KẾT,,"結婚|けっこん|Kết hôn|KẾT HÔN // 結構|けっこう|Khá là, đủ rồi| // 結局|けっきょく|Kết cục, rốt cuộc| // 結ぶ|むすぶ|Buộc, nối|",Cách đọc trong DOCX (chưa tách On/Kun): けつ／むす・ぶ
+婚,,,HÔN,,"結婚|けっこん|Kết hôn|KẾT HÔN // 離婚|りこん|Ly hôn|LY HÔN // 新婚旅行|しんこんりょこう|Tuần trăng mật|TÂN HÔN LỮ HÀNH // 婚約|こんやく|Hôn ước, đính hôn|ƯỚC",Cách đọc trong DOCX (chưa tách On/Kun): こん
+曲,,,KHÚC,Bài hát,"曲がる|まがる|Rẽ, quẹo|KHÚC // 曲線|きょくせん|Đường cong|TUYẾN // 曲げる|まげる|Uốn, bẻ cong|",Cách đọc trong DOCX (chưa tách On/Kun): きょく／ま・がる
+歯,,,SĨ,Răng,歯並び|はならび|Hàm răng đều|SĨ TỊNH // 歯科|しか|Nha khoa| // 歯医者|はいしゃ|Nha sĩ|,Cách đọc trong DOCX (chưa tách On/Kun): し／は
+汚,,,Ô,,汚い|きたない|Bẩn|Ô // 汚れる|よごれる|Bị bẩn|Ô // 汚染|おせん|Ô nhiễm|Ô NHIỄM // 汚す|よごす|Làm bẩn|,Cách đọc trong DOCX (chưa tách On/Kun): お／きたな・い／よご・れる
+並,,,TỊNH,,並ぶ|ならぶ|Xếp hàng|TỊNH // 並べる|ならべる|Sắp xếp|TỊNH // 並木|なみき|Hàng cây ven đường|TỊNH MỘC,Cách đọc trong DOCX (chưa tách On/Kun): へい／なら・ぶ／なら・べる
+他,,,THA,,"その他|そのた|Cái khác|THA // 他人|たにん|Người khác, người dưng|THA NHÂN // ほか|ほか|Khác, ngoài ra|",Cách đọc trong DOCX (chưa tách On/Kun): た／ほか
+吸,,,HẤP,,吸う|すう|Hút|HẤP // 呼吸|こきゅう|Hô hấp|HÔ HẤP,Cách đọc trong DOCX (chưa tách On/Kun): きゅう／す・う
+眠,,,MIÊN,,睡眠|すいみん|Giấc ngủ|THỤY MIÊN // 眠い|ねむい|Buồn ngủ|MIÊN // 眠る|ねむる|Ngủ say|MIÊN // 不眠|ふみん|Mất ngủ|BẤT // 睡眠不足|すいみんぶそく|Thiếu ngủ|BẤT,Cách đọc trong DOCX (chưa tách On/Kun): みん／ねむ・い／ねむ・る
+息,,,TỨC,Hơi thở,"息子|むすこ|Con trai|TỨC TỬ // 息切れ|いきぎれ|Hụt hơi, đứt hơi|TỨC THIẾT",Cách đọc trong DOCX (chưa tách On/Kun): そく／いき
+葉,,,DIỆP,Lá cây,言葉|ことば|Từ ngữ|NGÔN DIỆP // 紅葉|もみじ|Lá đỏ|HỒNG DIỆP // 葉書|はがき|Bưu thiếp|DIỆP THƯ,Cách đọc trong DOCX (chưa tách On/Kun): よう／は
+報,,,BÁO,,報告|ほうこく|Báo cáo|BÁO CÁO // 天気予報|てんきよほう|Dự báo thời tiết|THIÊN KHÍ DỰ BÁO // 情報|じょうほう|Thông tin|TÌNH BÁO // 予報|よほう|Dự báo|DỰ,Cách đọc trong DOCX (chưa tách On/Kun): ほう／むく・いる
+晴,,,TÌNH,,晴れ|はれ|Trời nắng|TÌNH // 晴れる|はれる|Hửng nắng|TÌNH,Cách đọc trong DOCX (chưa tách On/Kun): せい／は・れる
+雲,,,VÂN,Đám mây,,Cách đọc trong DOCX (chưa tách On/Kun): うん／くも
+暖,,,NOÃN,,暖房|だんぼう|Sưởi ấm|NOÃN PHÒNG // 暖かい|あたたかい|Ấm áp|NOÃN,Cách đọc trong DOCX (chưa tách On/Kun): だん／あたた・かい
+雪,,,TUYẾT,Tuyết,大雪|おおゆき|Tuyết rơi nhiều|ĐẠI TUYẾT,Cách đọc trong DOCX (chưa tách On/Kun): せつ／ゆき
+震,,,CHẤN,,地震|じしん|Động đất|ĐỊA CHẤN // 震度|しんど|Độ chấn động|CHẤN ĐỘ,Cách đọc trong DOCX (chưa tách On/Kun): しん／ふる・える
+波,,,BA,Sóng,津波|つなみ|Sóng thần|TÂN BA // 電波|でんぱ|Sóng vô tuyến|ĐIỆN,Cách đọc trong DOCX (chưa tách On/Kun): は／なみ
+課,,,KHÓA,"Bài, khóa, phòng",課長|かちょう|Trưởng phòng|KHÓA TRƯỞNG // 日課|にっか|Công việc hằng ngày|NHẬT KHÓA // 第一課|だいいっか|Bài số 1|,Cách đọc trong DOCX (chưa tách On/Kun): か
+球,,,CẦU,,地球|ちきゅう|Trái Đất|ĐỊA CẦU // 電球|でんきゅう|Bóng đèn điện|ĐIỆN CẦU // 野球|やきゅう|Bóng chày|DÃ CẦU // 要求|ようきゅう|Yêu cầu| // 求人|きゅうじん|Tuyển người| // 請求書|せいきゅうしょ|Hóa đơn thanh toán|,Cách đọc trong DOCX (chưa tách On/Kun): きゅう
+勝,,,THẮNG,,勝つ|かつ|Thắng|THẮNG // 勝敗|しょうはい|Thắng bại|THẮNG BẠI // 優勝|ゆうしょう|Vô địch|ƯU // 決勝|けっしょう|Trận chung kết|,Cách đọc trong DOCX (chưa tách On/Kun): しょう／か・つ
+負,,,PHỤ,,勝負|しょうぶ|Thắng thua|THẮNG PHỤ // 負ける|まける|Thua|,Cách đọc trong DOCX (chưa tách On/Kun): ふ／ま・ける／お・う
+投,,,ĐẦU,,投手|とうしゅ|Người ném bóng|ĐẦU THỦ // 投げる|なげる|Ném|ĐẦU,Cách đọc trong DOCX (chưa tách On/Kun): とう／な・げる
+果,,,QUẢ,,"結果|けっか|Kết quả|KẾT QUẢ // 果物|くだもの|Hoa quả|QUẢ VẬT // 果実|かじつ|Quả, trái cây|QUẢ THỰC",Cách đọc trong DOCX (chưa tách On/Kun): か／は・たす
+戦,,,CHIẾN,,戦争|せんそう|Chiến tranh|CHIẾN TRANH // 戦う|たたかう|Chiến đấu|CHIẾN // 戦後|せんご|Sau chiến tranh|CHIẾN HẬU,Cách đọc trong DOCX (chưa tách On/Kun): せん／たたか・う
+経,,,KINH,,経済|けいざい|Kinh tế|KINH TẾ // 経験|けいけん|Kinh nghiệm|KINH NGHIỆM // 経営|けいえい|Quản lý kinh doanh|KINH DOANH,Cách đọc trong DOCX (chưa tách On/Kun): けい／きょう／へ・る
+済,,,TẾ,,"経済|けいざい|Kinh tế|KINH TẾ // 済む|すむ|Hoàn thành, kết thúc|",Cách đọc trong DOCX (chưa tách On/Kun): さい／ざい／す・む
+貿,,,MẬU,,"貿易|ぼうえき|Thương mại, mậu dịch|MẬU DỊCH // 貿易港|ぼうえきこう|Cảng mậu dịch|CẢNG",Cách đọc trong DOCX (chưa tách On/Kun): ぼう
+易,,,DỊCH,,貿易|ぼうえき|Mậu dịch|MẬU DỊCH // 易しい|やさしい|Dễ|DỊCH,Cách đọc trong DOCX (chưa tách On/Kun): えき／い／やさ・しい
+輸,,,THÂU,,輸出|ゆしゅつ|Xuất khẩu|THÂU XUẤT // 輸入|ゆにゅう|Nhập khẩu|THÂU NHẬP // 輸送|ゆそう|Vận chuyển|THÂU TỐNG,Cách đọc trong DOCX (chưa tách On/Kun): ゆ
+相,,,TƯƠNG,,相談|そうだん|Thảo luận|TƯƠNG ĐÀM // 相手|あいて|Đối phương|TƯƠNG THỦ // 首相|しゅそう|Thủ tướng|THỦ TƯỚNG,Cách đọc trong DOCX (chưa tách On/Kun): そう／あい
+決,,,QUYẾT,,決まる|きまる|Được quyết định (tự động từ)|QUYẾT // 決める|きめる|Quyết định (tha động từ)|QUYẾT // 決定|けってい|Quyết định|QUYẾT ĐỊNH // 解決|かいけつ|Giải quyết|GIẢI QUYẾT // 決して|けっして|Nhất quyết không|,Cách đọc trong DOCX (chưa tách On/Kun): き・める／き・まる
+専,,,CHUYÊN,,,Cách đọc trong DOCX (chưa tách On/Kun): もっぱら・せん
+敗,,,BẠI,,,Cách đọc trong DOCX (chưa tách On/Kun): はい／やぶ・れる
+化,,,HÓA,,文化|ぶんか|Văn hóa|VĂN HÓA // 化学|かがく|Hóa học|HÓA HỌC // 化粧|けしょう|Trang điểm|HÓA TRANG // 高齢化社会|こうれいかしゃかい|Xã hội già hóa|CAO LINH HÓA XÃ HỘI,Cách đọc trong DOCX (chưa tách On/Kun): か／け／ば・ける
+比,,,TỶ,,比較|ひかく|So sánh|TỶ GIÁO // 比べ|くらべ|Sự so sánh|TỶ // 比べる|くらべる|So sánh|TỶ,Cách đọc trong DOCX (chưa tách On/Kun): ひ／くら・べる
+原,,,NGUYÊN,,原料|げんりょう|Nguyên liệu|NGUYÊN LIỆU // 原因|げんいん|Nguyên nhân|NGUYÊN NHÂN // 原子|げんし|Nguyên tử|NGUYÊN TỬ,Cách đọc trong DOCX (chưa tách On/Kun): げん／はら
+因,,,NHÂN,,原因|げんいん|Nguyên nhân|NGUYÊN NHÂN,Cách đọc trong DOCX (chưa tách On/Kun): いん／よ・る
+際,,,TẾ,,国際|こくさい|Quốc tế|QUỐC TẾ,Cách đọc trong DOCX (chưa tách On/Kun): さい／きわ
+議,,,NGHỊ,,会議|かいぎ|Cuộc họp|HỘI NGHỊ // 議員|ぎいん|Nghị viên|NGHỊ VIÊN,Cách đọc trong DOCX (chưa tách On/Kun): ぎ
+活,,,HOẠT,,"生活|せいかつ|Sinh hoạt, cuộc sống|SINH HOẠT // 活動|かつどう|Hoạt động|HOẠT ĐỘNG // 活発|かっぱつ|Hoạt bát, sôi nổi|HOẠT PHÁT",Cách đọc trong DOCX (chưa tách On/Kun): かつ／い・きる
+変,,,BIẾN,,大変|たいへん|Vất vả|ĐẠI BIẾN // 変化|へんか|Biến hóa|BIẾN HÓA // 変える|かえる|Thay đổi|BIẾN,Cách đọc trong DOCX (chưa tách On/Kun): へん／か・わる／か・える
+政,,,CHÍNH,,政府|せいふ|Chính phủ|CHÍNH PHỦ // 政治家|せいじか|Chính trị gia|CHÍNH TRỊ GIA // 政権|せいけん|Chính quyền|CHÍNH QUYỀN,Cách đọc trong DOCX (chưa tách On/Kun): せい／しょう／まつりごと
+府,,,PHỦ,,政府|せいふ|Chính phủ|CHÍNH PHỦ,Cách đọc trong DOCX (chưa tách On/Kun): ふ
+改,,,CẢI,,"改正|かいせい|Cải chính, sửa đổi|CẢI CHÍNH // 改札|かいさつ|Soát vé|CẢI TRÁT",Cách đọc trong DOCX (chưa tách On/Kun): かい／あらた・める
+否,,,PHỦ,,否定|ひてい|Phủ định|PHỦ ĐỊNH // 否定的|ひていてき|Mang tính phủ định|PHỦ ĐỊNH ĐÍCH,Cách đọc trong DOCX (chưa tách On/Kun): ひ／いな
+的,,,ĐÍCH,,目的|もくてき|Mục đích|MỤC ĐÍCH // 積極的|せっきょくてき|Tích cực|TÍCH CỰC ĐÍCH // 国際的|こくさいてき|Mang tính quốc tế|QUỐC TẾ ĐÍCH // 個人的|こじんてき|Mang tính cá nhân|CÁ ĐÍCH,Cách đọc trong DOCX (chưa tách On/Kun): てき／まと
+欠,,,KHIẾM,,欠点|けってん|Khuyết điểm|KHIẾM ĐIỂM // 欠席|けっせき|Vắng mặt|KHIẾM TỊCH,Cách đọc trong DOCX (chưa tách On/Kun): けつ／か・ける
+忙,,,MANG,,多忙|たぼう|Bận rộn|ĐA MANG // 忙しい|いそがしい|Bận rộn|MANG,Cách đọc trong DOCX (chưa tách On/Kun): ぼう／いそが・しい
+忘,,,VONG,,忘年会|ぼうねんかい|Tiệc tất niên|VONG NIÊN HỘI // 忘れる|わすれる|Quên|VONG // 忘れ物|わすれもの|Đồ bỏ quên|VONG VẬT,Cách đọc trong DOCX (chưa tách On/Kun): ぼう／わす・れる
