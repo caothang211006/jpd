@@ -816,6 +816,22 @@ function finishStatus() {
   D.register(fake[0]);
   t('đăng ký deck mới chỉ là khai báo thêm', D.list().length === reg0 + 1 && D.get('f-empty') === fake[0]);
 
+  G('từ thêm vào deck có sẵn');
+  var xk = D.buildExtras(D.get('shokyu-kotoba'), [{ w: '試験', k: 'しけん', m: 'kỳ thi', hv: 'THÍ NGHIỆM', vt: '' }], []);
+  eq('deck kotoba: 2 thẻ 2 chiều, đánh dấu extra', xk.map(function (c) { return [c.dir, !!c.extra, c.id.charAt(0), c.note]; }),
+     [['jp2vi', true, 'V', 'Từ thêm'], ['vi2jp', true, 'V', 'Từ thêm']]);
+  var xj = D.buildExtras(D.get('somatome-n3-kanji'), [{ w: '試験', k: 'しけん', m: 'kỳ thi', hv: 'THÍ NGHIỆM', vt: '' }], []);
+  eq('deck kanji: 1 thẻ từ ghép', xj.map(function (c) { return [c.dir, c.id.charAt(0), c.tag]; }), [['jp2vi', 'C', 'từ thêm']]);
+  t('cùng từ → cùng ID với thẻ cùng loại ở deck khác (dùng chung tiến độ)', xk[0].id === 'V|試験|しけん|jp2vi', xk[0].id);
+  var X = win.AnkiExtras;
+  eq('cleanExtra: cắt khoảng trắng, HV viết hoa, vt sai bị bỏ', X.clean({ w: ' 試験 ', k: 'しけん', m: 'x', hv: 'thí', vt: 'IV' }), { w: '試験', k: 'しけん', m: 'x', hv: 'THÍ', vt: '' });
+  t('cleanExtra: thiếu từ hoặc nghĩa → null', X.clean({ w: 'a' }) === null && X.clean({ m: 'b' }) === null && X.clean(null) === null);
+  var bk = win.AnkiBackup.parse(JSON.stringify({ app: 'jpd-srs', version: 1, progress: { cards: {} },
+    extras: { version: 1, decks: { 'shokyu-kotoba': [{ w: 'a', m: 'b' }, { w: '' }, 5] } } }));
+  eq('sao lưu: đọc từ thêm, bỏ mục hỏng', [bk.ok, bk.extras], [true, { 'shokyu-kotoba': [{ w: 'a', k: '', m: 'b', hv: '', vt: '' }] }]);
+  t('sao lưu cũ không có extras vẫn nhập được', win.AnkiBackup.parse(JSON.stringify({ app: 'jpd-srs', version: 1, progress: { cards: {} } })).ok === true);
+  t('sao lưu: extras sai cấu trúc bị từ chối', win.AnkiBackup.parse(JSON.stringify({ app: 'jpd-srs', version: 1, progress: { cards: {} }, extras: { decks: [] } })).ok === false);
+
   G('bộ lọc');
   var f = D.filterCards(D.get('shokyu-kotoba'), RK.cards, { lessons: ['shokyu-1'] });
   t('lọc theo bài', f.length > 0 && f.every(function (c) { return c.lessons.indexOf('shokyu-1') >= 0; }));

@@ -446,6 +446,20 @@
     return { cards: res.cards, warnings: warnings, report: res.report };
   }
 
+  /* Từ người dùng tự thêm vào deck có sẵn (lưu ở localStorage, xem js/anki.js).
+     list: [{w, k, m, hv, vt}]. Deck kotoba → thẻ V (2 chiều); deck kanji → thẻ C (từ ghép, 1 chiều).
+     Mọi thẻ có extra:true. ID theo nội dung nên dùng chung tiến độ với cùng từ ở deck khác. */
+  function buildExtras(decl, list, senses) {
+    var type = decl.kind === 'kanji' ? 'C' : 'V';
+    var items = list.map(function (x, i) {
+      return { type: type, w: x.w, k: x.k || '', m: x.m || '', hv: x.hv || '', vt: x.vt || '',
+               note: type === 'V' ? 'Từ thêm' : '', tag: type === 'C' ? 'từ thêm' : '', lesson: decl.id, line: i + 1 };
+    });
+    var cards = buildCards(decl, items, senses).cards;
+    cards.forEach(function (c) { c.extra = true; });
+    return cards;
+  }
+
   var JLPT_LEVELS = ['n5', 'n4', 'n3', 'n2', 'n1'];
   /* Chỉ những file này được tải (tên ghép từ hằng số, không lấy từ URL/người dùng). */
   var CSV_FILES = [];
@@ -648,7 +662,7 @@
     normKey: normKey, splitExample: splitExample, buildCards: buildCards, itemsFromLessons: itemsFromLessons,
     bookSource: bookSource, register: register, get: get, list: function () { return registry.slice(); },
     load: load, statusText: statusText, filterCards: filterCards, summarize: summarize, buildFace: buildFace, splitHanViet: splitHanViet, MAX_COMPOUNDS: MAX_COMPOUNDS, splitKanjiMeaning: splitKanjiMeaning,
-    buildFromRows: buildFromRows, csvSource: csvSource, CSV_COLS: CSV_COLS, CSV_FILES: CSV_FILES,
+    buildFromRows: buildFromRows, buildExtras: buildExtras, csvSource: csvSource, CSV_COLS: CSV_COLS, CSV_FILES: CSV_FILES,
     cardStatus: cardStatus, cardKind: cardKind, listFilter: listFilter,
     unregister: unregister, my: { GROUP: MY_GROUP, NAME_MAX: MY_NAME_MAX, LIMIT_DECK: MY_LIMIT_DECK, LIMIT_TOTAL: MY_LIMIT_TOTAL,
       utf8Size: utf8Size, parse: parseMyCsv, decl: myDecl, newId: newMyId, validate: validateMyDecks,

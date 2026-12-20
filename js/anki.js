@@ -7,13 +7,14 @@
      #/anki/create          tạo deck "Của tôi" từ CSV; #/anki/<my-id>/edit thay CSV
    Thuật toán: js/srs.js · deck + mặt thẻ: js/decks.js · senses: data/anki-senses.js.
    Lưu trữ (không đụng khóa cũ): jpd.srs.v1 (tiến độ), jpd.srs.settings.v1,
-   jpd.srs.filters.v1, jpd.srs.mydecks.v1 (deck "Của tôi": text CSV gốc).
+   jpd.srs.filters.v1, jpd.srs.mydecks.v1 (deck "Của tôi": text CSV gốc),
+   jpd.srs.extras.v1 (từ tự thêm vào deck có sẵn).
    Ghi sau mỗi lần trả lời; lỗi quota thì hiện cảnh báo. */
 (function () {
   'use strict';
   window.Views = window.Views || {};
 
-  var KEY_P = 'jpd.srs.v1', KEY_S = 'jpd.srs.settings.v1', KEY_F = 'jpd.srs.filters.v1', KEY_MY = 'jpd.srs.mydecks.v1';
+  var KEY_P = 'jpd.srs.v1', KEY_S = 'jpd.srs.settings.v1', KEY_F = 'jpd.srs.filters.v1', KEY_MY = 'jpd.srs.mydecks.v1', KEY_X = 'jpd.srs.extras.v1';
   /* Nhóm có lưới riêng: JLPT 2 cột (trái Kotoba, phải Kanji, hàng N5 → N1). */
   var GROUP_CLASS = { 'JLPT N5–N1': 'anki-decks anki-grid2' };
   var QUOTA = 5000000;
@@ -31,6 +32,45 @@
   var filters = readJSON(KEY_F) || { v: 1, decks: {} };
   if (!filters.decks) filters.decks = {};
   var storageFull = false;
+
+  /* Từ tự thêm vào deck có sẵn: {version:1, decks:{<deckId>:[{w,k,m,hv,vt}]}}. Thẻ dựng lại mỗi lần tải deck
+     (JPDDecks.buildExtras) và đứng ĐẦU hàng thẻ mới; ID theo nội dung nên đổi/xóa từ không mất tiến độ. */
+  var EXTRA_MAX = 500, KANJI_RE = /[㐀-鿿]/, xMsg = '';
+  function cleanExtra(x) {
+    if (!x || typeof x !== 'object') return null;
+    function t(v, n) { return typeof v === 'string' ? v.trim().slice(0, n) : ''; }
+    var o = { w: t(x.w, 100), k: t(x.k, 100), m: t(x.m, 300), hv: t(x.hv, 100).toUpperCase(), vt: /^(I|II|III)$/.test(x.vt) ? x.vt : '' };
+    return o.w && o.m ? o : null;
+  }
+  function extraKey(x) { return JPDDecks.normKey(x.w) + '|' + JPDDecks.normKey(x.k || x.w); }
+  var extras = (function () {
+    var o = readJSON(KEY_X), out = { version: 1, decks: {} };
+    if (o && o.decks && typeof o.decks === 'object' && !Array.isArray(o.decks)) {
+      Object.keys(o.decks).forEach(function (id) {
+        if (Array.isArray(o.decks[id])) out.decks[id] = o.decks[id].map(cleanExtra).filter(Boolean);
+      });
+    }
+    return out;
+  })();
+  function saveExtras() { return writeJSON(KEY_X, extras); }
+  function mergeExtras(inc) {
+    Object.keys(inc || {}).forEach(function (id) {
+      var cur = extras.decks[id] || (extras.decks[id] = []), seen = {};
+      cur.forEach(function (x) { seen[extraKey(x)] = 1; });
+      inc[id].forEach(function (x) { if (!seen[extraKey(x)] && cur.length < EXTRA_MAX) { seen[extraKey(x)] = 1; cur.push(x); } });
+    });
+  }
+  /* Ghép từ thêm vào deck (deck "Của tôi" không dùng: sửa thẳng CSV). res.base giữ thẻ gốc của deck. */
+  function applyExtras(id) {
+    var res = results[id], decl = JPDDecks.get(id);
+    if (!res || res.status !== 'ok' || !decl || decl.my) return;
+    if (!res.base) res.base = res.cards;
+    var list = extras.decks[id] || [], have = {};
+    res.base.forEach(function (c) { have[c.id] = 1; });
+    var ex = list.length ? JPDDecks.buildExtras(decl, list, window.ANKI_SENSES || []) : [];
+    res.cards = ex.filter(function (c) { return !have[c.id]; }).concat(res.base);
+  }
+  function setResult(id, res) { results[id] = res; applyExtras(id); }
 
   /* deck "Của tôi": đọc khóa riêng, sai cấu trúc thì coi như rỗng (không ghi đè) */
   var mydecks = (function () {
@@ -137,7 +177,7 @@
     if (!left) { booksReady = true; booksWait.forEach(function (f) { f(); }); booksWait = null; return; }
     decks.forEach(function (d) {
       JPDDecks.load(d, deckEnv(), function (res) {
-        results[d.id] = res;
+        setResult(d.id, res);
         if (--left === 0) { booksReady = true; var w = booksWait; booksWait = null; w.forEach(function (f) { f(); }); }
       });
     });
@@ -157,7 +197,7 @@
     if (lazyRunning || !lazyQueue.length) return;
     var id = lazyRunning = lazyQueue.shift(), decl = JPDDecks.get(id);
     JPDDecks.load(decl, deckEnv(), function (res) {
-      results[id] = res; lazyRunning = null;
+      setResult(id, res); lazyRunning = null;
       var w = lazyWait[id] || []; delete lazyWait[id];
       w.forEach(function (f) { f(); });
       pump();
@@ -221,6 +261,7 @@
   window.AnkiFace = { render: renderFace };
   window.AnkiSettings = { limits: limits, orderFor: orderFor,                          // cho tools/srs-test.js
     load: function (s) { settings = normSettings(merge(DEFAULTS, s || {})); return settings; } };
+  window.AnkiExtras = { clean: cleanExtra };
   window.AnkiBackup = { parse: function (t) { return parseFullBackup(t); } };   // cho tools/srs-test.js
 
   /* ------------------------------------------------------------ router */
@@ -332,6 +373,64 @@
       return '<div class="anki-fc-col"><b>' + n + '</b><span class="anki-fc-bar"><i style="height:' + (n * 100 / max) + '%"></i></span><span>' + label + '</span></div>';
     }).join('') + '</div><div class="anki-deck-meta">Theo bộ lọc hiện tại. Chỉ gồm thẻ ôn đã lên lịch (chưa tính thẻ mới, thẻ đang học, giới hạn ôn mỗi ngày); "Nay" gồm cả thẻ quá hạn.</div></div>';
   }
+  /* ------------------------------------------------ thêm từ vào deck có sẵn */
+  function extraPanel(decl) {
+    var kanji = decl.kind === 'kanji', list = extras.decks[decl.id] || [], msg = xMsg; xMsg = '';
+    function field(id, label, cls) {
+      return '<label class="anki-field"><span>' + label + '</span><input type="text" id="' + id + '" autocomplete="off"' + (cls ? ' class="' + cls + '"' : '') + '></label>';
+    }
+    return '<div class="anki-panel"><h2>Thêm từ vào deck này</h2><div class="anki-form">' +
+      field('xw', 'Từ (kanji nếu có)', 'jp') + field('xk', 'Cách đọc', 'jp') + field('xm', 'Nghĩa tiếng Việt') + field('xhv', 'Âm Hán Việt (nếu có)') +
+      (kanji ? '' : '<label class="anki-field"><span>Nhóm động từ</span><select id="xvt"><option value="">Không phải động từ</option>' +
+        '<option value="I">I</option><option value="II">II</option><option value="III">III</option></select></label>') +
+      '</div><div class="toolbar"><button class="btn primary" id="ankiXAdd">Thêm</button>' +
+      '<span class="note" id="ankiXMsg" role="status">' + esc(msg) + '</span></div>' +
+      '<p class="note">' + (kanji ? 'Thêm thành thẻ từ ghép (Nhật → Việt)' : 'Thêm thành 2 thẻ (Nhật → Việt, Việt → Nhật)') +
+      ', hiện ở đầu hàng thẻ mới. Lưu trong trình duyệt này và có trong file sao lưu.</p>' +
+      (list.length ? '<div class="anki-label">Từ đã thêm (' + list.length + ')</div><div class="anki-susp">' + list.map(function (x, i) {
+        return '<div class="anki-susp-row"><span class="jp">' + esc(x.w) + (x.k ? '（' + esc(x.k) + '）' : '') + '</span>' +
+          '<span class="anki-susp-dir">' + esc(x.m) + '</span><button class="btn btn-sm" data-xdel="' + i + '">Xóa</button></div>';
+      }).join('') + '</div>' : '') + '</div>';
+  }
+  function bindExtra(root, decl) {
+    var btn = root.querySelector('#ankiXAdd');
+    if (!btn) return;
+    function val(id) { var el = root.querySelector('#' + id); return el ? el.value : ''; }
+    function say(t) { var el = root.querySelector('#ankiXMsg'); if (el) el.textContent = t; }
+    function add() {
+      var x = cleanExtra({ w: val('xw'), k: val('xk'), m: val('xm'), hv: val('xhv'), vt: val('xvt') });
+      if (!x) { say(val('xw').trim() ? 'Chưa nhập nghĩa.' : 'Chưa nhập từ.'); return; }
+      if (KANJI_RE.test(x.w) && !x.k) { say('Từ có kanji cần có cách đọc.'); return; }
+      var list = extras.decks[decl.id] || (extras.decks[decl.id] = []);
+      if (list.length >= EXTRA_MAX) { say('Đã đủ ' + EXTRA_MAX + ' từ thêm cho deck này.'); return; }
+      if (list.some(function (y) { return extraKey(y) === extraKey(x); })) { say('Từ này đã thêm rồi.'); return; }
+      var cand = JPDDecks.buildExtras(decl, [x], window.ANKI_SENSES || []);
+      if (!cand.length) { say('Không tạo được thẻ từ dữ liệu này.'); return; }
+      var res = results[decl.id], id0 = cand[0].id;
+      if ((res.base || res.cards).some(function (c) { return c.id === id0; })) { say('Từ này đã có sẵn trong deck.'); return; }
+      var other = '';
+      JPDDecks.list().forEach(function (d) {
+        if (!other && d.id !== decl.id && results[d.id] && results[d.id].status === 'ok' &&
+            (results[d.id].base || results[d.id].cards).some(function (c) { return c.id === id0; })) other = d.label;
+      });
+      list.push(x);
+      if (!saveExtras()) { list.pop(); say('Bộ nhớ trình duyệt đầy, chưa lưu được.'); return; }
+      applyExtras(decl.id);
+      xMsg = 'Đã thêm ' + x.w + (other ? '. Từ này cũng có ở ' + other + ', tiến độ dùng chung.' : '.');
+      renderDeck(root, decl);
+      var f = root.querySelector('#xw'); if (f) f.focus();
+    }
+    btn.addEventListener('click', add);
+    each(root, '.anki-panel input[type="text"]', function (el) {
+      el.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); add(); } });
+    });
+    on(root, '[data-xdel]', 'click', function (b) {
+      var list = extras.decks[decl.id] || [];
+      list.splice(parseInt(b.getAttribute('data-xdel'), 10), 1);
+      if (!list.length) delete extras.decks[decl.id];
+      saveExtras(); applyExtras(decl.id); renderDeck(root, decl);
+    });
+  }
   function filterActive(d) { var f = deckFilter(d.id); return (f.lessons && f.lessons.length) || (f.kata && d.kind === 'kotoba'); }
 
   /* ------------------------------------------------------------ trang deck */
@@ -356,6 +455,7 @@
       '<a class="btn" href="#/anki/' + esc(decl.id) + '/list">Xem danh sách</a></div></div>';
 
     var now = Date.now(), stAll = SRS.stats(res.cards, progress, now);
+    if (!decl.my) h += extraPanel(decl);
     h += progressPanel(stAll) + forecastPanel(SRS.stats(cards, progress, now), now);
     h += deckSettingsPanel(decl);
     h += '<div class="anki-panel"><h2>Bộ lọc</h2>';
@@ -397,6 +497,7 @@
     });
 
     bindDeckSettings(root, decl);
+    bindExtra(root, decl);
     root.querySelector('#ankiStart').addEventListener('click', function () { go('#/anki/' + decl.id + '/study'); });
     on(root, '[data-lesson]', 'click', function (b) {
       var id = b.getAttribute('data-lesson'), cur = (f.lessons || []).slice(), i = cur.indexOf(id);
@@ -890,6 +991,7 @@
   function exportFile() {
     var now = new Date();
     var data = SRS.exportData(progress, settings, filters, now.getTime());
+    data.extras = extras;
     data.mydecks = { version: 1, decks: mydecks.decks };      // Prompt 4: kèm deck Của tôi (trường thêm, version vẫn 1)
     var name = 'jpd-anki-' + now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate()) + '.json';
     var blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
@@ -905,6 +1007,15 @@
     var r = SRS.parseBackup(text);
     if (!r.ok) return r;
     var o = JSON.parse(text);
+    r.extras = {};
+    if (o.extras !== undefined) {
+      var xd = o.extras && o.extras.decks;
+      if (!xd || typeof xd !== 'object' || Array.isArray(xd)) return { ok: false, error: 'phần từ thêm không hợp lệ' };
+      Object.keys(xd).forEach(function (id) {
+        var l = Array.isArray(xd[id]) ? xd[id].map(cleanExtra).filter(Boolean) : [];
+        if (l.length) r.extras[id] = l;
+      });
+    }
     r.mydecks = [];
     if (o.mydecks !== undefined) {
       var v = JPDDecks.my.validate(o.mydecks);
@@ -924,7 +1035,8 @@
     }
     pendingImport = r;
     var conflicts = JPDDecks.my.conflicts(mydecks.decks, r.mydecks || []), myMode = 'keep-both';
-    box.innerHTML = '<p>File có <b>' + r.cardCount + '</b> thẻ đã học và <b>' + (r.mydecks || []).length + '</b> deck "Của tôi". Máy này đang có ' +
+    var xn = Object.keys(r.extras || {}).reduce(function (a, id) { return a + r.extras[id].length; }, 0);
+    box.innerHTML = '<p>File có <b>' + r.cardCount + '</b> thẻ đã học, <b>' + xn + '</b> từ thêm và <b>' + (r.mydecks || []).length + '</b> deck "Của tôi". Máy này đang có ' +
       Object.keys(progress.cards || {}).length + ' thẻ, ' + mydecks.decks.length + ' deck "Của tôi".</p>' +
       (conflicts ? '<p>' + conflicts + ' deck trùng id nhưng khác nội dung:</p><div class="anki-chips">' +
         '<button class="btn btn-sm" data-mymode="keep-both" aria-pressed="true">Giữ cả hai (đổi id deck nhập)</button>' +
@@ -932,7 +1044,7 @@
       '<div class="toolbar"><button class="btn primary" data-import="merge">Gộp</button>' +
       '<button class="btn" data-import="replace">Ghi đè</button><button class="btn" data-import="cancel">Hủy</button></div>' +
       '<p class="note">Gộp: mỗi thẻ giữ bản có nhiều lượt trả lời hơn (bằng nhau thì bản mới hơn), giữ cài đặt hiện tại. ' +
-      'Ghi đè: thay toàn bộ tiến độ, cài đặt và bộ lọc Ôn Anki bằng nội dung file. Deck "Của tôi" hiện có không bị xóa.</p>';
+      'Ghi đè: thay toàn bộ tiến độ, cài đặt và bộ lọc Ôn Anki bằng nội dung file. Deck "Của tôi" và từ thêm hiện có không bị xóa (từ thêm trong file được gộp vào).</p>';
     on(box, '[data-mymode]', 'click', function (b) {
       myMode = b.getAttribute('data-mymode');
       each(box, '[data-mymode]', function (x) { setPressed(x, x === b); });
@@ -956,6 +1068,8 @@
         box.innerHTML = '<p class="anki-error">' + esc(myErr || WARN) + '</p>';
         return;
       }
+      mergeExtras(pendingImport.extras); saveExtras();
+      Object.keys(extras.decks).forEach(applyExtras);
       pendingImport = null;
       syncMyDecks();
       renderSettings(root);
