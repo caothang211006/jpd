@@ -307,6 +307,31 @@
   function count(cls, n, label, isCur) {
     return '<span class="anki-count ' + cls + (isCur ? ' is-cur' : '') + '" title="' + esc(COUNT_TIP[cls] || '') + '"><b>' + n + '</b> ' + label + '</span>';
   }
+  /* ------------------------------------------- tiến độ (Mới / Đang học / Vững) */
+  var SEG = [['solid', 'Vững'], ['learning', 'Đang học'], ['fresh', 'Mới']];
+  var SEG_TIP = 'Vững = đã ôn thành công và khoảng ôn từ ' + SRS.C.SOLID_IV + ' ngày. Đang học = đang học, học lại, hoặc khoảng ôn còn ngắn. Mới = chưa học. Thẻ đã bỏ không tính.';
+  var WEEKDAY = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+  function segBar(t, small) {
+    var n = t.fresh + t.learning + t.solid;
+    return '<span class="seg' + (small ? ' seg-sm' : '') + '" aria-hidden="true">' + (n ? SEG.map(function (s) {
+      return t[s[0]] ? '<i class="seg-' + s[0] + '" style="width:' + (t[s[0]] * 100 / n) + '%"></i>' : '';
+    }).join('') : '') + '</span>';
+  }
+  function progressPanel(st) {
+    var t = st.total, n = t.fresh + t.learning + t.solid, pct = n ? Math.round(t.solid * 100 / n) : 0;
+    return '<div class="anki-panel"><h2>Tiến độ</h2>' + segBar(t) +
+      '<div class="anki-counts" title="' + esc(SEG_TIP) + '">' + SEG.map(function (s) {
+        return '<span class="anki-count anki-seg-' + s[0] + '"><b>' + t[s[0]] + '</b> ' + s[1] + '</span>';
+      }).join('') + '<span class="anki-count"><b>' + pct + '%</b> vững</span></div>' +
+      '<div class="anki-deck-meta">Toàn deck, không theo bộ lọc' + (t.susp ? ' · ' + t.susp + ' thẻ đã bỏ không tính' : '') + '</div></div>';
+  }
+  function forecastPanel(st, now) {
+    var f = st.forecast, max = Math.max.apply(null, f.concat([1]));
+    return '<div class="anki-panel"><h2>Lịch ôn 7 ngày tới</h2><div class="anki-fc">' + f.map(function (n, i) {
+      var label = i === 0 ? 'Nay' : i === 1 ? 'Mai' : WEEKDAY[new Date(now - SRS.C.DAY_START_HOUR * SRS.MIN * 60 + i * SRS.DAY).getDay()];
+      return '<div class="anki-fc-col"><b>' + n + '</b><span class="anki-fc-bar"><i style="height:' + (n * 100 / max) + '%"></i></span><span>' + label + '</span></div>';
+    }).join('') + '</div><div class="anki-deck-meta">Theo bộ lọc hiện tại. Chỉ gồm thẻ ôn đã lên lịch (chưa tính thẻ mới, thẻ đang học, giới hạn ôn mỗi ngày); "Nay" gồm cả thẻ quá hạn.</div></div>';
+  }
   function filterActive(d) { var f = deckFilter(d.id); return (f.lessons && f.lessons.length) || (f.kata && d.kind === 'kotoba'); }
 
   /* ------------------------------------------------------------ trang deck */
@@ -330,13 +355,16 @@
       '<div class="toolbar"><button class="btn primary" id="ankiStart">Bắt đầu ôn</button>' +
       '<a class="btn" href="#/anki/' + esc(decl.id) + '/list">Xem danh sách</a></div></div>';
 
+    var now = Date.now(), stAll = SRS.stats(res.cards, progress, now);
+    h += progressPanel(stAll) + forecastPanel(SRS.stats(cards, progress, now), now);
     h += deckSettingsPanel(decl);
     h += '<div class="anki-panel"><h2>Bộ lọc</h2>';
     if (book) {
       h += '<div class="anki-label">Bài (không chọn = tất cả)</div><div class="anki-chips">' +
         book.lessons.filter(function (l) { return l.file; }).map(function (l) {
-          return '<button class="btn btn-sm" data-lesson="' + esc(l.id) + '" aria-pressed="' +
-            ((f.lessons || []).indexOf(l.id) >= 0) + '">Bài ' + esc(l.n) + '</button>';
+          return '<button class="btn btn-sm anki-lchip" data-lesson="' + esc(l.id) + '" aria-pressed="' +
+            ((f.lessons || []).indexOf(l.id) >= 0) + '">Bài ' + esc(l.n) +
+            segBar(stAll.lessons[l.id] || { fresh: 0, learning: 0, solid: 0 }, true) + '</button>';
         }).join('') +
         '<button class="btn btn-sm" id="ankiAllLessons">Tất cả bài</button></div>';
     }

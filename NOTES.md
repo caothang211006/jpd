@@ -92,6 +92,8 @@
 3. Dựng thẻ: chuẩn hóa mỗi mục nguồn thành `{type:'V'|'C', w, k, m, hv, vt, lesson, tag?, note?, line?}` hoặc `{type:'H', c, on, kun, hv, m, lesson}` rồi gọi hàm chung `JPDDecks.buildCards(decl, items, senses)` (ID, gộp/tách senses, 2 chiều, báo cáo). Nguồn dạng bảng (CSV, "Của tôi"): gọi `JPDDecks.buildFromRows`. Mặt thẻ: `JPDDecks.buildFace(card)` + anki.js render. Deck cần tải file riêng: khai báo `lazy: true`, `joinChars: true` (kanji trùng nghĩa khác thì gộp " / ").
 4. Từ nhiều nghĩa của deck mới: thêm vào data/anki-senses.js với `scope` = sensesScope của deck.
 
+- Thống kê tiến độ (trang deck `#/anki/<deck>`): `SRS.stats(cards, progress, now)` (thuần, test trong tools/srs-test.js nhóm 'stats') → {total, lessons, forecast}. 3 nhóm không chồng nhau: Mới (chưa có bản ghi) · Đang học (learn/relearn, hoặc review có `iv` < `C.SOLID_IV` = 21) · Vững (review, `iv` >= 21); thẻ đã bỏ đếm riêng (`total.susp`). Thanh theo bài nằm trong chip lọc "Bài N" (thẻ nhiều bài tính vào bài đầu tiên); deck không có bài (JLPT, Somatome) không có chip nên không có thanh này. Lịch 7 ngày: `forecast[i]` = thẻ review đến hạn sau i ngày, i = 0 gồm cả quá hạn, chưa tính thẻ mới/thẻ đang học/giới hạn ôn; nhãn thứ trong tuần tính theo ngày bắt đầu lúc 5:00. Đổi ngưỡng Vững chỉ cần sửa `C.SOLID_IV`; đổi tên nhãn ở `SEG` (js/anki.js). Chưa có lịch sử theo ngày (chuỗi ngày/biểu đồ): `progress.days` chỉ giữ ngày hôm nay.
+
 ## Đề kiểm tra (làm cho mỗi unit)
 - Làm RIÊNG 2 bài: **từ vựng 30 câu** và **ngữ pháp 30 câu**, không gộp. Điểm mặc định 1 điểm/câu (tổng 30), chưa chốt cách khác.
 - Theo dạng đề mẫu của trường:

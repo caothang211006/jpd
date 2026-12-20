@@ -26,6 +26,7 @@
     MAX_INTERVAL: 3650,        // ngày
     LEARN_AHEAD: 20,           // phút
     DAY_START_HOUR: 5,         // ngày mới bắt đầu lúc 5:00 sáng giờ máy
+    SOLID_IV: 21,              // thẻ ôn có khoảng ôn >= 21 ngày được tính là "Vững"
     HISTORY: 10
   };
   var AGAIN = 1, HARD = 2, GOOD = 3, EASY = 4;
@@ -246,6 +247,30 @@
   }
 
 
+  /* ------------------------------------------------------------ thống kê */
+  /* 3 nhóm, không chồng nhau: fresh (chưa học) · learning (đang học/học lại, hoặc ôn
+     nhưng khoảng ôn < SOLID_IV) · solid ("Vững": ôn, khoảng ôn >= SOLID_IV).
+     Thẻ đã bỏ không tính vào 3 nhóm (đếm riêng ở total.susp).
+     Trả về {total, lessons: {<id bài>: {fresh,learning,solid}}, forecast: [7 số]}.
+     Thẻ nhiều bài tính vào bài đầu tiên. forecast[i] = số thẻ ôn đến hạn sau i ngày
+     (i = 0 gồm cả thẻ quá hạn; chưa tính thẻ mới và thẻ đang học). */
+  function bucketOf(p) {
+    return !p ? 'fresh' : (p.s === 'review' && (p.iv || 0) >= C.SOLID_IV) ? 'solid' : 'learning';
+  }
+  function stats(cards, progress, now) {
+    var pc = progress.cards || {}, susp = progress.susp || {}, today = dayIndex(now);
+    var total = { fresh: 0, learning: 0, solid: 0, susp: 0 }, lessons = {}, forecast = [0, 0, 0, 0, 0, 0, 0];
+    cards.forEach(function (c) {
+      if (susp[c.id]) { total.susp++; return; }
+      var p = pc[c.id], b = bucketOf(p);
+      total[b]++;
+      var L = (c.lessons || [])[0];
+      if (L) { var l = lessons[L] || (lessons[L] = { fresh: 0, learning: 0, solid: 0 }); l[b]++; }
+      if (isReview(p)) { var d = Math.max(0, p.dd - today); if (d < forecast.length) forecast[d]++; }
+    });
+    return { total: total, lessons: lessons, forecast: forecast };
+  }
+
   /* --------------------------------------------------- bỏ thẻ / hoàn tác */
   function suspend(progress, id, now) { (progress.susp = progress.susp || {})[id] = now; }
   function unsuspend(progress, id) { if (progress.susp) delete progress.susp[id]; }
@@ -347,7 +372,7 @@
     C: C, MIN: MIN, DAY: DAY, AGAIN: AGAIN, HARD: HARD, GOOD: GOOD, EASY: EASY,
     dayIndex: dayIndex, answer: answer, preview: preview, formatInterval: formatInterval,
     reviewIntervals: reviewIntervals, record: record, extend: extend, dayCounters: dayCounters,
-    buildQueue: buildQueue, nextCard: nextCard, isLearning: isLearning, isReview: isReview,
+    buildQueue: buildQueue, stats: stats, nextCard: nextCard, isLearning: isLearning, isReview: isReview,
     ORDERS: ORDERS, normOrder: normOrder, kindOf: kindOf, nextSinceNew: nextSinceNew,
     suspend: suspend, unsuspend: unsuspend, makeUndo: makeUndo,
     emptyProgress: emptyProgress, exportData: exportData, parseBackup: parseBackup, applyBackup: applyBackup

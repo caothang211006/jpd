@@ -38,6 +38,30 @@ function at(y, mo, d, h, mi) { return new Date(y, mo - 1, d, h || 0, mi || 0, 0,
 var T0 = at(2026, 3, 10, 9, 0);            // 9:00 sáng giờ máy
 var today = S.dayIndex(T0);
 
+/* ------------------------------------------------------------ thống kê */
+G('stats: Mới / Đang học / Vững + lịch 7 ngày');
+(function () {
+  function rv(iv, dd) { return { s: 'review', st: 0, e: 2.5, iv: iv, dd: dd, r: 3, l: 0 }; }
+  var cs = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i'].map(function (id, k) { return { id: id, sib: id, lessons: k < 4 ? ['L1'] : ['L2', 'L1'] }; });
+  var pr = { cards: {
+    b: { s: 'learn', st: 0, e: 2.5, iv: 0, due: T0, r: 1, l: 0 },        // đang học
+    c: rv(21, today + 2),                                                   // vững, sau 2 ngày
+    d: rv(20, today),                                                       // đang học (iv < 21), hôm nay
+    e: rv(30, today - 3),                                                   // vững, quá hạn -> hôm nay
+    f: rv(40, today + 1),                                                   // bị bỏ
+    g: rv(5, today + 7),                                                    // ngoài 7 ngày
+    h: rv(9, today + 6),                                                    // ngày thứ 7
+    i: { s: 'relearn', st: 0, e: 2, iv: 50, due: T0, r: 9, l: 2 } },        // học lại, không phải vững dù iv lớn
+    susp: { f: 1 } };
+  var st = S.stats(cs, pr, T0);
+  eq('tổng 3 nhóm + bỏ', st.total, { fresh: 1, learning: 5, solid: 2, susp: 1 });
+  eq('lịch 7 ngày (quá hạn dồn vào hôm nay, bỏ thẻ đã bỏ/ngoài 7 ngày)', st.forecast, [2, 0, 1, 0, 0, 0, 1]);
+  eq('theo bài: thẻ nhiều bài tính vào bài đầu', st.lessons, { L1: { fresh: 1, learning: 2, solid: 1 }, L2: { fresh: 0, learning: 3, solid: 1 } });
+  t('trước 5:00 vẫn là hôm trước', S.stats([cs[3]], { cards: { d: rv(20, today) } }, at(2026, 3, 11, 4, 59)).forecast[0] === 1 &&
+    S.stats([cs[3]], { cards: { d: rv(20, today + 1) } }, at(2026, 3, 11, 4, 59)).forecast[1] === 1);
+  eq('rỗng', S.stats([], { cards: {} }, T0).total, { fresh: 0, learning: 0, solid: 0, susp: 0 });
+})();
+
 /* ------------------------------------------------------------ lịch ôn */
 G('thẻ mới');
 var c = S.answer(null, S.AGAIN, T0); eq('Again → bước 1, 1 phút', [c.s, c.st, c.due - T0], ['learn', 0, MIN]);
