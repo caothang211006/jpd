@@ -155,6 +155,61 @@ po.cards.l1.due = T0 + 25 * MIN;
 q = S.buildQueue(ord, po, LIM, 'd', T0);
 t('thẻ học chưa tới hạn (quá 20 phút) không vào hàng', q.learn.length === 0 && q.ahead.length === 0 && q.laterLearn.length === 1 && q.nextLearnDue === T0 + 25 * MIN);
 
+/* ------------------------------------------- thứ tự thẻ mới / thẻ ôn */
+G('thứ tự mới / ôn (nextCard)');
+(function () {
+  function sim(order, nR, nN, steps) {
+    var cs = mkCards('r', nR).concat(mkCards('n', nN)), pg = { cards: {} };
+    for (var i = 0; i < nR; i++) pg.cards['r' + i] = { s: 'review', e: 2.5, iv: 3, dd: today, r: 3, t: T0 - 3 * DAY };
+    var out = [], since = 0;
+    for (var k = 0; k < steps; k++) {
+      var qq = S.buildQueue(cs, pg, { deckNew: 999, deckRev: 999, totalNew: 999, totalRev: 999 }, 'd', T0);
+      var c = S.nextCard(qq, { order: order, sinceNew: since });
+      if (!c) break;
+      var prev = pg.cards[c.id] || null;
+      out.push(S.kindOf(prev)[0]);
+      S.record(pg, 'd', c.id, S.GOOD, T0);
+      since = S.nextSinceNew(since, prev);
+    }
+    return out.join('');
+  }
+  eq('mix 100 ôn + 20 mới: cứ ~4-5 thẻ ôn chen 1 thẻ mới', sim('mix', 100, 20, 12), 'rrrrnrrrrnrr');
+  var all = sim('mix', 100, 20, 120);
+  t('mix: đủ 100 ôn + 20 mới, không bỏ sót', all.length === 120 && (all.match(/r/g) || []).length === 100 && (all.match(/n/g) || []).length === 20, all.length);
+  t('mix: thẻ mới rải đều tới cuối (không dồn cuối)', all.lastIndexOf('n') >= 100 && all.indexOf('n') <= 6);
+  eq('after: ôn hết rồi mới học mới', sim('after', 3, 2, 5), 'rrrnn');
+  eq('before: học mới trước rồi ôn', sim('before', 3, 2, 5), 'nnrrr');
+  eq('mix ít ôn nhiều mới (3 ôn, 6 mới): xen sát nhau', sim('mix', 3, 6, 9), 'nnnrnrnrn');
+  eq('mix chỉ có thẻ ôn', sim('mix', 4, 0, 4), 'rrrr');
+  eq('mix chỉ có thẻ mới', sim('mix', 0, 4, 4), 'nnnn');
+  var qd = S.buildQueue(ord, po, LIM, 'd', T0 + 30 * MIN);   // l1 (hẹn T0+25') đã đến hạn
+  t('thẻ đang học đến hạn luôn đứng đầu, mọi kiểu', ['mix', 'after', 'before'].every(function (o) { return S.nextCard(qd, { order: o, sinceNew: 99 }).id === 'l1'; }));
+  t('không truyền opts = kiểu cũ (ôn trước mới)', S.nextCard(S.buildQueue(ord, po, LIM, 'd', T0)).id === 'r1');
+  eq('normOrder', [S.normOrder('mix'), S.normOrder('xyz'), S.normOrder(undefined, 'before'), S.normOrder('after')], ['mix', 'mix', 'before', 'after']);
+  eq('kindOf', [S.kindOf(null), S.kindOf({ s: 'learn' }), S.kindOf({ s: 'relearn' }), S.kindOf({ s: 'review' })], ['new', 'learn', 'learn', 'review']);
+  eq('nextSinceNew', [S.nextSinceNew(3, null), S.nextSinceNew(3, { s: 'review' }), S.nextSinceNew(3, { s: 'learn' })], [0, 4, 3]);
+})();
+
+G('cài đặt riêng từng deck');
+(function () {
+  var AS = win.AnkiSettings;
+  t('AnkiSettings có sẵn', !!AS);
+  if (!AS) return;
+  AS.load({ deckNew: 20, deckRev: 200, totalNew: 50, totalRev: 500, order: 'mix',
+            decks: { a: { deckNew: 5, order: 'after' }, b: { deckRev: 0 } } });
+  eq('deck a: ghi đè thẻ mới, còn lại theo chung', AS.limits('a'), { deckNew: 5, deckRev: 200, totalNew: 50, totalRev: 500 });
+  eq('deck b: 0 là giá trị hợp lệ (không bị coi là trống)', AS.limits('b'), { deckNew: 20, deckRev: 0, totalNew: 50, totalRev: 500 });
+  eq('deck c chưa đặt: theo chung', AS.limits('c'), { deckNew: 20, deckRev: 200, totalNew: 50, totalRev: 500 });
+  eq('không truyền deckId: cài đặt chung', AS.limits(), AS.limits('c'));
+  eq('order: riêng > chung', [AS.orderFor('a'), AS.orderFor('b'), AS.orderFor('c')], ['after', 'mix', 'mix']);
+  AS.load({ order: 'bậy', decks: 'hỏng' });
+  eq('order sai → mix, decks sai → {}', [AS.orderFor('x'), AS.limits('x').deckNew], ['mix', 20]);
+  AS.load({ deckNew: 20 });                       // file/khóa cũ chưa có order, decks
+  eq('cài đặt cũ (chưa có order/decks) vẫn chạy, mặc định mix', [AS.orderFor('x'), AS.limits('x').deckRev], ['mix', 200]);
+  var capped = S.buildQueue(mkCards('c', 30), { cards: {} }, AS.load({ decks: { z: { deckNew: 3 } } }) && AS.limits('z'), 'z', T0);
+  t('giới hạn riêng của deck áp vào hàng đợi (3 thẻ mới)', capped.fresh.length === 3 && capped.counts.freshAll === 30);
+})();
+
 /* ------------------------------------------------------------ giới hạn */
 G('giới hạn mỗi ngày');
 function mkCards(prefix, n) { var a = []; for (var i = 0; i < n; i++) a.push({ id: prefix + i, sib: prefix + i }); return a; }

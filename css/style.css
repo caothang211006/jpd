@@ -584,6 +584,7 @@ ruby { ruby-position: over; }
 .anki-n-new b { color: var(--gold); }
 .anki-n-learn b { color: var(--bad); }
 .anki-n-due b { color: var(--ok); }
+.anki-count.is-cur { text-decoration: underline; text-underline-offset: 3px; }
 .anki-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
 .anki-label { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-faint); margin: 10px 0 2px; }
 .anki-susp { display: grid; gap: 6px; }
@@ -616,7 +617,7 @@ ruby { ruby-position: over; }
 .anki-done { text-align: center; padding: 20px 0; }
 .anki-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
 .anki-field { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--ink-soft); }
-.anki-field input { padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; }
+.anki-field input, .anki-field select { padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; }
 .anki-file { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
 .anki-import { margin-top: 10px; }
 .anki-error { color: var(--bad); font-weight: 600; }

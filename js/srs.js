@@ -211,10 +211,38 @@
   }
   function cmp(a, b) { return a < b ? -1 : a > b ? 1 : 0; }
 
-  /* Thẻ kế tiếp: đang học đến hạn → ôn đến hạn → mới → học sớm (≤ LEARN_AHEAD).
-     null nếu hết. */
-  function nextCard(q) {
-    return q.learn[0] || q.review[0] || q.fresh[0] || q.ahead[0] || null;
+  /* Thứ tự giữa thẻ ôn và thẻ mới (giống Anki "New/review order"):
+       'mix'    xen kẽ: thẻ mới rải đều giữa các thẻ ôn (mặc định của app)
+       'after'  ôn xong mới học thẻ mới
+       'before' học thẻ mới trước rồi mới ôn */
+  var ORDERS = ['mix', 'after', 'before'];
+  function normOrder(x, d) { return ORDERS.indexOf(x) >= 0 ? x : (d || 'mix'); }
+
+  /* Thẻ kế tiếp: đang học đến hạn luôn đứng đầu; rồi ôn/mới theo opts.order;
+     cuối cùng học sớm (≤ LEARN_AHEAD). null nếu hết.
+     opts = {order, sinceNew}: sinceNew = số thẻ ôn đã làm kể từ thẻ mới gần nhất.
+     Kiểu 'mix': sau floor(R/N) thẻ ôn thì ra 1 thẻ mới (R = ôn còn lại, N = mới còn lại, tính lại
+     mỗi lượt), ví dụ 100 ôn + 20 mới → cứ khoảng 4–5 thẻ ôn chen 1 thẻ mới, rải đều tới hết.
+     Không truyền opts = 'after' (hành vi cũ). */
+  function nextCard(q, opts) {
+    if (q.learn[0]) return q.learn[0];
+    var order = normOrder(opts && opts.order, 'after');
+    var R = q.review.length, N = q.fresh.length;
+    if (R && N) {
+      var newFirst = order === 'before' ||
+        (order === 'mix' && ((opts && opts.sinceNew) || 0) >= Math.floor(R / N));
+      return newFirst ? q.fresh[0] : q.review[0];
+    }
+    return q.review[0] || q.fresh[0] || q.ahead[0] || null;
+  }
+
+  /* Loại thẻ theo bản ghi: 'new' | 'learn' | 'review' (relearn tính là 'learn'). */
+  function kindOf(c) { return !c ? 'new' : isLearning(c) ? 'learn' : 'review'; }
+
+  /* Cập nhật bộ đếm sinceNew sau một lượt trả lời; prev = bản ghi thẻ TRƯỚC khi trả lời.
+     Thẻ mới → 0; thẻ ôn → +1; thẻ đang học → giữ nguyên. */
+  function nextSinceNew(sinceNew, prev) {
+    return !prev ? 0 : prev.s === 'review' ? (sinceNew || 0) + 1 : (sinceNew || 0);
   }
 
 
@@ -320,6 +348,7 @@
     dayIndex: dayIndex, answer: answer, preview: preview, formatInterval: formatInterval,
     reviewIntervals: reviewIntervals, record: record, extend: extend, dayCounters: dayCounters,
     buildQueue: buildQueue, nextCard: nextCard, isLearning: isLearning, isReview: isReview,
+    ORDERS: ORDERS, normOrder: normOrder, kindOf: kindOf, nextSinceNew: nextSinceNew,
     suspend: suspend, unsuspend: unsuspend, makeUndo: makeUndo,
     emptyProgress: emptyProgress, exportData: exportData, parseBackup: parseBackup, applyBackup: applyBackup
   };

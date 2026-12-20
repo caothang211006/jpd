@@ -63,6 +63,7 @@
 - Khi lật flashcard về mặt trước, mặt sau chỉ đổi nội dung sau ~480ms (tránh lộ nghĩa thẻ kế).
 
 ## Ôn Anki (#/anki)
+- Thứ tự thẻ mới/ôn + cài đặt riêng từng deck: `SRS.nextCard(q, {order, sinceNew})` (order: `mix` xen kẽ mặc định · `after` ôn xong mới học mới · `before`; thẻ đang học đến hạn luôn đứng đầu; không truyền opts = `after`). `settings.order` (chung) và `settings.decks[<id>] = {deckNew?, deckRev?, order?}` (riêng, thiếu trường nào theo chung; `totalNew/totalRev` luôn chung); UI ở #/anki/settings và panel "Cài đặt deck này" trong #/anki/<deck>. Sao lưu mang theo vì nằm trong `settings`. Test: nhóm 'thứ tự mới / ôn' và 'cài đặt riêng từng deck' trong tools/srs-test.js.
 - File: `js/srs.js` (thuật toán SM-2 kiểu Anki, hằng số ở đầu file, không fuzz; hàng đợi, giới hạn, chôn anh em, bỏ thẻ, hoàn tác, sao lưu — thuần, chạy được trong Node), `js/decks.js` (khai báo deck, normKey, senses, dựng thẻ, mặt thẻ), `data/anki-senses.js` (window.ANKI_SENSES: từ nhiều nghĩa → merge/split), `js/anki.js` (giao diện). Test: `node tools/srs-test.js`; báo cáo deck: `node tools/anki-report.js` → tools/anki-report.txt.
 - Route: `#/anki` (danh sách deck) · `#/anki/<deck>` (bộ lọc, thẻ đã bỏ) · `#/anki/<deck>/study` · `#/anki/settings`. Đăng ký route trong js/app.js (`renderAnki`), tab topbar `data-nav="anki"`.
 - Lưu trữ: `jpd.srs.v1` (tiến độ: cards, susp, days), `jpd.srs.settings.v1`, `jpd.srs.filters.v1`. Không đụng các khóa cũ. Tiến độ dùng chung theo ID thẻ giữa các deck cùng loại.

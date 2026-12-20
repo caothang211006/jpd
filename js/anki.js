@@ -17,11 +17,17 @@
   /* Nhóm có lưới riêng: JLPT 2 cột (trái Kotoba, phải Kanji, hàng N5 → N1). */
   var GROUP_CLASS = { 'JLPT N5–N1': 'anki-decks anki-grid2' };
   var QUOTA = 5000000;
-  var DEFAULTS = { deckNew: 20, deckRev: 200, totalNew: 50, totalRev: 500 };
+  var DEFAULTS = { deckNew: 20, deckRev: 200, totalNew: 50, totalRev: 500, order: 'mix' };
+  var ORDER_LABEL = { mix: 'Xen kẽ thẻ mới và thẻ ôn', after: 'Ôn xong mới học thẻ mới', before: 'Học thẻ mới trước, rồi ôn' };
+  var COUNT_TIP = {
+    'anki-n-new': 'Thẻ chưa học lần nào.',
+    'anki-n-learn': 'Thẻ đã trả lời nhưng chưa thuộc (đang ở bước 1 → 10 phút, hoặc vừa bấm Quên). Gồm cả thẻ chưa đến hạn nên có thể chưa hiện ngay.',
+    'anki-n-due': 'Thẻ đã thuộc và hôm nay đến hạn ôn lại.'
+  };
 
   var progress = readJSON(KEY_P) || SRS.emptyProgress();
   if (!progress.cards) progress.cards = {};
-  var settings = merge(DEFAULTS, readJSON(KEY_S) || {});
+  var settings = normSettings(merge(DEFAULTS, readJSON(KEY_S) || {}));
   var filters = readJSON(KEY_F) || { v: 1, decks: {} };
   if (!filters.decks) filters.decks = {};
   var storageFull = false;
@@ -76,9 +82,23 @@
   function saveSettings() { settings.v = 1; return writeJSON(KEY_S, settings); }
   function saveFilters() { filters.v = 1; return writeJSON(KEY_F, filters); }
   function merge(a, b) { var o = {}, k; for (k in a) o[k] = a[k]; for (k in b) o[k] = b[k]; return o; }
-  function limits() {
-    return { deckNew: num(settings.deckNew, 20), deckRev: num(settings.deckRev, 200),
+  /* Chuẩn hóa cài đặt đọc từ localStorage / file sao lưu: order hợp lệ, decks là object. */
+  function normSettings(s) {
+    s.order = SRS.normOrder(s.order, 'mix');
+    if (!s.decks || typeof s.decks !== 'object' || Array.isArray(s.decks)) s.decks = {};
+    return s;
+  }
+  /* Giới hạn mỗi ngày. Có deckId thì deckNew/deckRev lấy từ cài đặt riêng của deck (nếu có),
+     không thì theo cài đặt chung. totalNew/totalRev luôn là chung. */
+  function limits(deckId) {
+    var o = (deckId && settings.decks && settings.decks[deckId]) || {};
+    return { deckNew: num(o.deckNew != null ? o.deckNew : settings.deckNew, 20),
+             deckRev: num(o.deckRev != null ? o.deckRev : settings.deckRev, 200),
              totalNew: num(settings.totalNew, 50), totalRev: num(settings.totalRev, 500) };
+  }
+  function orderFor(deckId) {
+    var o = (settings.decks && settings.decks[deckId]) || {};
+    return SRS.normOrder(o.order, SRS.normOrder(settings.order, 'mix'));
   }
   function num(x, d) { x = parseInt(x, 10); return isFinite(x) && x >= 0 ? x : d; }
   function usage() {
@@ -199,6 +219,8 @@
   }
   function renderFace(f, side) { return f[side].map(function (p) { return renderPart(f, p); }).join(''); }
   window.AnkiFace = { render: renderFace };
+  window.AnkiSettings = { limits: limits, orderFor: orderFor,                          // cho tools/srs-test.js
+    load: function (s) { settings = normSettings(merge(DEFAULTS, s || {})); return settings; } };
   window.AnkiBackup = { parse: function (t) { return parseFullBackup(t); } };   // cho tools/srs-test.js
 
   /* ------------------------------------------------------------ router */
@@ -259,7 +281,7 @@
       }
       h += '<div class="' + (GROUP_CLASS[g] || 'anki-decks') + '">';
       byGroup[g].forEach(function (d) {
-        var row = results[d.id] ? JPDDecks.summarize(d, results[d.id], progress, limits(), deckFilter(d.id), now, SRS)
+        var row = results[d.id] ? JPDDecks.summarize(d, results[d.id], progress, limits(d.id), deckFilter(d.id), now, SRS)
                                 : { status: 'loading', text: 'Đang tải…' };
         h += '<div class="anki-deck" data-status="' + esc(row.status) + '">' +
           '<div class="anki-deck-head"><a class="anki-deck-name" href="#/anki/' + esc(d.id) + '">' + esc(d.label) + '</a></div>';
@@ -282,7 +304,9 @@
     });
     root.innerHTML = h;
   }
-  function count(cls, n, label) { return '<span class="anki-count ' + cls + '"><b>' + n + '</b> ' + label + '</span>'; }
+  function count(cls, n, label, isCur) {
+    return '<span class="anki-count ' + cls + (isCur ? ' is-cur' : '') + '" title="' + esc(COUNT_TIP[cls] || '') + '"><b>' + n + '</b> ' + label + '</span>';
+  }
   function filterActive(d) { var f = deckFilter(d.id); return (f.lessons && f.lessons.length) || (f.kata && d.kind === 'kotoba'); }
 
   /* ------------------------------------------------------------ trang deck */
@@ -298,7 +322,7 @@
     var f = deckFilter(decl.id), book = decl.filters && decl.filters.lessons &&
       JPD.books.filter(function (b) { return b.id === decl.filters.lessons; })[0];
     var cards = deckCards(decl);
-    var q = SRS.buildQueue(cards, progress, limits(), decl.id, Date.now());
+    var q = SRS.buildQueue(cards, progress, limits(decl.id), decl.id, Date.now());
     h += '<div class="anki-panel"><div class="anki-counts">' +
       count('anki-n-new', q.counts.fresh, 'mới') + count('anki-n-learn', q.counts.learn, 'đang học') +
       count('anki-n-due', q.counts.review, 'đến hạn') + '</div>' +
@@ -306,6 +330,7 @@
       '<div class="toolbar"><button class="btn primary" id="ankiStart">Bắt đầu ôn</button>' +
       '<a class="btn" href="#/anki/' + esc(decl.id) + '/list">Xem danh sách</a></div></div>';
 
+    h += deckSettingsPanel(decl);
     h += '<div class="anki-panel"><h2>Bộ lọc</h2>';
     if (book) {
       h += '<div class="anki-label">Bài (không chọn = tất cả)</div><div class="anki-chips">' +
@@ -343,6 +368,7 @@
       warnOpen[decl.id] = open;
     });
 
+    bindDeckSettings(root, decl);
     root.querySelector('#ankiStart').addEventListener('click', function () { go('#/anki/' + decl.id + '/study'); });
     on(root, '[data-lesson]', 'click', function (b) {
       var id = b.getAttribute('data-lesson'), cur = (f.lessons || []).slice(), i = cur.indexOf(id);
@@ -357,6 +383,48 @@
     var ua = root.querySelector('#ankiUnsuspAll');
     if (ua) ua.addEventListener('click', function () { susp.forEach(function (c) { SRS.unsuspend(progress, c.id); }); saveProgress(); renderDeck(root, decl); });
   }
+  /* ------------------------------------------ cài đặt riêng từng deck */
+  /* settings.decks[id] = {deckNew?, deckRev?, order?}; thiếu trường nào thì theo cài đặt chung. */
+  function deckSettingsPanel(decl) {
+    var o = (settings.decks && settings.decks[decl.id]) || {}, g = limits();
+    function num2(k, label, glob) {
+      return '<label class="anki-field"><span>' + esc(label) + '</span><input type="number" min="0" max="9999" step="1" id="dset-' + k +
+        '" value="' + (o[k] != null ? esc(o[k]) : '') + '" placeholder="Chung: ' + glob + '"></label>';
+    }
+    var opts = '<option value="">Theo cài đặt chung (' + esc(ORDER_LABEL[SRS.normOrder(settings.order, 'mix')]) + ')</option>' +
+      SRS.ORDERS.map(function (k) {
+        return '<option value="' + k + '"' + (o.order === k ? ' selected' : '') + '>' + esc(ORDER_LABEL[k]) + '</option>';
+      }).join('');
+    return '<div class="anki-panel"><h2>Cài đặt deck này</h2><div class="anki-form">' +
+      num2('deckNew', 'Thẻ mới mỗi ngày', g.deckNew) + num2('deckRev', 'Thẻ ôn mỗi ngày', g.deckRev) +
+      '<label class="anki-field"><span>Thứ tự thẻ mới và thẻ ôn</span><select id="dset-order">' + opts + '</select></label>' +
+      '</div><div class="toolbar"><button class="btn primary" id="ankiSaveDeckSet">Lưu</button>' +
+      '<button class="btn" id="ankiResetDeckSet">Dùng cài đặt chung</button>' +
+      '<span class="note" id="ankiDeckSaved" hidden>Đã lưu.</span></div>' +
+      '<p class="note">Để trống = theo cài đặt chung. Giới hạn "tổng thẻ cả ngày" vẫn tính chung cho mọi deck.</p></div>';
+  }
+  function bindDeckSettings(root, decl) {
+    var save = root.querySelector('#ankiSaveDeckSet');
+    if (!save) return;
+    function done() { var n = root.querySelector('#ankiDeckSaved'); if (n) n.hidden = false; }
+    save.addEventListener('click', function () {
+      var o = {};
+      ['deckNew', 'deckRev'].forEach(function (k) {
+        var v = parseInt(root.querySelector('#dset-' + k).value, 10);
+        if (isFinite(v) && v >= 0) o[k] = Math.min(v, 9999);
+      });
+      var od = root.querySelector('#dset-order').value;
+      if (SRS.ORDERS.indexOf(od) >= 0) o.order = od;
+      if (!settings.decks) settings.decks = {};
+      if (Object.keys(o).length) settings.decks[decl.id] = o; else delete settings.decks[decl.id];
+      if (saveSettings()) { renderDeck(root, decl); done(); }
+    });
+    root.querySelector('#ankiResetDeckSet').addEventListener('click', function () {
+      if (settings.decks) delete settings.decks[decl.id];
+      if (saveSettings()) { renderDeck(root, decl); done(); }
+    });
+  }
+
   /* ------------------------------------------- danh sách thẻ (Lần 4, B5) */
   /* #/anki/<deck>/list: chỉ xem. Tìm (chữ, cách đọc, nghĩa, Hán Việt), lọc
      trạng thái và loại thẻ, bấm dòng để xem đủ hai mặt; vẽ theo đợt LIST_STEP dòng. */
@@ -624,27 +692,27 @@
     if (!undo || undoDeck !== decl.id) { undo = SRS.makeUndo(20); undoDeck = decl.id; }
     var cards = deckCards(decl), byId = {};
     cards.forEach(function (c) { byId[c.id] = c; });
-    var cur = null, shown = false, forced = null;
+    var cur = null, shown = false, forced = null, sinceNew = 0;
 
     function next() {
       var now = Date.now();
-      var q = SRS.buildQueue(cards, progress, limits(), decl.id, now);
+      var q = SRS.buildQueue(cards, progress, limits(decl.id), decl.id, now);
       cur = null;
       if (forced && byId[forced] && !(progress.susp && progress.susp[forced])) cur = byId[forced];
       forced = null;
-      if (!cur) cur = SRS.nextCard(q);
+      if (!cur) cur = SRS.nextCard(q, { order: orderFor(decl.id), sinceNew: sinceNew });
       shown = false;
       if (!cur) { finished(q); return; }
       draw(q);
     }
 
     function draw(q) {
-      var face = JPDDecks.buildFace(cur), now = Date.now();
+      var face = JPDDecks.buildFace(cur), now = Date.now(), kind = SRS.kindOf(progress.cards[cur.id]);
       var pv = SRS.preview(progress.cards[cur.id] || null, now);
       root.innerHTML = '<div class="anki-study" id="ankiStudy">' + warnHtml() +
         '<div class="anki-top"><a href="#/anki/' + esc(decl.id) + '">' + esc(decl.label) + '</a>' +
-          '<span class="anki-counts">' + count('anki-n-new', q.counts.fresh, 'mới') +
-          count('anki-n-learn', q.counts.learn, 'đang học') + count('anki-n-due', q.counts.review, 'ôn') + '</span></div>' +
+          '<span class="anki-counts">' + count('anki-n-new', q.counts.fresh, 'mới', kind === 'new') +
+          count('anki-n-learn', q.counts.learn, 'đang học', kind === 'learn') + count('anki-n-due', q.counts.review, 'ôn', kind === 'review') + '</span></div>' +
         '<div class="anki-card">' +
           '<div class="anki-dir">' + dirLabel(cur) + (lessonText(cur) ? ' · ' + esc(lessonText(cur)) : '') + '</div>' +
           '<div class="anki-front anki-face">' + renderFace(face, 'front') + '</div>' +
@@ -679,8 +747,10 @@
     }
     function rate(r) {
       if (!cur || !shown) return;
-      undo.push(progress, [cur.id], { kind: 'answer' });
+      undo.push(progress, [cur.id], { kind: 'answer', sinceNew: sinceNew });
+      var prev = progress.cards[cur.id] || null;
       SRS.record(progress, decl.id, cur.id, r, Date.now());
+      sinceNew = SRS.nextSinceNew(sinceNew, prev);
       saveProgress();
       next();
     }
@@ -695,6 +765,7 @@
       var snap = undo.undo(progress);
       if (!snap) return;
       saveProgress();
+      if (snap.info && typeof snap.info.sinceNew === 'number') sinceNew = snap.info.sinceNew;
       forced = snap.ids[0];
       next();
     }
@@ -751,9 +822,12 @@
       '<div class="anki-panel"><h2>Giới hạn mỗi ngày</h2><div class="anki-form">' +
         field('deckNew', 'Thẻ mới mỗi deck') + field('deckRev', 'Thẻ ôn mỗi deck') +
         field('totalNew', 'Tổng thẻ mới cả ngày') + field('totalRev', 'Tổng thẻ ôn cả ngày') +
+        '<label class="anki-field"><span>Thứ tự thẻ mới và thẻ ôn</span><select id="set-order">' +
+          SRS.ORDERS.map(function (k) { return '<option value="' + k + '"' + (settings.order === k ? ' selected' : '') + '>' + esc(ORDER_LABEL[k]) + '</option>'; }).join('') +
+        '</select></label>' +
       '</div><div class="toolbar"><button class="btn primary" id="ankiSaveSet">Lưu</button>' +
         '<span class="note" id="ankiSaved" hidden>Đã lưu.</span></div>' +
-      '<p class="note">Ngày mới bắt đầu lúc 5:00 sáng theo giờ máy.</p></div>' +
+      '<p class="note">Ngày mới bắt đầu lúc 5:00 sáng theo giờ máy. Muốn đặt riêng cho một deck: mở deck đó (mục "Cài đặt deck này").</p></div>' +
       '<div class="anki-panel"><h2>Bộ nhớ</h2><p id="ankiUsage">Dung lượng đã dùng: ' + used.toLocaleString('vi-VN') +
         ' / ' + QUOTA.toLocaleString('vi-VN') + ' ký tự (' + (Math.round(used / QUOTA * 1000) / 10).toLocaleString('vi-VN') + '%)</p></div>' +
       '<div class="anki-panel"><h2>Sao lưu</h2>' +
@@ -771,6 +845,7 @@
       ['deckNew', 'deckRev', 'totalNew', 'totalRev'].forEach(function (k) {
         settings[k] = num(root.querySelector('#set-' + k).value, DEFAULTS[k]);
       });
+      settings.order = SRS.normOrder(root.querySelector('#set-order').value, 'mix');
       if (saveSettings()) root.querySelector('#ankiSaved').hidden = false;
     });
     root.querySelector('#ankiExport').addEventListener('click', exportFile);
@@ -843,7 +918,7 @@
       var next = SRS.applyBackup({ progress: progress, settings: settings, filters: filters }, pendingImport.data, mode);
       var old = { p: progress, s: settings, f: filters }, oldMy = mydecks.decks;
       progress = next.progress; if (!progress.cards) progress.cards = {};
-      settings = merge(DEFAULTS, next.settings || {});
+      settings = normSettings(merge(DEFAULTS, next.settings || {}));
       filters = next.filters && next.filters.decks ? next.filters : { v: 1, decks: {} };
       var myErr = (pendingImport.mydecks || []).length ? saveMy(newMy) : '';
       if (myErr || !(saveProgress() && saveSettings() && saveFilters())) {
