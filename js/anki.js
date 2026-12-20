@@ -202,8 +202,8 @@
         return '<div class="anki-hvmean">' + (f.hv ? '<span class="hanviet">' + esc(f.hv) + '</span>' + (f.meaning ? ' — ' : '') : '') +
                esc(f.meaning) + '</div>';
       case 'onkunLine':
-        return '<div class="anki-onkun jp">' + [f.on ? 'On: ' + esc(f.on) : '', f.kun ? 'Kun: ' + esc(f.kun) : '']
-                 .filter(Boolean).join(' / ') + '</div>';
+        return '<div class="anki-onkun jp">' + [f.on ? 'On: ' + esc(f.on) : '', f.kun ? 'Kun: ' + esc(f.kun) : '',
+                 !f.on && !f.kun && f.raw ? 'Đọc (chưa tách): ' + esc(f.raw) : ''].filter(Boolean).join(' / ') + '</div>';
       case 'compsLine':                  // Prompt 4 (E): mỗi từ ghép một dòng
         return '<ul class="anki-comps jp">' + f.comps.map(function (c) {
           return '<li>' + esc(c.w) + (c.k ? '(' + esc(c.k) + ')' : '') + '</li>';
@@ -437,7 +437,7 @@
         case 'kanji': case 'word': return f.word;
         case 'reading': return f.reading;
         case 'jp': return f.hasKanji ? f.reading + ' ' + f.word : (f.reading || f.word);
-        case 'onkunLine': return [f.on ? 'On: ' + f.on : '', f.kun ? 'Kun: ' + f.kun : ''].filter(Boolean).join(' / ');
+        case 'onkunLine': return [f.on ? 'On: ' + f.on : '', f.kun ? 'Kun: ' + f.kun : '', !f.on && !f.kun && f.raw ? 'Đọc (chưa tách): ' + f.raw : ''].filter(Boolean).join(' / ');
         case 'hvMean': return [f.hv, f.meaning].filter(Boolean).join(' — ');
         case 'vi': return [f.hv, f.meaning].filter(Boolean).join(' — ');
         case 'mean': return f.meaning;

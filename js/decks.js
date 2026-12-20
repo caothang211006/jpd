@@ -169,7 +169,7 @@
     var a = g[0].it, sp = g[0].sp, n;
     var lessons = uniq(g.map(function (x) { return x.it.lesson; }));
     if (a.type === 'H') {
-      n = { key: key, type: 'H', w: a.c, on: a.on || '', kun: a.kun || '',
+      n = { key: key, type: 'H', w: a.c, on: a.on || '', kun: a.kun || '', raw: a.raw || '',
             hv: a.hv || '', m: over.m !== undefined && over.m !== null ? over.m : (a.m || ''), lessons: lessons,
             comps: mergeComps(g),
             line: a.line, note: a.note || '' };
@@ -349,10 +349,10 @@
     if (c.type === 'H') {
       // Lần 4: thẻ A (k2m) chữ → "On / Kun" + "HÁN VIỆT — nghĩa"; thẻ B (m2k) ngược lại.
       // Không hiện từ ghép (từ ghép là thẻ riêng). Dòng trống thì bỏ, không để "—" lẻ.
-      f.on = c.on || ''; f.kun = c.kun || '';
+      f.on = c.on || ''; f.kun = c.kun || ''; f.raw = c.raw || '';
       f.comps = (c.comps || []).slice(0, MAX_COMPOUNDS);   // giữ cho nơi khác dùng, không vẽ
       var info = [];
-      opt(info, 'onkunLine', f.on || f.kun); opt(info, 'hvMean', f.hv || f.meaning);
+      opt(info, 'onkunLine', f.on || f.kun || f.raw); opt(info, 'hvMean', f.hv || f.meaning);
       if (c.dir === 'm2k') { f.front = info; f.back = ['kanji']; }
       else { f.front = ['kanji']; f.back = info; }
     } else if (c.type === 'C') {
@@ -417,8 +417,12 @@
       if (!c) { warn(line, 'thiếu char, bỏ qua dòng'); skipped++; return; }
       if (Array.from(c).length !== 1) warn(line, 'char "' + c + '" không phải đúng 1 chữ');
       if (!r.meaning && !decl.meaningOptional) warn(line, 'thiếu meaning');
-      items.push({ type: 'H', c: c, on: r.on || '', kun: r.kun || '', hv: r.hanviet || '', m: r.meaning || '',
-                   note: r.note || '', lesson: decl.id, line: line, comps: [] });
+      // Cột on/kun trống mà ghi chú là "Cách đọc trong DOCX (chưa tách On/Kun): …" (Somatome): đưa cách đọc
+      // ra dòng On/Kun (hiện "Đọc (chưa tách): …"), bỏ ghi chú dài. Khi đã điền on/kun thì không dùng.
+      var raw = '', note = r.note || '', mr = !r.on && !r.kun && /^Cách đọc trong DOCX \(chưa tách On\/Kun\):\s*(.*)$/.exec(note);
+      if (mr) { raw = mr[1].trim(); note = ''; }
+      items.push({ type: 'H', c: c, on: r.on || '', kun: r.kun || '', raw: raw, hv: r.hanviet || '', m: r.meaning || '',
+                   note: note, lesson: decl.id, line: line, comps: [] });
       var hItem = items[items.length - 1];
       String(r.compounds || '').split('//').forEach(function (one) {
         one = one.trim();
@@ -618,7 +622,7 @@
     return foldText(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
   }
   function cardSearchText(card) {
-    var t = [card.w, card.c, card.k, card.on, card.kun, card.m, card.hv].filter(Boolean).join(' ');
+    var t = [card.w, card.c, card.k, card.on, card.kun, card.raw, card.m, card.hv].filter(Boolean).join(' ');
     return { raw: foldText(t), plain: foldNoMark(t) };
   }
   /* opts: {q, status: all|new|learn|review|due|susp, kind: all|A|B|C|jp2vi|vi2jp}. Chỉ đọc tiến độ. */
