@@ -452,6 +452,13 @@
   function buildExtras(decl, list, senses) {
     var type = decl.kind === 'kanji' ? 'C' : 'V';
     var items = list.map(function (x, i) {
+      // deck kanji, nhập đúng 1 chữ → thẻ kanji A/B; katakana = On, còn lại = Kun
+      if (decl.kind === 'kanji' && Array.from(x.w).length === 1) {
+        var parts = (x.k || '').split(/[、,・\/\s]+/).filter(Boolean), kata = /^[ァ-ヶー.\-]+$/;
+        var on = parts.filter(function (p) { return kata.test(p); });
+        var kun = parts.filter(function (p) { return !kata.test(p); });
+        return { type: 'H', c: x.w, on: on.join('、'), kun: kun.join('、'), hv: x.hv || '', m: x.m || '', lesson: decl.id, line: i + 1 };
+      }
       return { type: type, w: x.w, k: x.k || '', m: x.m || '', hv: x.hv || '', vt: x.vt || '',
                note: type === 'V' ? 'Từ thêm' : '', tag: type === 'C' ? 'từ thêm' : '', lesson: decl.id, line: i + 1 };
     });

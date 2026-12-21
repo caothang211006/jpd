@@ -630,6 +630,7 @@ ruby { ruby-position: over; }
 .anki-g4 .anki-gname { color: var(--ok); }
 .anki-keys { text-align: center; font-size: 12px; color: var(--ink-faint); }
 .anki-done { text-align: center; padding: 20px 0; }
+.anki-done a.btn { text-decoration: none; }
 .anki-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
 .anki-field { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--ink-soft); }
 .anki-field input, .anki-field select { padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; }

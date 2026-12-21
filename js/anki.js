@@ -380,12 +380,13 @@
       return '<label class="anki-field"><span>' + label + '</span><input type="text" id="' + id + '" autocomplete="off"' + (cls ? ' class="' + cls + '"' : '') + '></label>';
     }
     return '<div class="anki-panel"><h2>Thêm từ vào deck này</h2><div class="anki-form">' +
-      field('xw', 'Từ (kanji nếu có)', 'jp') + field('xk', 'Cách đọc', 'jp') + field('xm', 'Nghĩa tiếng Việt') + field('xhv', 'Âm Hán Việt (nếu có)') +
+      field('xw', kanji ? 'Kanji' : 'Kanji của kotoba (nếu có)', 'jp') + field('xk', kanji ? 'Cách đọc' : 'Kotoba (kana)', 'jp') +
+      field('xm', 'Nghĩa tiếng Việt') + field('xhv', 'Âm Hán Việt (nếu có)') +
       (kanji ? '' : '<label class="anki-field"><span>Nhóm động từ</span><select id="xvt"><option value="">Không phải động từ</option>' +
         '<option value="I">I</option><option value="II">II</option><option value="III">III</option></select></label>') +
       '</div><div class="toolbar"><button class="btn primary" id="ankiXAdd">Thêm</button>' +
       '<span class="note" id="ankiXMsg" role="status">' + esc(msg) + '</span></div>' +
-      '<p class="note">' + (kanji ? 'Thêm thành thẻ từ ghép (Nhật → Việt)' : 'Thêm thành 2 thẻ (Nhật → Việt, Việt → Nhật)') +
+      '<p class="note">' + (kanji ? 'Một chữ đơn: thêm 2 thẻ (chữ → nghĩa, nghĩa → chữ); cách đọc viết On bằng katakana, Kun bằng hiragana, ngăn bằng 、. Từ ghép: thêm 1 thẻ (Nhật → Việt)' : 'Thêm thành 2 thẻ (Nhật → Việt, Việt → Nhật)') +
       ', hiện ở đầu hàng thẻ mới. Lưu trong trình duyệt này và có trong file sao lưu.</p>' +
       (list.length ? '<div class="anki-label">Từ đã thêm (' + list.length + ')</div><div class="anki-susp">' + list.map(function (x, i) {
         return '<div class="anki-susp-row"><span class="jp">' + esc(x.w) + (x.k ? '（' + esc(x.k) + '）' : '') + '</span>' +
@@ -398,12 +399,17 @@
     function val(id) { var el = root.querySelector('#' + id); return el ? el.value : ''; }
     function say(t) { var el = root.querySelector('#ankiXMsg'); if (el) el.textContent = t; }
     function add() {
-      var x = cleanExtra({ w: val('xw'), k: val('xk'), m: val('xm'), hv: val('xhv'), vt: val('xvt') });
-      if (!x) { say(val('xw').trim() ? 'Chưa nhập nghĩa.' : 'Chưa nhập từ.'); return; }
-      if (KANJI_RE.test(x.w) && !x.k) { say('Từ có kanji cần có cách đọc.'); return; }
+      var kanji = decl.kind === 'kanji', w = val('xw').trim(), k = val('xk').trim();
+      if (kanji && !KANJI_RE.test(w)) { say('Ô Kanji phải có chữ kanji.'); return; }
+      if (KANJI_RE.test(w) && !k) { say('Từ có kanji cần có cách đọc.'); return; }
+      if (KANJI_RE.test(k)) { say(kanji ? 'Ô Cách đọc chỉ nhập kana.' : 'Ô Kotoba chỉ nhập kana, kanji nhập ở ô Kanji.'); return; }
+      if (!w && !k) { say('Chưa nhập kotoba.'); return; }
+      // từ thuần kana: cách đọc chính là từ
+      var x = cleanExtra({ w: w || k, k: w ? k : '', m: val('xm'), hv: val('xhv'), vt: val('xvt') });
+      if (!x) { say('Chưa nhập nghĩa.'); return; }
       var list = extras.decks[decl.id] || (extras.decks[decl.id] = []);
       if (list.length >= EXTRA_MAX) { say('Đã đủ ' + EXTRA_MAX + ' từ thêm cho deck này.'); return; }
-      if (list.some(function (y) { return extraKey(y) === extraKey(x); })) { say('Từ này đã thêm rồi.'); return; }
+      if (list.some(function (y) { return extraKey(y) === extraKey(x) || (kanji && Array.from(x.w).length === 1 && y.w === x.w); })) { say('Từ này đã thêm rồi.'); return; }
       var cand = JPDDecks.buildExtras(decl, [x], window.ANKI_SENSES || []);
       if (!cand.length) { say('Không tạo được thẻ từ dữ liệu này.'); return; }
       var res = results[decl.id], id0 = cand[0].id;
@@ -855,7 +861,7 @@
         '<div class="toolbar toolbar-center">' +
           '<button class="btn btn-sm" id="ankiUndo"' + (undo.size() ? '' : ' disabled') + '>Hoàn tác</button>' +
           '<button class="btn btn-sm" id="ankiSusp">Bỏ thẻ</button></div>' +
-        '<p class="anki-keys">Space/Enter: hiện đáp án · 1–4: chấm điểm · Z: hoàn tác · B: bỏ thẻ</p>' +
+        '<p class="anki-keys">Space/Enter: hiện đáp án · 1–4: chấm điểm<br>Z: hoàn tác · B: bỏ thẻ</p>' +
       '</div>';
       root.querySelector('#ankiShow').addEventListener('click', reveal);
       on(root, '[data-grade]', 'click', function (b) { rate(+b.getAttribute('data-grade')); });
@@ -902,7 +908,7 @@
     function finished(q) {
       var later = q.nextLearnDue;
       root.innerHTML = '<div class="anki-study" id="ankiStudy">' + warnHtml() +
-        '<div class="anki-done"><h1>Xong phần hôm nay</h1>' +
+        '<div class="anki-done"><h1>' + (!cards.length ? 'Không có thẻ nào theo bộ lọc' : later ? 'Tạm xong, còn thẻ đang học' : 'Bạn đã hoàn thành hôm nay') + '</h1>' +
         '<p class="sub">' + esc(decl.label) + ' · ' + cards.length + ' thẻ theo bộ lọc.</p>' +
         (later ? '<p>Còn ' + q.laterLearn.length + ' thẻ đang học, đến hạn sau ' + esc(SRS.formatInterval(later - Date.now())) + '.</p>' : '') +
         (q.counts.reviewDue > q.counts.review || q.counts.freshAll > q.counts.fresh
@@ -914,8 +920,11 @@
         '</div>' +
         '<div class="toolbar toolbar-center">' +
           (later ? '<button class="btn primary" id="ankiAgain">Kiểm tra lại</button>' : '') +
-          '<button class="btn" id="ankiUndo"' + (undo.size() ? '' : ' disabled') + '>Hoàn tác</button>' +
-          '<a class="btn" href="#/anki">Tất cả deck</a></div></div></div>';
+          '<a class="btn' + (later ? '' : ' primary') + '" href="#/anki/' + esc(decl.id) + '">Xem tiến độ</a>' +
+          '<a class="btn" href="#/anki/' + esc(decl.id) + '/list">Xem danh sách</a>' +
+          '<a class="btn" href="#/anki">Tất cả deck</a></div>' +
+        '<div class="toolbar toolbar-center">' +
+          '<button class="btn btn-sm" id="ankiUndo"' + (undo.size() ? '' : ' disabled') + '>Hoàn tác</button></div></div></div>';
       function more(id, kind, n) {
         var b = root.querySelector(id);
         if (b) b.addEventListener('click', function () { SRS.extend(progress, kind, n, Date.now()); saveProgress(); next(); });
@@ -934,6 +943,8 @@
       var tag = e.target && e.target.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       var k = e.key;
+      // đè giữ phím: bỏ các lần lặp để không chấm/bỏ liền nhiều thẻ
+      if (e.repeat && /^([ 1-4zZbB]|Enter)$/.test(k)) { e.preventDefault(); return; }
       if (k === ' ' || k === 'Enter') { if (cur && !shown) { e.preventDefault(); reveal(); } else if (cur) e.preventDefault(); return; }
       if (/^[1-4]$/.test(k)) { if (shown) { e.preventDefault(); rate(+k); } return; }
       if (k === 'z' || k === 'Z') { e.preventDefault(); doUndo(); return; }
