@@ -380,8 +380,9 @@
       return '<label class="anki-field"><span>' + label + '</span><input type="text" id="' + id + '" autocomplete="off"' + (cls ? ' class="' + cls + '"' : '') + '></label>';
     }
     return '<div class="anki-panel"><h2>Thêm từ vào deck này</h2><div class="anki-form">' +
-      field('xw', kanji ? 'Kanji' : 'Kanji của kotoba (nếu có)', 'jp') + field('xk', kanji ? 'Cách đọc' : 'Kotoba (kana)', 'jp') +
-      field('xm', 'Nghĩa tiếng Việt') + field('xhv', 'Âm Hán Việt (nếu có)') +
+      (kanji ? field('xw', 'Kanji', 'jp') + field('xk', 'Cách đọc', 'jp') + field('xm', 'Nghĩa tiếng Việt')
+             : field('xk', 'Kotoba (kana)', 'jp') + field('xm', 'Nghĩa tiếng Việt') + field('xw', 'Kanji của kotoba (nếu có)', 'jp')) +
+      field('xhv', 'Âm Hán Việt (nếu có)') +
       (kanji ? '' : '<label class="anki-field"><span>Nhóm động từ</span><select id="xvt"><option value="">Không phải động từ</option>' +
         '<option value="I">I</option><option value="II">II</option><option value="III">III</option></select></label>') +
       '</div><div class="toolbar"><button class="btn primary" id="ankiXAdd">Thêm</button>' +
@@ -424,7 +425,7 @@
       applyExtras(decl.id);
       xMsg = 'Đã thêm ' + x.w + (other ? '. Từ này cũng có ở ' + other + ', tiến độ dùng chung.' : '.');
       renderDeck(root, decl);
-      var f = root.querySelector('#xw'); if (f) f.focus();
+      var f = root.querySelector(kanji ? '#xw' : '#xk'); if (f) f.focus();
     }
     btn.addEventListener('click', add);
     each(root, '.anki-panel input[type="text"]', function (el) {
@@ -912,7 +913,7 @@
         '<p class="sub">' + esc(decl.label) + ' · ' + cards.length + ' thẻ theo bộ lọc.</p>' +
         (later ? '<p>Còn ' + q.laterLearn.length + ' thẻ đang học, đến hạn sau ' + esc(SRS.formatInterval(later - Date.now())) + '.</p>' : '') +
         (q.counts.reviewDue > q.counts.review || q.counts.freshAll > q.counts.fresh
-          ? '<p class="note">Đã đạt giới hạn mỗi ngày (chỉnh ở Cài đặt, nhớ chỉnh cả "mỗi deck" lẫn "cả ngày"), hoặc bấm Học thêm bên dưới.</p>' : '') +
+          ? '<p class="note">Đã đạt giới hạn mỗi ngày (chỉnh ở Cài đặt, nhớ chỉnh cả "mỗi deck" lẫn "cả ngày"),<br>hoặc bấm Học thêm bên dưới.</p>' : '') +
         (q.counts.buried ? '<p class="note">' + q.counts.buried + ' thẻ bị hoãn đến mai vì thẻ "anh em" (cùng từ, chiều ngược lại) đã học hôm nay.</p>' : '') +
         '<div class="toolbar toolbar-center">' +
           (q.counts.freshAll > q.counts.fresh ? '<button class="btn" id="ankiMoreNew">Học thêm 10 thẻ mới</button>' : '') +
@@ -923,8 +924,8 @@
           '<a class="btn' + (later ? '' : ' primary') + '" href="#/anki/' + esc(decl.id) + '">Xem tiến độ</a>' +
           '<a class="btn" href="#/anki/' + esc(decl.id) + '/list">Xem danh sách</a>' +
           '<a class="btn" href="#/anki">Tất cả deck</a></div>' +
-        '<div class="toolbar toolbar-center">' +
-          '<button class="btn btn-sm" id="ankiUndo"' + (undo.size() ? '' : ' disabled') + '>Hoàn tác</button></div></div></div>';
+        // chỉ hiện khi còn thao tác để hoàn tác
+        (undo.size() ? '<div class="toolbar toolbar-center"><button class="btn btn-sm" id="ankiUndo">Hoàn tác</button></div>' : '') + '</div></div>';
       function more(id, kind, n) {
         var b = root.querySelector(id);
         if (b) b.addEventListener('click', function () { SRS.extend(progress, kind, n, Date.now()); saveProgress(); next(); });
@@ -933,7 +934,8 @@
       more('#ankiMoreRev', 'review', 50);
       var again = root.querySelector('#ankiAgain');
       if (again) again.addEventListener('click', next);
-      root.querySelector('#ankiUndo').addEventListener('click', doUndo);
+      var back = root.querySelector('#ankiUndo');
+      if (back) back.addEventListener('click', doUndo);
     }
 
     // Bàn phím: một listener; tự gỡ khi màn ôn không còn trong trang.
