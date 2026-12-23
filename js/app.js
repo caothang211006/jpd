@@ -68,6 +68,11 @@
     var el = e.target.closest ? e.target.closest('[data-nav]') : null;
     if (!el) return;
     var nav = el.getAttribute('data-nav');
+    if (el.tagName === 'A') {
+      // logo và tab là link: Ctrl/Shift/⌘ + bấm, chuột giữa để trình duyệt tự mở tab mới
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+    }
     if (nav === 'home') { go('#/'); return; }
     if (nav === 'study') {
       // Phiên gộp giữ URL ở #/study; đặt lại cùng hash không bắn hashchange.
@@ -86,7 +91,10 @@
   /* Topbar luôn hiện; tab của trang hiện tại sáng (aria-current). */
   function setActiveTab(active) {
     tabs.hidden = false;
-    Array.prototype.forEach.call(tabs.querySelectorAll('button'), function (b) {
+    Array.prototype.forEach.call(tabs.querySelectorAll('a'), function (b) {
+      var nav = b.getAttribute('data-nav');
+      b.setAttribute('href', nav === 'anki' ? '#/anki'
+        : current.lessonId ? '#/l/' + current.lessonId + '/' + nav : '#/all/' + nav);
       b.setAttribute('aria-current', b.getAttribute('data-nav') === active ? 'true' : 'false');
     });
   }

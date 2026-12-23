@@ -25,6 +25,7 @@
     EASY_BONUS: 1.3,
     MAX_INTERVAL: 3650,        // ngày
     LEARN_AHEAD: 20,           // phút
+    SIB_GAP: 2,                // ngày: học thẻ ngày N thì anh em sớm nhất là ngày N + 2
     DAY_START_HOUR: 5,         // ngày mới bắt đầu lúc 5:00 sáng giờ máy
     SOLID_IV: 21,              // thẻ ôn có khoảng ôn >= 21 ngày được tính là "Vững"
     HISTORY: 10
@@ -162,14 +163,18 @@
     var days = progress.days && progress.days.d === today ? progress.days : { n: 0, rv: 0, decks: {} };
     var dc = days.decks[deckId] || { n: 0, rv: 0 };
 
-    // anh em đã trả lời hôm nay (theo khóa anh em sib)
-    var sibToday = {};
+    // anh em vừa trả lời trong SIB_GAP ngày, hoặc đang học dở (nhóm theo grp, không có thì sib)
+    var recent = {};
     cards.forEach(function (c) {
       var p = pc[c.id];
-      if (p && p.t && dayIndex(p.t) === today) (sibToday[c.sib] = sibToday[c.sib] || {})[c.id] = 1;
+      if (!p) return;
+      if ((p.t && today - dayIndex(p.t) < C.SIB_GAP) || (isLearning(p) && !susp[c.id])) {
+        var g = c.grp || c.sib;
+        (recent[g] = recent[g] || {})[c.id] = 1;
+      }
     });
     function buried(c) {
-      var m = sibToday[c.sib];
+      var m = recent[c.grp || c.sib];
       if (!m) return false;
       for (var id in m) if (id !== c.id) return true;
       return false;

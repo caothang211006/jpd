@@ -195,6 +195,7 @@
     var c = {};
     for (var k in n) c[k] = n[k];
     c.id = n.key + '|' + dir; c.sib = n.key; c.dir = dir;
+    c.grp = normKey(n.w);   // cùng mặt chữ (chữ đơn 誰 và từ 誰) là anh em khi xếp lịch
     return c;
   }
   function firstOf(a, fn) { for (var i = 0; i < a.length; i++) { var v = fn(a[i]); if (v) return v; } return null; }
@@ -467,6 +468,37 @@
     return cards;
   }
 
+  /* Bảng dán vào ô "Thêm nhiều từ": mỗi dòng một từ, cột ngăn bằng Tab (chép từ bảng
+     đã hiển thị) hoặc | (bảng Markdown). Có dòng tiêu đề thì đọc theo tên cột, không thì
+     theo thứ tự các ô nhập. → [{line, w, k, m, hv, vt, ex, exVi}] (w/k như ô Kanji/Cách đọc). */
+  var PASTE_COLS = { kotoba: ['k', 'm', 'w', 'hv', 'vt', 'ex', 'exVi'], kanji: ['w', 'k', 'm', 'hv'] };
+  var PASTE_HEAD = [['exVi', /dịch/], ['ex', /ví dụ/], ['hv', /hán/], ['vt', /nhóm/], ['m', /nghĩa/],
+                    ['k', /kotoba \(kana\)|kana|cách đọc/], ['w', /kanji/], ['k', /kotoba|^từ/]];
+  function parseTable(text, kind) {
+    var rows = [], cols = null, first = true;
+    String(text || '').split(/\r?\n/).forEach(function (raw, i) {
+      if (!raw.trim()) return;
+      var cells;
+      if (raw.indexOf('\t') >= 0) cells = raw.split('\t');
+      else cells = raw.trim().replace(/^\|/, '').replace(/\|$/, '').split('|');
+      cells = cells.map(function (c) { c = c.trim(); return /^[-—–]$/.test(c) ? '' : c; });
+      if (cells.every(function (c) { return /^:?-*:?$/.test(c); })) return;   // dòng |---|---|
+      if (first) {
+        first = false;
+        var head = cells.map(function (c) {
+          var t = c.normalize('NFC').toLowerCase();
+          for (var j = 0; j < PASTE_HEAD.length; j++) if (PASTE_HEAD[j][1].test(t)) return PASTE_HEAD[j][0];
+          return '';
+        });
+        if (head.indexOf('m') >= 0 && (head.indexOf('k') >= 0 || head.indexOf('w') >= 0)) { cols = head; return; }
+      }
+      var o = { line: i + 1, w: '', k: '', m: '', hv: '', vt: '', ex: '', exVi: '' };
+      (cols || PASTE_COLS[kind]).forEach(function (name, j) { if (name && cells[j]) o[name] = cells[j]; });
+      rows.push(o);
+    });
+    return rows;
+  }
+
   var JLPT_LEVELS = ['n5', 'n4', 'n3', 'n2', 'n1'];
   /* Chỉ những file này được tải (tên ghép từ hằng số, không lấy từ URL/người dùng). */
   var CSV_FILES = [];
@@ -669,7 +701,7 @@
     normKey: normKey, splitExample: splitExample, buildCards: buildCards, itemsFromLessons: itemsFromLessons,
     bookSource: bookSource, register: register, get: get, list: function () { return registry.slice(); },
     load: load, statusText: statusText, filterCards: filterCards, summarize: summarize, buildFace: buildFace, splitHanViet: splitHanViet, MAX_COMPOUNDS: MAX_COMPOUNDS, splitKanjiMeaning: splitKanjiMeaning,
-    buildFromRows: buildFromRows, buildExtras: buildExtras, csvSource: csvSource, CSV_COLS: CSV_COLS, CSV_FILES: CSV_FILES,
+    buildFromRows: buildFromRows, buildExtras: buildExtras, parseTable: parseTable, csvSource: csvSource, CSV_COLS: CSV_COLS, CSV_FILES: CSV_FILES,
     cardStatus: cardStatus, cardKind: cardKind, listFilter: listFilter,
     unregister: unregister, my: { GROUP: MY_GROUP, NAME_MAX: MY_NAME_MAX, LIMIT_DECK: MY_LIMIT_DECK, LIMIT_TOTAL: MY_LIMIT_TOTAL,
       utf8Size: utf8Size, parse: parseMyCsv, decl: myDecl, newId: newMyId, validate: validateMyDecks,

@@ -146,22 +146,36 @@ t('… nhưng thẻ mới khác được ưu tiên trước học sớm', S.next
 t('… hết thẻ khác thì học sớm', S.nextCard(S.buildQueue(pair.slice(0, 2), pb, LIM, 'd', T0 + MIN)).id === pair[0].id);
 t('… đến hạn thật thì đứng đầu', S.nextCard(S.buildQueue(pair, pb, LIM, 'd', T0 + 10 * MIN)).id === pair[0].id);
 t('chiều kia bị chôn hôm nay', q.fresh.map(function (x) { return x.id; }).join() === 'V|b|b|jp2vi' && q.counts.buried === 1, q.counts);
-var tomorrow = T0 + DAY;
-q = S.buildQueue(pair, pb, LIM, 'd', tomorrow);
-t('hôm sau chiều kia lại là thẻ mới', q.fresh.some(function (x) { return x.id === 'V|a|a|vi2jp'; }));
+S.record(pb, 'd', pair[0].id, S.GOOD, T0 + 10 * MIN);        // tốt nghiệp ngay hôm nay
+t('hôm sau chiều kia vẫn bị hoãn', S.buildQueue(pair, pb, LIM, 'd', T0 + DAY).fresh.every(function (x) { return x.id !== 'V|a|a|vi2jp'; }));
+t('cách 2 ngày chiều kia mới là thẻ mới', S.buildQueue(pair, pb, LIM, 'd', T0 + 2 * DAY).fresh.some(function (x) { return x.id === 'V|a|a|vi2jp'; }));
+var dare = D.buildCards({ id: 'x', kind: 'kanji' }, [
+  { type: 'H', c: '誰', m: 'ai', hv: 'THÙY', kun: 'だれ' }, { type: 'C', w: '誰', k: 'だれ', m: 'ai' }], []).cards;
+var pd = { cards: {} };
+S.record(pd, 'd', 'H|誰|m2k', S.EASY, T0);
+var qd = S.buildQueue(dare, pd, LIM, 'd', T0 + DAY);
+t('chữ đơn và từ cùng mặt chữ là anh em', qd.fresh.length === 0 && qd.counts.buried === 2, qd.counts);
 // thẻ ôn: anh em trả lời hôm nay → thẻ ôn đến hạn của chiều kia bị hoãn
 var pr = { cards: { 'V|a|a|jp2vi': { s: 'review', e: 2.5, iv: 3, dd: today, r: 3, t: T0 - 3 * DAY },
                     'V|a|a|vi2jp': { s: 'review', e: 2.5, iv: 3, dd: today, r: 3, t: T0 - 3 * DAY } } };
 S.record(pr, 'd', 'V|a|a|jp2vi', S.GOOD, T0);
 q = S.buildQueue(pair, pr, LIM, 'd', T0 + MIN);
 t('thẻ ôn chiều kia hoãn sang mai', q.review.length === 0 && q.counts.buried === 1, q.counts);
-t('… và mai đến hạn', S.buildQueue(pair, pr, LIM, 'd', T0 + DAY).review.some(function (x) { return x.id === 'V|a|a|vi2jp'; }));
+t('… 2 ngày sau mới đến hạn', S.buildQueue(pair, pr, LIM, 'd', T0 + 2 * DAY).review.some(function (x) { return x.id === 'V|a|a|vi2jp'; }));
 // quên ở chiều này: chiều này vẫn học lại trong ngày
 var pf = { cards: { 'V|a|a|jp2vi': { s: 'review', e: 2.5, iv: 3, dd: today, r: 3, t: T0 - 3 * DAY } } };
 S.record(pf, 'd', 'V|a|a|jp2vi', S.AGAIN, T0);
 q = S.buildQueue(pair, pf, LIM, 'd', T0 + 10 * MIN);
 t('thẻ vừa quên vẫn học lại trong ngày', q.learn.length === 1 && q.learn[0].id === 'V|a|a|jp2vi');
 t('… chiều kia (thẻ mới) bị chôn', q.fresh.every(function (x) { return x.id !== 'V|a|a|vi2jp'; }));
+
+G('dán bảng thêm nhiều từ');
+var tb = D.parseTable('| Kotoba | Nghĩa | Kanji |\n|---|---|---|\n| だれ | ai | 誰 |\n| おかげ | nhờ | - |', 'kotoba');
+t('bảng Markdown có tiêu đề', tb.length === 2 && tb[0].k === 'だれ' && tb[0].w === '誰' && tb[1].w === '', tb);
+var tb2 = D.parseTable('誰\tだれ\tai\tTHÙY', 'kanji');
+t('dòng Tab không tiêu đề', tb2.length === 1 && tb2[0].w === '誰' && tb2[0].k === 'だれ' && tb2[0].hv === 'THÙY', tb2);
+var tb3 = D.parseTable('Kotoba (kana)\tNghĩa\tKanji\tÂm Hán Việt\tNhóm động từ\tVí dụ\tDịch ví dụ\nおかげ\tnhờ\t\t\t\tおかげさまで元気です。\tNhờ trời tôi khỏe.', 'kotoba');
+t('cột ví dụ', tb3[0].ex === 'おかげさまで元気です。' && tb3[0].exVi === 'Nhờ trời tôi khỏe.' && tb3[0].m === 'nhờ', tb3);
 
 G('thứ tự hàng đợi');
 var ord = [{ id: 'n1', sib: 'n1' }, { id: 'r2', sib: 'r2' }, { id: 'r1', sib: 'r1' }, { id: 'l1', sib: 'l1' }, { id: 'n2', sib: 'n2' }];
