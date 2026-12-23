@@ -681,7 +681,7 @@ if (SOMA) {
   t('Somatome: không cảnh báo "thiếu meaning" (nghĩa có thể trống)', !SOMA.res.warnings.some(function (w) { return /thiếu meaning/.test(w.text); }));
   t('Somatome: cách đọc chưa tách hiện ở dòng On/Kun, ghi chú DOCX dài đã bỏ', sh.every(function (c) { return !/Cách đọc trong DOCX/.test(c.note || ''); }) && sh.filter(function (c) { return c.raw; }).length > 300, sh.filter(function (c) { return c.raw; }).length);
   var ryu = so['H|留|k2m'], rb = ryu && html(ryu, 'back');
-  t('Somatome 留 thẻ A: cách đọc (chưa tách) rồi Hán Việt (không nghĩa, không "—" lẻ)', rb === '<div class="anki-onkun jp">Đọc (chưa tách): りゅう／る／と・まる／と・める</div><div class="anki-hvmean"><span class="hanviet">LƯU</span></div>', rb);
+  t('Somatome 留 thẻ A: cách đọc (chưa tách) rồi Hán Việt (không nghĩa, không "—" lẻ)', rb === '<div class="anki-onkun jp">Đọc (chưa tách): りゅう／る／と・まる</div><div class="anki-hvmean"><span class="hanviet">LƯU</span></div>', rb);
   var ryuB2 = so['H|留|m2k'];
   t('Somatome 留 thẻ B: mặt trước = On/Kun + LƯU, mặt sau = 留', !!ryuB2 && html(ryuB2, 'back') === '<div class="big jp kanji-solo">留</div>' && html(ryuB2, 'front') === rb);
   t('Somatome: ID kanji đơn H|chữ|k2m như deck khác', !!so['H|留|k2m'] && (!n3['H|留|k2m'] || withN3.indexOf('H|留|k2m') >= 0));

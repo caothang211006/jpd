@@ -34,7 +34,6 @@
 
   window.Views.browse = function (root, tab) {
     var books = JPD.books || [];
-    if (!Object.keys(openBooks).length && books[0]) openBooks[books[0].id] = true;
 
     function render() {
       root.innerHTML =
