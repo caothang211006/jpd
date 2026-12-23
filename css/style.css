@@ -699,3 +699,8 @@ ruby { ruby-position: over; }
   .anki-detail { grid-template-columns: minmax(0, 1fr); }
   .anki-cards td:nth-child(3), .anki-cards td:nth-child(4) { font-size: 12.5px; }
 }
+
+/* Ôn Anki: khối câu ví dụ ở mặt sau */
+.anki-ex { margin: 22px auto 0; padding: 10px 16px; width: fit-content; max-width: 100%; box-sizing: border-box; background: var(--panel-2); border-radius: 10px; }
+.anki-ex .card-ex { margin-top: 0; }
+.anki-ex .card-ex-vi { margin-top: 2px; }

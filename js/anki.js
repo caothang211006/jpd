@@ -233,7 +233,7 @@
         return f.hv ? labelled('Âm Hán Việt', '<div class="mean-big hanviet">' + esc(f.hv) + '</div>') +
                       labelled('Nghĩa tiếng Việt', mean) : mean;
       case 'exJp': return '<div class="card-ex">' + esc(f.exJp) + '</div>';
-      case 'exVi': return '<div class="card-ex-vi">VD: ' + esc(f.exVi) + '</div>';
+      case 'exVi': return '<div class="card-ex-vi">' + esc(f.exVi) + '</div>';
       case 'tag': return '<div class="card-tag">' + esc(f.tag) + '</div>';
       case 'note': return '<div class="anki-note">' + esc(f.note) + '</div>';
       case 'noMean': return '<div class="anki-note">Sách không in nghĩa cho từ này.</div>';
@@ -257,7 +257,16 @@
     }
     return '';
   }
-  function renderFace(f, side) { return f[side].map(function (p) { return renderPart(f, p); }).join(''); }
+  function renderFace(f, side) {
+    var html = '', ex = '';
+    function flush() { if (ex) { html += '<div class="anki-ex">' + ex + '</div>'; ex = ''; } }
+    f[side].forEach(function (p) {          // câu ví dụ + bản dịch gộp thành một khối
+      if (p === 'exJp' || p === 'exVi') { ex += renderPart(f, p); return; }
+      flush(); html += renderPart(f, p);
+    });
+    flush();
+    return html;
+  }
   window.AnkiFace = { render: renderFace };
   window.AnkiSettings = { limits: limits, orderFor: orderFor,                          // cho tools/srs-test.js
     load: function (s) { settings = normSettings(merge(DEFAULTS, s || {})); return settings; } };

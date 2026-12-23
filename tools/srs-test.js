@@ -469,9 +469,9 @@ var badD = [], badE = [];
 t('vi2jp (Kotoba): mặt trước không cách đọc, không ví dụ', !badD.length, badD.slice(0, 5));
 t('từ ghép jp2vi: mặt trước chỉ từ ghép, không cách đọc', !badE.length, badE.slice(0, 5));
 var exC = YK.cards.filter(function (c) { return c.ex && c.dir === 'jp2vi'; });
-t('Kotoba có ví dụ: ' + exC.length + ' thẻ jp2vi, ví dụ JP ở mặt trước, "VD:" ở mặt sau', exC.length > 0 && exC.every(function (c) {
-  return html(c, 'front').indexOf('<div class="card-ex">' + win.esc(c.ex) + '</div>') >= 0 &&
-         (!c.exVi || html(c, 'back').indexOf('<div class="card-ex-vi">VD: ' + win.esc(c.exVi) + '</div>') >= 0);
+t('Kotoba có ví dụ: ' + exC.length + ' thẻ jp2vi, ví dụ và bản dịch ở mặt sau', exC.length > 0 && exC.every(function (c) {
+  return html(c, 'front').indexOf('card-ex') < 0 && html(c, 'back').indexOf('<div class="anki-ex"><div class="card-ex">' + win.esc(c.ex) + '</div>') >= 0 &&
+         (!c.exVi || html(c, 'back').indexOf('<div class="card-ex-vi">' + win.esc(c.exVi) + '</div>') >= 0);
 }));
 var exV = YK.cards.filter(function (c) { return c.ex && c.dir === 'vi2jp'; });
 t('vi2jp có ví dụ: ví dụ + bản dịch ở mặt sau', exV.length > 0 && exV.every(function (c) {
@@ -833,7 +833,7 @@ function finishStatus() {
   G('từ thêm vào deck có sẵn');
   var xk = D.buildExtras(D.get('shokyu-kotoba'), [{ w: '試験', k: 'しけん', m: 'kỳ thi', hv: 'THÍ NGHIỆM', vt: '' }], []);
   eq('deck kotoba: 2 thẻ 2 chiều, đánh dấu extra', xk.map(function (c) { return [c.dir, !!c.extra, c.id.charAt(0), c.note]; }),
-     [['jp2vi', true, 'V', 'Từ thêm'], ['vi2jp', true, 'V', 'Từ thêm']]);
+     [['jp2vi', true, 'V', ''], ['vi2jp', true, 'V', '']]);
   var xj = D.buildExtras(D.get('somatome-n3-kanji'), [{ w: '試験', k: 'しけん', m: 'kỳ thi', hv: 'THÍ NGHIỆM', vt: '' }], []);
   eq('deck kanji: 1 thẻ từ ghép', xj.map(function (c) { return [c.dir, c.id.charAt(0), c.tag]; }), [['jp2vi', 'C', 'từ thêm']]);
   t('cùng từ → cùng ID với thẻ cùng loại ở deck khác (dùng chung tiến độ)', xk[0].id === 'V|試験|しけん|jp2vi', xk[0].id);

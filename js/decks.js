@@ -339,7 +339,7 @@
        'kanji'   chữ kanji đơn (.big.kanji-solo)  'onkun' "ON ・ KUN" (.onkun)
        'vi'      khối Việt: [Âm Hán Việt + hv + Nghĩa tiếng Việt] + nghĩa (vtMeaning);
                  không có hv thì chỉ nghĩa, không nhãn
-       'exJp' câu ví dụ (.card-ex) · 'exVi' "VD: …" (.card-ex-vi) · 'tag' (.card-tag) · 'note' */
+       'exJp' câu ví dụ (.card-ex) · 'exVi' bản dịch (.card-ex-vi; cả hai ở mặt sau, gộp trong .anki-ex) · 'tag' (.card-tag) · 'note' */
   function buildFace(c) {
     var f = { deckType: c.type === 'H' ? 'kanji' : c.type === 'C' ? 'compound' : 'kotoba',
               dir: c.dir, word: c.w, reading: c.type === 'H' ? '' : (c.k || ''), hv: c.hv || '', meaning: c.m || '',
@@ -366,9 +366,9 @@
       f.front = ['vi'];
       f.back = ['jp']; opt(f.back, 'exJp', f.exJp); opt(f.back, 'exVi', f.exVi);
     } else {
-      f.front = ['jp']; opt(f.front, 'exJp', f.exJp);
+      f.front = ['jp'];
       // sách xanh (Prompt 4): nguồn không có nghĩa → không vẽ dòng nghĩa rỗng
-      f.back = [f.meaning || f.hv ? 'vi' : 'noMean']; opt(f.back, 'exVi', f.exVi);
+      f.back = [f.meaning || f.hv ? 'vi' : 'noMean']; opt(f.back, 'exJp', f.exJp); opt(f.back, 'exVi', f.exVi);
     }
     opt(f.back, 'note', f.note);
     return f;
@@ -461,7 +461,7 @@
         return { type: 'H', c: x.w, on: on.join('、'), kun: kun.join('、'), hv: x.hv || '', m: x.m || '', lesson: decl.id, line: i + 1 };
       }
       return { type: type, w: x.w, k: x.k || '', m: x.m || '', hv: x.hv || '', vt: x.vt || '',
-               note: type === 'V' ? 'Từ thêm' : '', tag: type === 'C' ? 'từ thêm' : '', lesson: decl.id, line: i + 1 };
+               tag: type === 'C' ? 'từ thêm' : '', lesson: decl.id, line: i + 1 };
     });
     var cards = buildCards(decl, items, senses).cards;
     cards.forEach(function (c) { c.extra = true; });
