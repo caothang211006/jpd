@@ -28,7 +28,7 @@
 普,,,PHỔ,,"普通|ふつう|Thông thường, phổ thông|PHỔ THÔNG // 普及|ふきゅう|Phổ cập, lan rộng|PHỔ CẬP // 普通預金|ふつうよきん|tài khoản tiết kiệm thường (không kỳ hạn)|PHỔ THÔNG DỰ KIM // 普段|ふだん|thường ngày|PHỔ ĐOẠN",Cách đọc trong DOCX (chưa tách On/Kun): ふ
 各,,,CÁC,,"各駅|かくえき|Các nhà ga|CÁC DỊCH // 各自|かくじ|Mỗi người|CÁC TỰ // 各国|かっこく|Các nước|CÁC QUỐC // 各停|かくてい|Dừng ở mọi ga|CÁC ĐINH // 各～|かく～|các ～, mỗi ～|CÁC // 各地|かくち|các nơi|CÁC ĐỊA",Cách đọc trong DOCX (chưa tách On/Kun): かく／おのおの
 次,,,THỨ,,"次回|じかい|Lần tới|THỨ HỒI // 目次|もくじ|Mục lục|MỤC THỨ // 次第|しだい|Ngay sau khi / Tùy thuộc vào|THỨ ĐỆ // 次|つぎ|tiếp theo|THỨ // 次々|つぎつぎ|Lần lượt, liên tiếp|THỨ",Cách đọc trong DOCX (chưa tách On/Kun): じ／し／つぎ
-快,,,KHOÁI,,"快速|かいそく|Tàu nhanh|KHOÁI TỐC // 快適|かいてき|Sảng khoái, dễ chịu|KHOÁI THÍCH // 快晴|かいせい|trời quang đãng|KHOÁI TÌNH // 快い|こころよい|dễ chịu, vui lòng|KHOÁI",Cách đọc trong DOCX (chưa tách On/Kun): かい／こころよ・い
+快,,,KHOÁI,,"快速|かいそく|Tàu nhanh|KHOÁI TỐC // 快適|かいてき|Sảng khoái, dễ chịu|KHOÁI THÍCH // 快晴|かいせい|trời quang đãng|KHOÁI TÌNH",Cách đọc trong DOCX (chưa tách On/Kun): かい／こころよ・い
 速,,,TỐC,,高速|こうそく|Tốc độ cao|CAO TỐC // 速い|はやい|Nhanh|TỐC // 速度|そくど|Tốc độ|TỐC ĐỘ // 速達|そくたつ|Chuyển phát nhanh|TỐC ĐẠT // 快速|かいそく|tàu nhanh|KHOÁI TỐC // 早速|さっそく|ngay lập tức|TẢO TỐC,Cách đọc trong DOCX (chưa tách On/Kun): そく／はや・い
 過,,,QUÁ,,"通過|つうか|Đi qua|THÔNG QUÁ // 過去|かこ|Quá khứ|QUÁ KHỨ // 過ぎる|すぎる|Vượt quá|QUÁ // 過労|かろう|Làm việc quá sức|QUÁ LAO // 過ごす|すごす|Trải qua, dành thời gian|QUÁ",Cách đọc trong DOCX (chưa tách On/Kun): か／す・ぎる
 鉄,,,THIẾT,,地下鉄|ちかてつ|Tàu điện ngầm|ĐỊA HẠ THIẾT // 鉄道|てつどう|Đường sắt|THIẾT ĐẠO // 私鉄|してつ|Đường sắt tư nhân|TƯ THIẾT // 鉄|てつ|sắt|THIẾT,Cách đọc trong DOCX (chưa tách On/Kun): てつ
@@ -51,9 +51,9 @@
 降,,,GIÁNG,,"降りる|おりる|Xuống xe|GIÁNG // 降雪|こうせつ|Tuyết rơi|GIÁNG TUYẾT // 降る|ふる|Mưa/tuyết rơi|GIÁNG // 降車|こうしゃ|Xuống xe|GIÁNG XA // 降ろす|おろす|Cho xuống, hạ xuống|GIÁNG // 降水量|こうすいりょう|lượng mưa|GIÁNG THỦY LƯỢNG // ～以降|～いこう|từ ～ trở đi|DĨ GIÁNG",Cách đọc trong DOCX (chưa tách On/Kun): こう／ふ・る／おり・る
 未,,,VỊ,,"未定|みてい|Chưa định|VỊ ĐỊNH // 未満|みまん|Chưa đủ, dưới …|VỊ MÃN // 未来|みらい|Tương lai|VỊ LAI // 未成年|みせいねん|Vị thành niên|VỊ THÀNH NIÊN // 未～|み～|chưa ～|VỊ",Cách đọc trong DOCX (chưa tách On/Kun): み
 末,,,MẠT,Cuối cùng,週末|しゅうまつ|Cuối tuần|CHU MẠT // 月末|げつまつ|Cuối tháng|NGUYỆT MẠT // 年末|ねんまつ|Cuối năm|NIÊN MẠT // 末|すえ|Cuối cùng|MẠT // 年末年始|ねんまつねんし|dịp cuối năm và đầu năm|NIÊN MẠT NIÊN THỦY,Cách đọc trong DOCX (chưa tách On/Kun): まつ／すえ
-若,,,NHƯỢC,,若い|わかい|Trẻ|NHƯỢC // 若者|わかもの|Giới trẻ|NHƯỢC GIẢ // 老若男女|ろうにゃくなんにょ|già trẻ gái trai|LÃO NHƯỢC NAM NỮ // 若々しい|わかわかしい|trẻ trung|NHƯỢC NHƯỢC // 若干名|じゃっかんめい|một vài người|NHƯỢC CAN DANH,Cách đọc trong DOCX (chưa tách On/Kun): じゃく／わか・い
+若,,,NHƯỢC,,若い|わかい|Trẻ|NHƯỢC // 若者|わかもの|Giới trẻ|NHƯỢC GIẢ,Cách đọc trong DOCX (chưa tách On/Kun): じゃく／わか・い
 晩,,,VÃN,,今晩|こんばん|Tối nay|KIM VÃN // 晩ご飯|ばんごはん|Bữa tối|VÃN PHẠN // 毎晩|まいばん|Mỗi tối|MỖI VÃN // 晩年|ばんねん|Cuối đời|VÃN NIÊN // 晩|ばん|buổi tối|VÃN,Cách đọc trong DOCX (chưa tách On/Kun): ばん
-島,,,ĐẢO,Hòn đảo,島|しま|Hòn đảo|ĐẢO // 半島|はんとう|Bán đảo|BÁN ĐẢO // 列島|れっとう|quần đảo|LIỆT ĐẢO,Cách đọc trong DOCX (chưa tách On/Kun): とう／しま
+島,,,ĐẢO,Hòn đảo,島|しま|Hòn đảo|ĐẢO // 半島|はんとう|Bán đảo|BÁN ĐẢO,Cách đọc trong DOCX (chưa tách On/Kun): とう／しま
 皿,,,MÃNH,Cái đĩa,皿|さら|Cái đĩa|MÃNH // 灰皿|はいざら|Gạt tàn|HÔI MÃNH // お皿|おさら|cái đĩa|MÃNH // 取り皿|とりざら|đĩa chia đồ ăn|THỦ MÃNH,Cách đọc trong DOCX (chưa tách On/Kun): さら
 血,,,HUYẾT,Máu,血|ち|Máu|HUYẾT // 出血|しゅっけつ|Chảy máu|XUẤT HUYẾT // 血圧|けつあつ|Huyết áp|HUYẾT ÁP // 血液|けつえき|máu|HUYẾT DỊCH // 鼻血|はなぢ|chảy máu cam|TỊ HUYẾT,Cách đọc trong DOCX (chưa tách On/Kun): けつ／ち
 助,,,TRỢ,,"助ける|たすける|Giúp đỡ|TRỢ // 助かる|たすかる|Được cứu, được giúp|TRỢ // 救助|きゅうじょ|Cứu hộ, cứu trợ|CỨU TRỢ // 助手|じょしゅ|trợ lý|TRỢ THỦ",Cách đọc trong DOCX (chưa tách On/Kun): じょ／たす・ける
@@ -86,18 +86,18 @@
 局,,,CỤC,,郵便局|ゆうびんきょく|Bưu điện|BƯU TIỆN CỤC // 薬局|やっきょく|Nhà thuốc|DƯỢC CỤC // 結局|けっきょく|Kết cục|KẾT CỤC,Cách đọc trong DOCX (chưa tách On/Kun): きょく
 交,,,GIAO,,"交通|こうつう|Giao thông|GIAO THÔNG // 交番|こうばん|Đồn cảnh sát|GIAO PHIÊN // 交換|こうかん|Trao đổi|GIAO HOÁN // 交差|こうさ|Giao cắt|GIAO SAI // 交際|こうさい|Giao tế, mối quan hệ, hẹn hò|GIAO TẾ // 交流|こうりゅう|Giao lưu|GIAO LƯU",Cách đọc trong DOCX (chưa tách On/Kun): こう／ま・じる
 差,,,SAI,Sự chênh lệch,"交差点|こうさてん|Ngã tư|GIAO SAI ĐIỂM // 差す|さす|Giương ô, cắm, chỉ|SAI // 差|さ|Sự chênh lệch|SAI // 時差|じさ|Chênh lệch múi giờ|THỜI SAI // 差し出す|さしだす|Đưa ra, gửi đi|SAI XUẤT // 差別|さべつ|Phân biệt đối xử|SAI BIỆT // 人差し指|ひとさしゆび|ngón trỏ|NHÂN SAI CHỈ",Cách đọc trong DOCX (chưa tách On/Kun): さ／さ・す
-点,,,ĐIỂM,,"交差点|こうさてん|Ngã tư|GIAO SAI ĐIỂM // 点数|てんすう|Điểm số|ĐIỂM SỐ // 欠点|けってん|Khuyết điểm|KHIẾM ĐIỂM // 句点|くてん|Dấu chấm câu|CÚ ĐIỂM // 読点|とうてん|Dấu phẩy|ĐỘC ĐIỂM // 1点|1てん|1 điểm; 1 món|ĐIỂM // 100点|100てん|100 điểm|ĐIỂM // 点|てん|điểm, dấu chấm|ĐIỂM // 利点|りてん|ưu điểm|LỢI ĐIỂM",Cách đọc trong DOCX (chưa tách On/Kun): てん
+点,,,ĐIỂM,,"交差点|こうさてん|Ngã tư|GIAO SAI ĐIỂM // 点数|てんすう|Điểm số|ĐIỂM SỐ // 欠点|けってん|Khuyết điểm|KHIẾM ĐIỂM // 句点|くてん|Dấu chấm câu|CÚ ĐIỂM // 読点|とうてん|Dấu phẩy|ĐỘC ĐIỂM // 点|てん|điểm, dấu chấm|ĐIỂM // 利点|りてん|ưu điểm|LỢI ĐIỂM",Cách đọc trong DOCX (chưa tách On/Kun): てん
 橋,,,KIỀU,Cây cầu,橋|はし|Cây cầu|KIỀU // 歩道橋|ほどうきょう|Cầu vượt cho người đi bộ|BỘ ĐẠO KIỀU,Cách đọc trong DOCX (chưa tách On/Kun): きょう／はし
 公,,,CÔNG,,公園|こうえん|Công viên|CÔNG VIÊN // 公共|こうきょう|Công cộng|CÔNG CỘNG // 公立|こうりつ|Công lập|CÔNG LẬP // 公平|こうへい|Công bằng|CÔNG BÌNH,Cách đọc trong DOCX (chưa tách On/Kun): こう／おおやけ
 受,,,THỤ,,"受付|うけつけ|Quầy tiếp tân|THỤ PHÓ // 受ける|うける|Nhận, thi|THỤ // 受信|じゅしん|Nhận tin, nhận tín hiệu|THỤ TÍN // 受験|じゅけん|Dự thi|THỤ NGHIỆM // 受け取る|うけとる|nhận|THỤ THỦ // 受かる|うかる|thi đỗ|THỤ",Cách đọc trong DOCX (chưa tách On/Kun): じゅ／う・ける
 付,,,PHÓ,,"受付|うけつけ|Quầy tiếp tân|THỤ PHÓ // 付く|つく|Dính, gắn (tự động từ)|PHÓ // 付ける|つける|Gắn, đính (tha động từ)|PHÓ // 片付ける|かたづける|Dọn dẹp|PHIẾN PHÓ // 気付く|きづく|nhận ra|KHÍ PHÓ // 付近|ふきん|vùng lân cận|PHÓ CẬN // 日付|ひづけ|Ngày tháng|NHẬT PHÓ",Cách đọc trong DOCX (chưa tách On/Kun): ふ／つ・ける
 科,,,KHOA,,外科|げか|Ngoại khoa|NGOẠI KHOA // 内科|ないか|Nội khoa|NỘI KHOA // 教科書|きょうかしょ|Sách giáo khoa|GIÁO KHOA THƯ // 科目|かもく|Môn học|KHOA MỤC // 科学|かがく|Khoa học|KHOA HỌC,Cách đọc trong DOCX (chưa tách On/Kun): か
 鼻,,,TỊ,Cái mũi,鼻|はな|Cái mũi|TỊ // 耳鼻科|じびか|Khoa tai mũi họng|NHĨ TỊ KHOA,Cách đọc trong DOCX (chưa tách On/Kun): び／はな
-婦,,,PHỤ,,主婦|しゅふ|Nội trợ|CHỦ PHỤ // 産婦人科|さんふじんか|Khoa sản|SẢN PHỤ NHÂN KHOA // 婦人服|ふじんふく|quần áo nữ|PHỤ NHÂN PHỤC,Cách đọc trong DOCX (chưa tách On/Kun): ふ
+婦,,,PHỤ,,主婦|しゅふ|Nội trợ|CHỦ PHỤ // 産婦人科|さんふじんか|Khoa sản|SẢN PHỤ NHÂN KHOA,Cách đọc trong DOCX (chưa tách On/Kun): ふ
 形,,,HÌNH,Hình dạng,人形|にんぎょう|Búp bê|NHÂN HÌNH // 形|かたち|Hình dạng|HÌNH // 図形|ずけい|Hình vẽ|ĐỒ HÌNH // 整形外科|せいけいげか|Khoa chấn thương chỉnh hình|CHỈNH HÌNH NGOẠI KHOA // 形式|けいしき|Hình thức|HÌNH THỨC // 形容詞|けいようし|tính từ|HÌNH DUNG TỪ,Cách đọc trong DOCX (chưa tách On/Kun): けい／けい／かたち
 骨,,,CỐT,Xương,骨|ほね|Xương|CỐT // 骨折|こっせつ|Gãy xương|CỐT CHIẾT,Cách đọc trong DOCX (chưa tách On/Kun): こつ／ほね
 折,,,CHIẾT,,"折る|おる|Bẻ, gấp|CHIẾT // 折れる|おれる|Bị gãy, bị gấp|CHIẾT // 右折|うせつ|Rẽ phải|HỮU CHIẾT // 左折|させつ|Rẽ trái|TẢ CHIẾT // 折角|せっかく|Cố công, nỗ lực|CHIẾT GIÁC // 折り紙|おりがみ|gấp giấy origami|CHIẾT CHỈ // 折りたたみ傘|おりたたみがさ|ô gấp|CHIẾT TÁN",Cách đọc trong DOCX (chưa tách On/Kun): せつ／お・る
-困,,,KHỐN,,"困る|こまる|Khó khăn, khốn đốn|KHỐN // 困難|こんなん|Khó khăn|KHỐN NAN // 貧困|ひんこん|nghèo khó|BẦN KHỐN",Cách đọc trong DOCX (chưa tách On/Kun): こん／こま・る
+困,,,KHỐN,,"困る|こまる|Khó khăn, khốn đốn|KHỐN // 困難|こんなん|Khó khăn|KHỐN NAN",Cách đọc trong DOCX (chưa tách On/Kun): こん／こま・る
 消,,,TIÊU,,"消防|しょうぼう|Phòng cháy|TIÊU PHÒNG // 消しゴム|けしごむ|Cục tẩy|TIÊU // 消す|けす|Tắt, xóa|TIÊU // 消える|きえる|Biến mất, tắt|TIÊU // 取り消す|とりけす|Hủy bỏ|THỦ TIÊU",Cách đọc trong DOCX (chưa tách On/Kun): しょう／き・える／け・す
 防,,,PHÒNG,,"予防|よぼう|Dự phòng|DỰ PHÒNG // 消防|しょうぼう|Phòng cháy|TIÊU PHÒNG // 防ぐ|ふせぐ|Phòng ngừa / Ngăn chặn|PHÒNG // 消防車|しょうぼうしゃ|Xe chữa cháy|TIÊU PHÒNG XA // 防止|ぼうし|Đề phòng, ngăn chặn|PHÒNG CHỈ // 防犯|ぼうはん|Phòng chống tội phạm|PHÒNG PHẠM // 防災|ぼうさい|phòng chống thiên tai|PHÒNG TAI",Cách đọc trong DOCX (chưa tách On/Kun): ぼう／ふせ・ぐ
 救,,,CỨU,,救急車|きゅうきゅうしゃ|Xe cấp cứu|CỨU CẤP XA // 救う|すくう|Cứu giúp|CỨU // 救助|きゅうじょ|Cứu trợ|CỨU TRỢ // 救急|きゅうきゅう|cấp cứu|CỨU CẤP,Cách đọc trong DOCX (chưa tách On/Kun): きゅう／すく・う
@@ -109,7 +109,7 @@
 絵,,,HỘI,,絵本|えほん|Truyện tranh|HỘI BẢN // 絵画|かいが|Tranh vẽ|HỘI HỌA // 似顔絵|にがおえ|Tranh chân dung|TỰ NHAN HỘI // 絵|え|bức tranh|HỘI,Cách đọc trong DOCX (chưa tách On/Kun): え／かい
 組,,,TỔ,,"組む|くむ|Ghép, lập (nhóm)|TỔ // 組織|そしき|Tổ chức|TỔ CHỨC // 組合|くみあい|Công đoàn, hiệp hội|TỔ HỢP // 組み合わせ|くみあわせ|sự kết hợp|TỔ HỢP // 仕組み|しくみ|cơ chế|SĨ TỔ // 番組|ばんぐみ|chương trình (TV)|PHIÊN TỔ // 組|くみ|lớp, tổ|TỔ",Cách đọc trong DOCX (chưa tách On/Kun): く・む／そ／くみ
 束,,,THÚC,"Bó, cuộn","束|たば|Bó, cuộn|THÚC // 花束|はなたば|Bó hoa|HOA THÚC // 約束|やくそく|Lời hứa, cuộc hẹn|ƯỚC THÚC",Cách đọc trong DOCX (chưa tách On/Kun): そく／たば
-授,,,THỤ,,"授業|じゅぎょう|Tiết học, giờ học|THỤ NGHIỆP // 教授|きょうじゅ|Giáo sư|GIÁO THỤ // 授賞式|じゅしょうしき|lễ trao giải|THỤ THƯỞNG THỨC",Cách đọc trong DOCX (chưa tách On/Kun): じゅ／さず・ける
+授,,,THỤ,,"授業|じゅぎょう|Tiết học, giờ học|THỤ NGHIỆP // 教授|きょうじゅ|Giáo sư|GIÁO THỤ",Cách đọc trong DOCX (chưa tách On/Kun): じゅ／さず・ける
 渡,,,ĐỘ,,"渡る|わたる|Băng qua|ĐỘ // 渡す|わたす|Trao, giao|ĐỘ",Cách đọc trong DOCX (chưa tách On/Kun): と／わた・る
 昔,,,TÍCH,Ngày xưa,昔|むかし|Ngày xưa|TÍCH // 昔々|むかしむかし|Ngày xửa ngày xưa|TÍCH TÍCH // 昔話|むかしばなし|Chuyện cổ tích|TÍCH THOẠI,Cách đọc trong DOCX (chưa tách On/Kun): せき／むかし
 要,,,YẾU,,必要|ひつよう|Cần thiết|TẤT YẾU // 重要|じゅうよう|Quan trọng|TRỌNG YẾU // 要る|いる|Cần|YẾU // 不要|ふよう|Không cần thiết|BẤT YẾU // 要～|よう～|cần ～|YẾU,Cách đọc trong DOCX (chưa tách On/Kun): よう／い・る
@@ -132,11 +132,11 @@
 販,,,PHIẾN,,自動販売機|じどうはんばいき|Máy bán hàng tự động|TỰ ĐỘNG PHIẾN MẠI CƠ // 販売|はんばい|Buôn bán|PHIẾN MẠI // 販路|はんろ|Kênh bán hàng|PHIẾN LỘ,Cách đọc trong DOCX (chưa tách On/Kun): はん
 機,,,CƠ,,"機械|きかい|Máy móc|CƠ GIỚI // 機会|きかい|Cơ hội|CƠ HỘI // 機器|きき|Thiết bị, máy móc|CƠ KHÍ // 飛行機|ひこうき|máy bay|PHI HÀNH CƠ // 交通機関|こうつうきかん|phương tiện giao thông|GIAO THÔNG CƠ QUAN",Cách đọc trong DOCX (chưa tách On/Kun): き／はた
 増,,,TĂNG,,増加|ぞうか|Tăng lên|TĂNG GIA // 増える|ふえる|Tăng (tự động từ)|TĂNG // 増やす|ふやす|Làm tăng (tha động từ)|TĂNG // 増量|ぞうりょう|Tăng số lượng|TĂNG LƯỢNG // 増す|ます|tăng thêm|TĂNG,Cách đọc trong DOCX (chưa tách On/Kun): ぞう／ふ・える／ふ・やす
-減,,,GIẢM,,減少|げんしょう|Giảm đi|GIẢM THIỂU // 減る|へる|Giảm|GIẢM // 減らす|へらす|Làm giảm|GIẢM // 減量|げんりょう|Giảm số lượng|GIẢM LƯỢNG // 減免|げんめん|giảm miễn|GIẢM MIỄN // 増減|ぞうげん|tăng giảm|TĂNG GIẢM,Cách đọc trong DOCX (chưa tách On/Kun): げん／へ・る／へ・らす
+減,,,GIẢM,,減少|げんしょう|Giảm đi|GIẢM THIỂU // 減る|へる|Giảm|GIẢM // 減らす|へらす|Làm giảm|GIẢM // 減量|げんりょう|Giảm số lượng|GIẢM LƯỢNG // 増減|ぞうげん|tăng giảm|TĂNG GIẢM,Cách đọc trong DOCX (chưa tách On/Kun): げん／へ・る／へ・らす
 量,,,LƯỢNG,,"数量|すうりょう|Số lượng|SỐ LƯỢNG // 増量|ぞうりょう|Tăng lượng|TĂNG LƯỢNG // 減量|げんりょう|Giảm lượng|GIẢM LƯỢNG // 大量|たいりょう|Số lượng lớn|ĐẠI LƯỢNG // 降水量|こうすいりょう|lượng mưa|GIÁNG THỦY LƯỢNG // 量|りょう|lượng|LƯỢNG // 量る|はかる|cân, đo (khối lượng)|LƯỢNG",Cách đọc trong DOCX (chưa tách On/Kun): りょう／はか・る
-氷,,,BĂNG,"Băng, đá","氷|こおり|Băng, đá|BĂNG // 氷水|こおりみず|Nước đá|BĂNG THỦY // 氷山|ひょうざん|núi băng|BĂNG SƠN // 氷河|ひょうが|sông băng|BĂNG HÀ",Cách đọc trong DOCX (chưa tách On/Kun): ひょう／こおり
+氷,,,BĂNG,"Băng, đá","氷|こおり|Băng, đá|BĂNG // 氷水|こおりみず|Nước đá|BĂNG THỦY // 氷山|ひょうざん|núi băng|BĂNG SƠN",Cách đọc trong DOCX (chưa tách On/Kun): ひょう／こおり
 返,,,PHẢN,,返事|へんじ|Trả lời|PHẢN SỰ // 返す|かえす|Trả lại|PHẢN // 返却|へんきゃく|Hoàn trả|PHẢN KHƯỚC // 繰り返す|くりかえす|Lặp lại|SÀO PHẢN,Cách đọc trong DOCX (chưa tách On/Kun): へん／かえ・す
-湯,,,THANG,,お湯|おゆ|Nước nóng|THANG // 湯気|ゆげ|Hơi nước|THANG KHÍ // 湯呑み|ゆのみ|Tách trà|THANG THÔN // 熱湯|ねっとう|nước sôi|NHIỆT THANG // 足湯|あしゆ|ngâm chân nước nóng|TÚC THANG,Cách đọc trong DOCX (chưa tách On/Kun): とう／ゆ
+湯,,,THANG,,お湯|おゆ|Nước nóng|THANG // 湯気|ゆげ|Hơi nước|THANG KHÍ // 湯呑み|ゆのみ|Tách trà|THANG THÔN // 熱湯|ねっとう|nước sôi|NHIỆT THANG,Cách đọc trong DOCX (chưa tách On/Kun): とう／ゆ
 材,,,TÀI,,"材料|ざいりょう|Nguyên liệu|TÀI LIỆU // 教材|きょうざい|Giáo trình, tài liệu|GIÁO TÀI // 原材料|げんざいりょう|Nguyên vật liệu|NGUYÊN TÀI LIỆU",Cách đọc trong DOCX (chưa tách On/Kun): ざい
 卵,,,NOÃN,Trứng,卵|たまご|Trứng|NOÃN // 卵焼き|たまごやき|Trứng rán|NOÃN THIÊU // 卵黄|らんおう|lòng đỏ trứng|NOÃN HOÀNG // 卵白|らんぱく|lòng trắng trứng|NOÃN BẠCH,Cách đọc trong DOCX (chưa tách On/Kun): らん／たまご
 乳,,,NHỦ,,牛乳|ぎゅうにゅう|Sữa bò|NGƯU NHỦ // 乳製品|にゅうせいひん|Chế phẩm từ sữa|NHỦ CHẾ PHẨM // 乳歯|にゅうし|Răng sữa|NHỦ XỈ,Cách đọc trong DOCX (chưa tách On/Kun): にゅう／ちち
@@ -148,8 +148,8 @@
 裏,,,LÝ,Mặt sau,"裏|うら|Mặt sau|LÝ // 裏返す|うらがえす|Lật ngược mặt sau|LÝ PHẢN // 裏切る|うらぎる|Phản bội|LÝ THIẾT // 裏表|うらおもて|hai mặt, trái phải|LÝ BIỂU",Cách đọc trong DOCX (chưa tách On/Kun): り／うら
 留,,,LƯU,,留守|るす|Vắng nhà|LƯU THỦ // 留学|りゅうがく|Du học|LƯU HỌC // 留学生|りゅうがくせい|Du học sinh|LƯU HỌC SINH // 留守番|るすばん|Trông nhà|LƯU THỦ PHIÊN // 留守電|るすでん|Thư thoại|LƯU THỦ ĐIỆN // 留守番電話|るすばんでんわ|Điện thoại trả lời tự động|LƯU THỦ PHIÊN ĐIỆN THOẠI // 書留|かきとめ|Thư bảo đảm|THƯ LƯU // 保留|ほりゅう|Bảo lưu|BẢO LƯU,Cách đọc trong DOCX (chưa tách On/Kun): りゅう／る／と・まる
 守,,,THỦ,,"守る|まもる|Bảo vệ, tuân thủ|THỦ // 留守|るす|Vắng nhà|LƯU THỦ // お守り|おまもり|Bùa hộ mệnh|THỦ",Cách đọc trong DOCX (chưa tách On/Kun): しゅ／す／まも・る
-濃,,,NỒNG,,"濃い|こい|Đậm, nồng|NỒNG // 濃度|のうど|Nồng độ|NỒNG ĐỘ // 濃厚|のうこう|đậm đặc|NỒNG HẬU",Cách đọc trong DOCX (chưa tách On/Kun): のう／こ・い
-薄,,,BẠC,,"薄い|うすい|Mỏng, nhạt|BẠC // 薄める|うすめる|Pha loãng, làm nhạt|BẠC // 薄手|うすで|loại mỏng|BẠC THỦ // 薄暗い|うすぐらい|tối mờ|BẠC ÁM // 薄着|うすぎ|mặc phong phanh|BẠC TRƯỚC",Cách đọc trong DOCX (chưa tách On/Kun): はく／うす・い
+濃,,,NỒNG,,"濃い|こい|Đậm, nồng|NỒNG // 濃度|のうど|Nồng độ|NỒNG ĐỘ",Cách đọc trong DOCX (chưa tách On/Kun): のう／こ・い
+薄,,,BẠC,,"薄い|うすい|Mỏng, nhạt|BẠC // 薄める|うすめる|Pha loãng, làm nhạt|BẠC // 薄暗い|うすぐらい|tối mờ|BẠC ÁM // 薄着|うすぎ|mặc phong phanh|BẠC TRƯỚC",Cách đọc trong DOCX (chưa tách On/Kun): はく／うす・い
 部,,,BỘ,,"部屋|へや|Căn phòng|BỘ ỐC // 部長|ぶちょう|Trưởng phòng|BỘ TRƯỞNG // 学部|がくぶ|Khoa, ngành học|HỌC BỘ // ～部|～ぶ|Bộ phận, câu lạc bộ …|BỘ // 大部分|だいぶぶん|Phần lớn|ĐẠI BỘ PHÂN // 一部|いちぶ|Một phần|NHẤT BỘ // 全部|ぜんぶ|Toàn bộ|TOÀN BỘ",Cách đọc trong DOCX (chưa tách On/Kun): ぶ
 数,,,SỐ,Con số,数字|すうじ|Chữ số|SỐ TỰ // 数学|すうがく|Môn toán|SỐ HỌC // 数える|かぞえる|Đếm|SỐ // 人数|にんずう|Số người|NHÂN SỐ // 数|かず|Con số|SỐ // 数量|すうりょう|số lượng|SỐ LƯỢNG,Cách đọc trong DOCX (chưa tách On/Kun): すう／かず／かぞ・える
 件,,,KIỆN,,"事件|じけん|Vụ án, sự kiện|SỰ KIỆN // 条件|じょうけん|Điều kiện|ĐIỀU KIỆN // 件名|けんめい|Tiêu đề, tên vụ việc|KIỆN DANH // 用件|ようけん|Việc cần bàn|DỤNG KIỆN // ～の件|～のけん|việc ～|KIỆN",Cách đọc trong DOCX (chưa tách On/Kun): けん
@@ -159,7 +159,7 @@
 示,,,THỊ,,"示す|しめす|Chỉ ra, xuất trình|THỊ // 指示|しじ|Chỉ thị|CHỈ THỊ // 表示|ひょうじ|Hiển thị|BIỂU THỊ // 展示|てんじ|trưng bày|TRIỂN THỊ // 掲示板|けいじばん|bảng thông báo|YẾT THỊ BẢN",Cách đọc trong DOCX (chưa tách On/Kun): じ／し／しめ・す
 戻,,,LỆ,,"戻る|もどる|Quay lại, trở lại|LỆ // 戻す|もどす|Trả lại, để lại chỗ cũ|LỆ",Cách đọc trong DOCX (chưa tách On/Kun): れい／もど・る／もど・す
 完,,,HOÀN,,"完成|かんせい|Hoàn thành|HOÀN THÀNH // 完了|かんりょう|Hoàn tất, xong|HOÀN LIỄU // 完全|かんぜん|Hoàn toàn|HOÀN TOÀN",Cách đọc trong DOCX (chưa tách On/Kun): かん
-了,,,LIỄU,,"完了|かんりょう|Hoàn tất|HOÀN LIỄU // 終了|しゅうりょう|Kết thúc|CHUNG LIỄU // 了解|りょうかい|Hiểu rõ, đồng ý|LIỄU GIẢI // 修了|しゅうりょう|hoàn thành khóa học|TU LIỄU // 了承|りょうしょう|chấp thuận, thông cảm|LIỄU THỪA",Cách đọc trong DOCX (chưa tách On/Kun): りょう
+了,,,LIỄU,,"完了|かんりょう|Hoàn tất|HOÀN LIỄU // 終了|しゅうりょう|Kết thúc|CHUNG LIỄU // 了解|りょうかい|Hiểu rõ, đồng ý|LIỄU GIẢI",Cách đọc trong DOCX (chưa tách On/Kun): りょう
 登,,,ĐĂNG,,"登録|とうろく|Đăng ký|ĐĂNG LỤC // 登る|のぼる|Leo, trèo|ĐĂNG // 登山|とざん|Leo núi|ĐĂNG SƠN // 登場|とうじょう|xuất hiện|ĐĂNG TRƯỜNG",Cách đọc trong DOCX (chưa tách On/Kun): とう／のぼ・る
 録,,,LỤC,,"記録|きろく|Kỷ lục, ghi chép|KÝ LỤC // 録音|ろくおん|Ghi âm|LỤC ÂM // 録画|ろくが|Ghi hình, thu video|LỤC HỌA // 登録|とうろく|đăng ký|ĐĂNG LỤC",Cách đọc trong DOCX (chưa tách On/Kun): ろく
 育,,,DỤC,,"教育|きょういく|Giáo dục|GIÁO DỤC // 育児|いくじ|Chăm sóc, nuôi dạy trẻ|DỤC NHI // 育つ|そだつ|Lớn lên, được nuôi dưỡng|DỤC // 育てる|そだてる|Nuôi dưỡng, đào tạo|DỤC // 体育|たいいく|Thể dục|THỂ DỤC // 保育|ほいく|giữ trẻ|BẢO DỤC",Cách đọc trong DOCX (chưa tách On/Kun): いく／そだ・つ／そだ・てる
@@ -169,26 +169,26 @@
 妻,,,THÊ,Vợ,妻|つま|Vợ|THÊ // 夫妻|ふさい|Vợ chồng|PHU THÊ,Cách đọc trong DOCX (chưa tách On/Kun): さい／つま
 馬,,,MÃ,Con ngựa,馬|うま|Con ngựa|MÃ // 乗馬|じょうば|Cưỡi ngựa|THỪA MÃ,Cách đọc trong DOCX (chưa tách On/Kun): ば／うま
 石,,,THẠCH,Hòn đá,石|いし|Hòn đá|THẠCH // 石油|せきゆ|Dầu mỏ|THẠCH DU // 石鹸|せっけん|Xà phòng|THẠCH KIỆM // 化石|かせき|Hóa thạch|HÓA THẠCH // 磁石|じしゃく|nam châm|TỪ THẠCH,Cách đọc trong DOCX (chưa tách On/Kun): せき／いし
-砂,,,SA,Cát,砂|すな|Cát|SA // 砂糖|さとう|Đường|SA ĐƯỜNG // 砂漠|さばく|sa mạc|SA MẠC // 土砂崩れ|どしゃくずれ|sạt lở đất|THỔ SA BĂNG,Cách đọc trong DOCX (chưa tách On/Kun): さ／すな
-塩,,,DIÊM,Muối,塩|しお|Muối|DIÊM // 食塩|しょくえん|Muối ăn|THỰC DIÊM // 減塩|げんえん|giảm muối|GIẢM DIÊM // 塩分|えんぶん|lượng muối|DIÊM PHÂN,Cách đọc trong DOCX (chưa tách On/Kun): えん／しお
-油,,,DU,Dầu ăn,石油|せきゆ|Dầu mỏ|THẠCH DU // 醤油|しょうゆ|Nước tương|TƯƠNG DU // 油|あぶら|Dầu ăn|DU // 油性ペン|ゆせいペン|bút dầu|DU TÍNH,Cách đọc trong DOCX (chưa tách On/Kun): ゆ／あぶら
+砂,,,SA,Cát,砂|すな|Cát|SA // 砂糖|さとう|Đường|SA ĐƯỜNG // 砂漠|さばく|sa mạc|SA MẠC,Cách đọc trong DOCX (chưa tách On/Kun): さ／すな
+塩,,,DIÊM,Muối,塩|しお|Muối|DIÊM // 食塩|しょくえん|Muối ăn|THỰC DIÊM // 塩分|えんぶん|lượng muối|DIÊM PHÂN,Cách đọc trong DOCX (chưa tách On/Kun): えん／しお
+油,,,DU,Dầu ăn,石油|せきゆ|Dầu mỏ|THẠCH DU // 醤油|しょうゆ|Nước tương|TƯƠNG DU // 油|あぶら|Dầu ăn|DU,Cách đọc trong DOCX (chưa tách On/Kun): ゆ／あぶら
 緑,,,LỤC,Màu xanh lá,緑|みどり|Màu xanh lá|LỤC // 緑茶|りょくちゃ|Trà xanh|LỤC TRÀ,Cách đọc trong DOCX (chưa tách On/Kun): りょく／みどり
 紅,,,HỒNG,,紅茶|こうちゃ|Hồng trà|HỒNG TRÀ // 口紅|くちべに|Son môi|KHẨU HỒNG // 紅葉|こうよう|lá đỏ mùa thu|HỒNG DIỆP // 紅葉|もみじ|lá phong đỏ|HỒNG DIỆP,Cách đọc trong DOCX (chưa tách On/Kun): こう／べに
-冊,,,SÁCH,,"～冊|～さつ|Quyển, tập (đếm)|SÁCH // 冊数|さっすう|Số lượng quyển|SÁCH SỐ // 1冊|1さつ|1 quyển|SÁCH",Cách đọc trong DOCX (chưa tách On/Kun): さつ
-個,,,CÁ,,"～個|～こ|Cái, hạt (đếm)|CÁ // 個数|こすう|Số lượng (cái)|CÁ SỐ // 個人|こじん|Cá nhân|CÁ NHÂN // 1個|1こ|1 cái|CÁ",Cách đọc trong DOCX (chưa tách On/Kun): こ
-枚,,,MAI,,"～枚|～まい|Tờ, tấm (đếm)|MAI // 枚数|まいすう|Số lượng (tờ)|MAI SỐ // 1枚|1まい|1 tờ|MAI",Cách đọc trong DOCX (chưa tách On/Kun): まい
+冊,,,SÁCH,,"～冊|～さつ|Quyển, tập (đếm)|SÁCH // 冊数|さっすう|Số lượng quyển|SÁCH SỐ",Cách đọc trong DOCX (chưa tách On/Kun): さつ
+個,,,CÁ,,"～個|～こ|Cái, hạt (đếm)|CÁ // 個数|こすう|Số lượng (cái)|CÁ SỐ // 個人|こじん|Cá nhân|CÁ NHÂN",Cách đọc trong DOCX (chưa tách On/Kun): こ
+枚,,,MAI,,"～枚|～まい|Tờ, tấm (đếm)|MAI // 枚数|まいすう|Số lượng (tờ)|MAI SỐ",Cách đọc trong DOCX (chưa tách On/Kun): まい
 告,,,CÁO,,広告|こうこく|Quảng cáo|QUẢNG CÁO // 報告|ほうこく|Báo cáo|BÁO CÁO // 告白|こくはく|Tỏ tình|CÁO BẠCH,Cách đọc trong DOCX (chưa tách On/Kun): こく／つ・げる
 利,,,LỢI,,便利|べんり|Tiện lợi|TIỆN LỢI // 利用|りよう|Sử dụng|LỢI DỤNG // 利益|りえき|Lợi ích|LỢI ÍCH // 権利|けんり|Quyền lợi|QUYỀN LỢI // 有利|ゆうり|Có lợi|HỮU LỢI,Cách đọc trong DOCX (chưa tách On/Kun): り／き・く
 割,,,CÁT,,割引|わりびき|Giảm giá|CÁT DẪN // 割る|わる|Làm vỡ|CÁT // 割合|わりあい|Tỷ lệ|CÁT HỢP // 割れる|われる|Bị vỡ|CÁT // 役割|やくわり|Vai trò|DỊCH CÁT,Cách đọc trong DOCX (chưa tách On/Kun): かつ／わ・る／わり
-倍,,,BỘI,,～倍|～ばい|Gấp ... lần|BỘI // 3倍|3ばい|gấp 3|BỘI // 倍|ばい|gấp đôi|BỘI,Cách đọc trong DOCX (chưa tách On/Kun): ばい
+倍,,,BỘI,,～倍|～ばい|Gấp ... lần|BỘI // 倍|ばい|gấp đôi|BỘI,Cách đọc trong DOCX (chưa tách On/Kun): ばい
 値,,,TRỊ,Giá trị,値段|ねだん|Giá cả|TRỊ ĐOẠN // 値上げ|ねあげ|Tăng giá|TRỊ THƯỢNG // 値下げ|ねさげ|Giảm giá|TRỊ HẠ // 値|あたい|Giá trị|TRỊ // 価値|かち|Giá trị|GIÁ TRỊ // 値引き|ねびき|giảm giá|TRỊ DẪN,Cách đọc trong DOCX (chưa tách On/Kun): ち／ね／あたい
 商,,,THƯƠNG,,"商品|しょうひん|Hàng hóa|THƯƠNG PHẨM // 商売|しょうばい|Buôn bán, kinh doanh|THƯƠNG MẠI // 商業|しょうぎょう|Thương nghiệp|THƯƠNG NGHIỆP // 商店|しょうてん|cửa hàng|THƯƠNG ĐIẾM // 商社|しょうしゃ|công ty thương mại|THƯƠNG XÃ",Cách đọc trong DOCX (chưa tách On/Kun): しょう／あきな・う
 支,,,CHI,,"支店|してん|Chi nhánh|CHI ĐIẾM // 支持|しじ|Ủng hộ|CHI TRÌ // 支える|ささえる|Chống đỡ|CHI // 支払う|しはらう|thanh toán, trả tiền|CHI PHẤT",Cách đọc trong DOCX (chưa tách On/Kun): し／ささ・える
-払,,,PHẤT,,"払う|はらう|Trả tiền|PHẤT // 支払い|しはらい|Thanh toán|CHI PHẤT // 払い戻し|はらいもどし|Hoàn tiền|PHẤT LỆ // 支払う|しはらう|Thanh toán, chi trả|CHI PHẤT // 払込用紙|はらいこみようし|phiếu nộp tiền|PHẤT NHẬP DỤNG CHỈ",Cách đọc trong DOCX (chưa tách On/Kun): ふつ／はら・う
+払,,,PHẤT,,"払う|はらう|Trả tiền|PHẤT // 支払い|しはらい|Thanh toán|CHI PHẤT // 払い戻し|はらいもどし|Hoàn tiền|PHẤT LỆ // 支払う|しはらう|Thanh toán, chi trả|CHI PHẤT",Cách đọc trong DOCX (chưa tách On/Kun): ふつ／はら・う
 米,,,MỄ,Gạo,米国|べいこく|Nước Mỹ|MỄ QUỐC // 米|こめ|Gạo|MỄ // 新米|しんまい|gạo mới; người mới|TÂN MỄ,Cách đọc trong DOCX (chưa tách On/Kun): べい／こめ
 級,,,CẤP,,初級|しょきゅう|Sơ cấp|SƠ CẤP // 中級|ちゅうきゅう|Trung cấp|TRUNG CẤP // 高級|こうきゅう|Cao cấp|CAO CẤP // 上級|じょうきゅう|Thượng cấp|THƯỢNG CẤP // ～級|～きゅう|cấp ～|CẤP,Cách đọc trong DOCX (chưa tách On/Kun): きゅう
 残,,,TÀN,,"残す|のこす|Để lại, chừa lại|TÀN // 残業|ざんぎょう|Làm thêm giờ|TÀN NGHIỆP // 残り|のこり|Phần còn lại|TÀN // 残念|ざんねん|Đáng tiếc|TÀN NIỆM // 残る|のこる|Còn lại|TÀN",Cách đọc trong DOCX (chưa tách On/Kun): ざん／のこ・る
-型,,,HÌNH,,大型|おおがた|Cỡ lớn|ĐẠI HÌNH // 小型|こがた|Cỡ nhỏ|TIỂU HÌNH // 新型|しんがた|Kiểu mới|TÂN HÌNH // 典型|てんけい|Điển hình|ĐIỂN HÌNH // 薄型|うすがた|loại mỏng|BẠC HÌNH // 髪型|かみがた|kiểu tóc|PHÁT HÌNH // ～型|～がた|kiểu ～|HÌNH // 型|かた|kiểu ～|HÌNH // 典型的|てんけいてき|điển hình|ĐIỂN HÌNH ĐÍCH,Cách đọc trong DOCX (chưa tách On/Kun): けい／かた
+型,,,HÌNH,,大型|おおがた|Cỡ lớn|ĐẠI HÌNH // 小型|こがた|Cỡ nhỏ|TIỂU HÌNH // 新型|しんがた|Kiểu mới|TÂN HÌNH // 典型|てんけい|Điển hình|ĐIỂN HÌNH // 髪型|かみがた|kiểu tóc|PHÁT HÌNH // ～型|～がた|kiểu ～|HÌNH // 型|かた|kiểu ～|HÌNH,Cách đọc trong DOCX (chưa tách On/Kun): けい／かた
 税,,,THUẾ,,消費税|しょうひぜい|Thuế tiêu dùng|TIÊU PHÍ THUẾ // 税金|ぜいきん|Tiền thuế|THUẾ KIM // 税込|ぜいこみ|Đã bao gồm thuế|THUẾ —,Cách đọc trong DOCX (chưa tách On/Kun): ぜい
 込,,,VU/NHẬP,,"込める|こめる|Dồn vào, bao gồm|— // 人込|ひとごみ|Đám đông, đông người|NHÂN — // 振込|ふりこみ|Chuyển khoản ngân hàng|CHẤN — // 込む|こむ|Đông đúc|— // 申し込み|もうしこみ|sự đăng ký|THÂN NHẬP // ～込む|～こむ|～ vào (動詞＋込む)|NHẬP",Cách đọc trong DOCX (chưa tách On/Kun): こ・む
 価,,,GIÁ,,定価|ていか|Giá niêm yết|ĐỊNH GIÁ // 物価|ぶっか|Vật giá|VẬT GIÁ // 価格|かかく|Giá cả|GIÁ CÁCH // 価値|かち|Giá trị|GIÁ TRỊ // 評価|ひょうか|Đánh giá|BÌNH GIÁ,Cách đọc trong DOCX (chưa tách On/Kun): か／あたい
@@ -212,7 +212,7 @@
 在,,,TẠI,,現在|げんざい|Hiện tại|HIỆN TẠI // 不在|ふざい|Vắng mặt|BẤT TẠI // 存在|そんざい|Tồn tại|TỒN TẠI // 在留カード|ざいりゅうカード|thẻ lưu trú|TẠI LƯU,Cách đọc trong DOCX (chưa tách On/Kun): ざい／あ・る
 取,,,THỦ,,"取る|とる|Lấy, cầm|THỦ // 受け取る|うけとる|Nhận lấy|THỤ THỦ // 取手|とって|Tay cầm, quai xách|THỦ THỦ // 取り消す|とりけす|Hủy bỏ|THỦ TIÊU",Cách đọc trong DOCX (chưa tách On/Kun): しゅ／と・る
 預,,,DỰ,,"預ける|あずける|Gửi tiền, gửi đồ|DỰ // 預かる|あずかる|Trông nom, giữ hộ|DỰ // 預金|よきん|Tiền gửi ngân hàng|DỰ KIM",Cách đọc trong DOCX (chưa tách On/Kun): よ／あず・ける
-衣,,,Y,,"衣服|いふく|Y phục, quần áo|Y PHỤC // 衣類|いるい|Loại quần áo|Y LOẠI // 衣食住|いしょくじゅう|ăn, mặc, ở|Y THỰC TRÚ",Cách đọc trong DOCX (chưa tách On/Kun): い／ころも
+衣,,,Y,,"衣服|いふく|Y phục, quần áo|Y PHỤC // 衣類|いるい|Loại quần áo|Y LOẠI",Cách đọc trong DOCX (chưa tách On/Kun): い／ころも
 参,,,THAM,,参加|さんか|Tham gia|THAM GIA // 参考|さんこう|Tham khảo|THAM KHẢO // 参る|まいる|Đi/đến (khiêm nhường ngữ)|THAM // 参照|さんしょう|Tham chiếu|THAM CHIẾU // 参考書|さんこうしょ|Sách tham khảo|THAM KHẢO THƯ // 持参|じさん|mang theo|TRÌ THAM,Cách đọc trong DOCX (chưa tách On/Kun): さん／まい・る
 達,,,ĐẠT,,"配達|はいたつ|Giao hàng|PHỐI ĐẠT // 速達|そくたつ|Chuyển phát nhanh|TỐC ĐẠT // 上達|じょうたつ|Tiến bộ|THƯỢNG ĐẠT // 友達|ともだち|Bạn bè|HỮU ĐẠT // ～たち|～たち|Nhóm, chúng …|ĐẠT",Cách đọc trong DOCX (chưa tách On/Kun): たつ／たち
 勤,,,CẦN,,通勤|つうきん|Đi làm|THÔNG CẦN // 勤める|つとめる|Làm việc tại|CẦN // 勤務|きんむ|làm việc|CẦN VỤ // 出勤|しゅっきん|đi làm|XUẤT CẦN,Cách đọc trong DOCX (chưa tách On/Kun): きん／つと・める
@@ -224,7 +224,7 @@
 角,,,GIÁC,Góc đường,角|かど|Góc đường|GIÁC // 角度|かくど|Góc độ|GIÁC ĐỘ // 三角形|さんかくけい|Hình tam giác|TAM GIÁC HÌNH // 四角|しかく|Hình vuông|TỨ GIÁC // 三角|さんかく|Hình tam giác|TAM GIÁC // 方角|ほうがく|phương hướng|PHƯƠNG GIÁC,Cách đọc trong DOCX (chưa tách On/Kun): かく／かど
 夫,,,PHU,Chồng,"夫婦|ふうふ|Vợ chồng|PHU PHỤ // 夫妻|ふさい|Vợ chồng (trang trọng)|PHU THÊ // 丈夫|じょうぶ|Chắc chắn, bền|TRƯỢNG PHU // 夫|おっと|Chồng|PHU // 工夫|くふう|công phu, tìm cách|CÔNG PHU // 大丈夫|だいじょうぶ|không sao|ĐẠI TRƯỢNG PHU",Cách đọc trong DOCX (chưa tách On/Kun): ふ／おっと
 苦,,,KHỔ,,"苦しい|くるしい|Vất vả|KHỔ // 苦手|にがて|Yếu kém|KHỔ THỦ // 苦い|にがい|Đắng|KHỔ // 苦労|くろう|Vất vả, gian khổ|KHỔ LAO // ご苦労様|ごくろうさま|Anh/chị đã vất vả rồi|KHỔ LAO DẠNG // 苦しむ|くるしむ|đau khổ, khổ sở|KHỔ // 苦情|くじょう|phàn nàn, khiếu nại|KHỔ TÌNH",Cách đọc trong DOCX (chưa tách On/Kun): く／くる・しい／にが・い
-礼,,,LỄ,,"お礼|おれい|Sự cảm ơn|LỄ // 礼儀|れいぎ|Lễ nghi|LỄ NGHI // 失礼|しつれい|Thất lễ|THẤT LỄ // 礼金|れいきん|Tiền lễ trả cho chủ nhà khi thuê nhà|LỄ KIM // 礼|れい|lễ, cúi chào|LỄ // 礼儀正しい|れいぎただしい|lễ phép|LỄ NGHI CHÍNH",Cách đọc trong DOCX (chưa tách On/Kun): れい
+礼,,,LỄ,,"お礼|おれい|Sự cảm ơn|LỄ // 礼儀|れいぎ|Lễ nghi|LỄ NGHI // 失礼|しつれい|Thất lễ|THẤT LỄ // 礼金|れいきん|Tiền lễ trả cho chủ nhà khi thuê nhà|LỄ KIM // 礼|れい|lễ, cúi chào|LỄ",Cách đọc trong DOCX (chưa tách On/Kun): れい
 伺,,,TỨ,,"伺う|うかがう|Đến thăm, hỏi, nghe (khiêm nhường)|TỨ",Cách đọc trong DOCX (chưa tách On/Kun): し／うかが・う
 遅,,,TRÌ,,"遅れる|おくれる|Bị trễ, bị muộn|TRÌ // 遅い|おそい|Chậm, muộn|TRÌ // 遅刻|ちこく|Đến muộn, đi trễ|TRÌ KHẮC",Cách đọc trong DOCX (chưa tách On/Kun): おく・れる／おそ・い
 失,,,THẤT,,失敗|しっぱい|Thất bại|THẤT BẠI // 失業|しつぎょう|Thất nghiệp|THẤT NGHIỆP // 失礼|しつれい|Thất lễ|THẤT LỄ // 失望|しつぼう|Thất vọng|THẤT VỌNG // 失う|うしなう|đánh mất|THẤT,Cách đọc trong DOCX (chưa tách On/Kun): しつ／うしな・う
@@ -234,7 +234,7 @@
 笑,,,TIẾU,,笑う|わらう|Cười|TIẾU // 笑顔|えがお|Khuôn mặt tươi cười|TIẾU NHAN // 大笑い|おおわらい|Cười lớn|ĐẠI TIẾU,Cách đọc trong DOCX (chưa tách On/Kun): しょう／わら・う／え・む
 調,,,ĐIỀU,,"調べる|しらべる|Điều tra, tìm kiếm|ĐIỀU // 調整|ちょうせい|Điều chỉnh|ĐIỀU CHỈNH // 調子|ちょうし|Tình trạng, phong độ|ĐIỀU TỬ // 強調|きょうちょう|Nhấn mạnh|CƯỜNG ĐIỀU // 体調|たいちょう|tình trạng sức khỏe|THỂ ĐIỀU // 調味料|ちょうみりょう|gia vị|ĐIỀU VỊ LIỆU",Cách đọc trong DOCX (chưa tách On/Kun): ちょう／しら・べる
 査,,,TRA,,"調査|ちょうさ|Điều tra|ĐIỀU TRA // 検査|けんさ|Kiểm tra, xét nghiệm|KIỂM TRA",Cách đọc trong DOCX (chưa tách On/Kun): さ
-移,,,DI,,"移動|いどう|Di chuyển|DI ĐỘNG // 移る|うつる|Di chuyển, lây|DI // 移す|うつす|Chuyển, dời (tha động từ)|DI // 移転|いてん|chuyển địa điểm|DI CHUYỂN",Cách đọc trong DOCX (chưa tách On/Kun): い／うつ・る／うつ・す
+移,,,DI,,"移動|いどう|Di chuyển|DI ĐỘNG // 移る|うつる|Di chuyển, lây|DI // 移す|うつす|Chuyển, dời (tha động từ)|DI",Cách đọc trong DOCX (chưa tách On/Kun): い／うつ・る／うつ・す
 難,,,NAN,,"難しい|むずかしい|Khó|NAN // 困難|こんなん|Khó khăn|KHỐN NAN // 難問|なんもん|Câu hỏi khó|NAN VẤN // 避難|ひなん|lánh nạn, sơ tán|TỴ NAN",Cách đọc trong DOCX (chưa tách On/Kun): なん／むずか・しい
 簡,,,GIẢN,,簡単|かんたん|Đơn giản|GIẢN ĐƠN,Cách đọc trong DOCX (chưa tách On/Kun): かん
 単,,,ĐƠN,,"単語|たんご|Từ vựng|ĐƠN NGỮ // 単位|たんい|Đơn vị, tín chỉ|ĐƠN VỊ // 簡単|かんたん|đơn giản|GIẢN ĐƠN // 単に|たんに|đơn giản là, chỉ|ĐƠN",Cách đọc trong DOCX (chưa tách On/Kun): たん
@@ -247,7 +247,7 @@
 違,,,VI,,"違う|ちがう|Khác, sai|VI // 間違い|まちがい|Nhầm lẫn, sai sót|GIAN VI // 違反|いはん|Vi phạm|VI PHẢN // 間違う|まちがう|nhầm lẫn|GIAN VI // 間違える|まちがえる|nhầm|GIAN VI",Cách đọc trong DOCX (chưa tách On/Kun): い／ちが・う
 直,,,TRỰC,,"直接|ちょくせつ|Trực tiếp|TRỰC TIẾP // 直す|なおす|Sửa chữa|TRỰC // 直る|なおる|Được sửa, khỏi bệnh (tự động từ)|TRỰC // 正直|しょうじき|Thành thật, trung thực|CHÍNH TRỰC // 直線|ちょくせん|Đường thẳng|TRỰC TUYẾN // 見直す|みなおす|xem lại, đánh giá lại|KIẾN TRỰC",Cách đọc trong DOCX (chưa tách On/Kun): ちょく／じき／なお・す／なお・る
 復,,,PHỤC,,復習|ふくしゅう|Ôn tập|PHỤC TẬP // 回復|かいふく|Hồi phục|HỒI PHỤC // 往復|おうふく|Vé khứ hồi|VÃNG PHỤC // 復帰|ふっき|trở lại (vị trí cũ)|PHỤC QUY,Cách đọc trong DOCX (chưa tách On/Kun): ふく
-辞,,,TỪ,,"辞書|じしょ|Từ điển|TỪ THƯ // 辞める|やめる|Nghỉ việc, từ bỏ|TỪ // 辞職|じしょく|Từ chức|TỪ CHỨC // 辞任|じにん|từ nhiệm|TỪ NHIỆM",Cách đọc trong DOCX (chưa tách On/Kun): じ／や・める
+辞,,,TỪ,,"辞書|じしょ|Từ điển|TỪ THƯ // 辞める|やめる|Nghỉ việc, từ bỏ|TỪ // 辞職|じしょく|Từ chức|TỪ CHỨC",Cách đọc trong DOCX (chưa tách On/Kun): じ／や・める
 宿,,,TÚC,,宿題|しゅくだい|Bài tập về nhà|TÚC ĐỀ // 宿泊|しゅくはく|Trọ lại|TÚC BẠC // 下宿|げしゅく|Ở trọ|HẠ TÚC,Cách đọc trong DOCX (chưa tách On/Kun): しゅく／やど
 昨,,,TẠC,,昨日|きのう|Hôm qua|TẠC NHẬT // 昨年|さくねん|Năm ngoái|TẠC NIÊN // 昨夜|さくや|Tối qua|TẠC DẠ // 昨日|さくじつ|hôm qua (trang trọng)|TẠC NHẬT,Cách đọc trong DOCX (chưa tách On/Kun): さく
 君,,,QUÂN,"Cậu, bạn","君|きみ|Cậu, bạn|QUÂN // ～君|～くん|Hậu tố gọi tên bạn trai|QUÂN",Cách đọc trong DOCX (chưa tách On/Kun): くん／きみ
@@ -259,9 +259,9 @@
 寝,,,TẨM,,寝る|ねる|Đi ngủ|TẨM // 寝室|しんしつ|Phòng ngủ|TẨM THẤT // 昼寝|ひるね|Ngủ trưa|TRÚ TẨM // 寝坊|ねぼう|Ngủ nướng|TẨM PHƯỜNG,Cách đọc trong DOCX (chưa tách On/Kun): しん／ね・る
 痛,,,THỐNG,,"痛い|いたい|Đau|THỐNG // 痛み|いたみ|Cơn đau|THỐNG // 頭痛|ずつう|Đau đầu|ĐẦU THỐNG // 腹痛|ふくつう|Đau bụng|PHÚC THỐNG // 痛む|いたむ|Đau|THỐNG // 痛める|いためる|Làm đau, làm tổn thương|THỐNG",Cách đọc trong DOCX (chưa tách On/Kun): つう／いた・い
 熱,,,NHIỆT,Sốt,熱|ねつ|Sốt|NHIỆT // 熱心|ねっしん|Nhiệt tình|NHIỆT TÂM // 熱い|あつい|Nóng|NHIỆT // 微熱|びねつ|Sốt nhẹ|VI NHIỆT // 発熱|はつねつ|Phát sốt|PHÁT NHIỆT // 熱中|ねっちゅう|say mê|NHIỆT TRUNG,Cách đọc trong DOCX (chưa tách On/Kun): ねつ／あつ・い
-虫,,,TRÙNG,Côn trùng,虫|むし|Côn trùng|TRÙNG // 虫歯|むしば|Sâu răng|TRÙNG XỈ // 害虫|がいちゅう|Côn trùng có hại|HẠI TRÙNG // 幼虫|ようちゅう|ấu trùng|ẤU TRÙNG // 昆虫|こんちゅう|côn trùng|CÔN TRÙNG // 防虫剤|ぼうちゅうざい|thuốc chống côn trùng|PHÒNG TRÙNG TỄ,Cách đọc trong DOCX (chưa tách On/Kun): ちゅう／むし
+虫,,,TRÙNG,Côn trùng,虫|むし|Côn trùng|TRÙNG // 虫歯|むしば|Sâu răng|TRÙNG XỈ // 害虫|がいちゅう|Côn trùng có hại|HẠI TRÙNG // 昆虫|こんちゅう|côn trùng|CÔN TRÙNG,Cách đọc trong DOCX (chưa tách On/Kun): ちゅう／むし
 歯,,,XỈ,Răng,歯並び|はならび|Hàm răng đều|XỈ TỊNH // 歯|は|Răng|XỈ // 歯科|しか|Nha khoa|XỈ KHOA // 歯医者|はいしゃ|Nha sĩ|XỈ Y GIẢ,Cách đọc trong DOCX (chưa tách On/Kun): し／は
-治,,,TRỊ,,政治|せいじ|Chính trị|CHÍNH TRỊ // 治療|ちりょう|Trị liệu|TRỊ LIỆU // 治る|なおる|Khỏi bệnh|TRỊ // 治す|なおす|Chữa bệnh|TRỊ // 政治家|せいじか|chính trị gia|CHÍNH TRỊ GIA // 自治体|じちたい|chính quyền địa phương|TỰ TRỊ THỂ // 治安|ちあん|trị an|TRỊ AN // 治める|おさめる|cai trị|TRỊ,Cách đọc trong DOCX (chưa tách On/Kun): じ／なお・る
+治,,,TRỊ,,政治|せいじ|Chính trị|CHÍNH TRỊ // 治療|ちりょう|Trị liệu|TRỊ LIỆU // 治る|なおる|Khỏi bệnh|TRỊ // 治す|なおす|Chữa bệnh|TRỊ // 政治家|せいじか|chính trị gia|CHÍNH TRỊ GIA // 治める|おさめる|cai trị|TRỊ,Cách đọc trong DOCX (chưa tách On/Kun): じ／なお・る
 汚,,,Ô,,汚い|きたない|Bẩn|Ô // 汚れる|よごれる|Bị bẩn|Ô // 汚染|おせん|Ô nhiễm|Ô NHIỄM // 汚す|よごす|Làm bẩn|Ô,Cách đọc trong DOCX (chưa tách On/Kun): お／きたな・い／よご・れる
 並,,,TỊNH,,"並ぶ|ならぶ|Xếp hàng|TỊNH // 並べる|ならべる|Sắp xếp|TỊNH // 並木|なみき|Hàng cây ven đường|TỊNH MỘC // 並|なみ|loại thường, bình thường|TỊNH",Cách đọc trong DOCX (chưa tách On/Kun): へい／なら・ぶ／なら・べる
 他,,,THA,,"その他|そのた|Cái khác|THA // 他人|たにん|Người khác, người dưng|THA NHÂN // ほか|ほか|Khác, ngoài ra|THA // 他|ほか|khác|THA",Cách đọc trong DOCX (chưa tách On/Kun): た／ほか
@@ -269,13 +269,13 @@
 酒,,,TỬU,,お酒|おさけ|Rượu|TỬU // 酒屋|さかや|Quán rượu|TỬU ỐC // 日本酒|にほんしゅ|Rượu Nhật|NHẬT BẢN TỬU // 料理酒|りょうりしゅ|Rượu nấu ăn|LIỆU LÝ TỬU // 居酒屋|いざかや|Quán nhậu|CƯ TỬU ỐC // 飲酒|いんしゅ|Uống rượu|ẨM TỬU // 酒|さけ|rượu|TỬU,Cách đọc trong DOCX (chưa tách On/Kun): しゅ／さけ
 吸,,,HẤP,,吸う|すう|Hút|HẤP // 呼吸|こきゅう|Hô hấp|HÔ HẤP // 吸収|きゅうしゅう|hấp thụ|HẤP THU,Cách đọc trong DOCX (chưa tách On/Kun): きゅう／す・う
 欲,,,DỤC,,欲しい|ほしい|Muốn|DỤC // 食欲|しょくよく|Thèm ăn|THỰC DỤC // 意欲|いよく|Ý muốn|Ý DỤC,Cách đọc trong DOCX (chưa tách On/Kun): よく／ほ・しい
-眠,,,MIÊN,,睡眠|すいみん|Giấc ngủ|THỤY MIÊN // 眠い|ねむい|Buồn ngủ|MIÊN // 眠る|ねむる|Ngủ say|MIÊN // 不眠|ふみん|Mất ngủ|BẤT MIÊN // 睡眠不足|すいみんぶそく|Thiếu ngủ|THỤY MIÊN BẤT TÚC // 不眠症|ふみんしょう|chứng mất ngủ|BẤT MIÊN CHỨNG,Cách đọc trong DOCX (chưa tách On/Kun): みん／ねむ・い／ねむ・る
+眠,,,MIÊN,,睡眠|すいみん|Giấc ngủ|THỤY MIÊN // 眠い|ねむい|Buồn ngủ|MIÊN // 眠る|ねむる|Ngủ say|MIÊN // 不眠|ふみん|Mất ngủ|BẤT MIÊN // 睡眠不足|すいみんぶそく|Thiếu ngủ|THỤY MIÊN BẤT TÚC,Cách đọc trong DOCX (chưa tách On/Kun): みん／ねむ・い／ねむ・る
 疲,,,BÌ,,"疲れる|つかれる|Mệt mỏi|BÌ // 疲労|ひろう|Mệt mỏi, kiệt sức|BÌ LAO",Cách đọc trong DOCX (chưa tách On/Kun): ひ／つか・れる
 息,,,TỨC,Hơi thở,"息|いき|Hơi thở|TỨC // 息子|むすこ|Con trai|TỨC TỬ // 息切れ|いきぎれ|Hụt hơi, đứt hơi|TỨC THIẾT // 娘|むすめ|Con gái|NƯƠNG // 休息|きゅうそく|nghỉ ngơi|HƯU TỨC",Cách đọc trong DOCX (chưa tách On/Kun): そく／いき
 呼,,,HÔ,,"呼ぶ|よぶ|Gọi|HÔ // 呼吸|こきゅう|Hô hấp|HÔ HẤP // 呼び出し|よびだし|Gọi ra, triệu tập|HÔ XUẤT // 呼びかける|よびかける|kêu gọi|HÔ",Cách đọc trong DOCX (chưa tách On/Kun): こ／よ・ぶ
-厚,,,HẬU,,厚い|あつい|Dày|HẬU // 濃厚|のうこう|Đậm đà|NỒNG HẬU // 福利厚生|ふくりこうせい|phúc lợi|PHÚC LỢI HẬU SINH,Cách đọc trong DOCX (chưa tách On/Kun): こう／あつ・い
+厚,,,HẬU,,厚い|あつい|Dày|HẬU // 濃厚|のうこう|Đậm đà|NỒNG HẬU,Cách đọc trong DOCX (chưa tách On/Kun): こう／あつ・い
 泣,,,KHẤP,,泣く|なく|Khóc|KHẤP // 泣き声|なきごえ|Tiếng khóc|KHẤP THANH,Cách đọc trong DOCX (chưa tách On/Kun): きゅう／な・く
-鳴,,,MINH,,"鳴く|なく|Hót, kêu|MINH // 鳴る|なる|Reo, kêu|MINH // 悲鳴|ひめい|Tiếng la hét|BI MINH // 鳴らす|ならす|làm kêu, bấm (chuông)|MINH // 鳴き声|なきごえ|tiếng kêu|MINH THANH // 怒鳴る|どなる|quát mắng|NỘ MINH",Cách đọc trong DOCX (chưa tách On/Kun): めい／な・く
+鳴,,,MINH,,"鳴く|なく|Hót, kêu|MINH // 鳴る|なる|Reo, kêu|MINH // 悲鳴|ひめい|Tiếng la hét|BI MINH // 鳴らす|ならす|làm kêu, bấm (chuông)|MINH // 鳴き声|なきごえ|tiếng kêu|MINH THANH",Cách đọc trong DOCX (chưa tách On/Kun): めい／な・く
 初,,,SƠ,,"初め|はじめ|Ban đầu, lúc đầu|SƠ // 初めて|はじめて|Lần đầu tiên|SƠ // 初級|しょきゅう|Sơ cấp|SƠ CẤP // 最初|さいしょ|Đầu tiên|TỐI SƠ",Cách đọc trong DOCX (chưa tách On/Kun): しょ／はじ・め／はじ・めて
 泊,,,BẠC,,一泊|いっぱく|Trọ một đêm|NHẤT BẠC // 泊まる|とまる|Trọ lại|BẠC // 泊める|とめる|Cho trọ|BẠC,Cách đọc trong DOCX (chưa tách On/Kun): はく／と・まる
 葉,,,DIỆP,Lá cây,葉|は|Lá cây|DIỆP // 言葉|ことば|Từ ngữ|NGÔN DIỆP // 紅葉|もみじ|Lá đỏ|HỒNG DIỆP // 葉書|はがき|Bưu thiếp|DIỆP THƯ // 紅葉|こうよう|lá đỏ mùa thu|HỒNG DIỆP,Cách đọc trong DOCX (chưa tách On/Kun): よう／は
@@ -297,11 +297,11 @@
 課,,,KHÓA,"Bài, khóa, phòng","課長|かちょう|Trưởng phòng|KHÓA TRƯỞNG // 日課|にっか|Công việc hằng ngày|NHẬT KHÓA // 第一課|だいいっか|Bài số 1|ĐỆ NHẤT KHÓA // 課|か|Bài, khóa, phòng|KHÓA",Cách đọc trong DOCX (chưa tách On/Kun): か
 球,,,CẦU,,"地球|ちきゅう|Trái Đất|ĐỊA CẦU // 電球|でんきゅう|Bóng đèn điện|ĐIỆN CẦU // 野球|やきゅう|Bóng chày|DÃ CẦU // 卓球|たっきゅう|Bóng bàn|TRÁC CẦU // 球|きゅう／たま|quả cầu, quả bóng|CẦU",Cách đọc trong DOCX (chưa tách On/Kun): きゅう／たま
 決,,,QUYẾT,,決まる|きまる|Được quyết định (tự động từ)|QUYẾT // 決める|きめる|Quyết định (tha động từ)|QUYẾT // 決定|けってい|Quyết định|QUYẾT ĐỊNH // 解決|かいけつ|Giải quyết|GIẢI QUYẾT // 決して|けっして|Nhất quyết không|QUYẾT,Cách đọc trong DOCX (chưa tách On/Kun): き・める／き・まる
-勝,,,THẮNG,,勝つ|かつ|Thắng|THẮNG // 勝敗|しょうはい|Thắng bại|THẮNG BẠI // 優勝|ゆうしょう|Vô địch|ƯU THẮNG // 決勝|けっしょう|Trận chung kết|QUYẾT THẮNG // 勝利|しょうり|Thắng lợi|THẮNG LỢI // 1勝|1しょう|1 trận thắng|THẮNG // 勝手|かって|tùy tiện|THẮNG THỦ,Cách đọc trong DOCX (chưa tách On/Kun): しょう／か・つ
+勝,,,THẮNG,,勝つ|かつ|Thắng|THẮNG // 勝敗|しょうはい|Thắng bại|THẮNG BẠI // 優勝|ゆうしょう|Vô địch|ƯU THẮNG // 決勝|けっしょう|Trận chung kết|QUYẾT THẮNG // 勝利|しょうり|Thắng lợi|THẮNG LỢI // 勝手|かって|tùy tiện|THẮNG THỦ,Cách đọc trong DOCX (chưa tách On/Kun): しょう／か・つ
 対,,,ĐỐI,,"反対|はんたい|Phản đối|PHẢN ĐỐI // ～対～|～たい～|Tỉ số … đối …|ĐỐI // 対策|たいさく|Đối sách|ĐỐI SÁCH // ～に対して|～にたいして|Đối với …|ĐỐI // 絶対に|ぜったいに|nhất định, tuyệt đối|TUYỆT ĐỐI // 対象|たいしょう|Đối tượng|ĐỐI TƯỢNG",Cách đọc trong DOCX (chưa tách On/Kun): たい／つい
 流,,,LƯU,,"流行|りゅうこう|Lưu hành, thịnh hành|LƯU HÀNH // 流れる|ながれる|Chảy, lan truyền (tự động từ)|LƯU // 流す|ながす|Làm chảy, cho chảy (tha động từ)|LƯU // 流行る|はやる|Thịnh hành, lan rộng|LƯU HÀNH // 交流|こうりゅう|giao lưu|GIAO LƯU",Cách đọc trong DOCX (chưa tách On/Kun): りゅう／なが・れる
 負,,,PHỤ,,"勝負|しょうぶ|Thắng thua|THẮNG PHỤ // 負ける|まける|Thua|PHỤ // 負担|ふたん|gánh nặng, chịu (chi phí)|PHỤ ĐẢM // 負傷|ふしょう|bị thương|PHỤ THƯƠNG // 勝ち負け|かちまけ|thắng thua|THẮNG PHỤ // 負う|おう|gánh chịu|PHỤ",Cách đọc trong DOCX (chưa tách On/Kun): ふ／ま・ける／お・う
-投,,,ĐẦU,,"投手|とうしゅ|Người ném bóng|ĐẦU THỦ // 投げる|なげる|Ném|ĐẦU // 投書|とうしょ|gửi thư (cho báo)|ĐẦU THƯ // 投稿|とうこう|đăng bài, gửi bài|ĐẦU CẢO",Cách đọc trong DOCX (chưa tách On/Kun): とう／な・げる
+投,,,ĐẦU,,"投手|とうしゅ|Người ném bóng|ĐẦU THỦ // 投げる|なげる|Ném|ĐẦU // 投稿|とうこう|đăng bài, gửi bài|ĐẦU CẢO",Cách đọc trong DOCX (chưa tách On/Kun): とう／な・げる
 果,,,QUẢ,,"結果|けっか|Kết quả|KẾT QUẢ // 果物|くだもの|Hoa quả|QUẢ VẬT // 果実|かじつ|Quả, trái cây|QUẢ THỰC // 効果|こうか|hiệu quả|HIỆU QUẢ",Cách đọc trong DOCX (chưa tách On/Kun): か／は・たす
 戦,,,CHIẾN,,"戦争|せんそう|Chiến tranh|CHIẾN TRANH // 戦う|たたかう|Chiến đấu|CHIẾN // 戦後|せんご|Sau chiến tranh|CHIẾN HẬU // 戦い|たたかい|trận chiến|CHIẾN // 作戦|さくせん|tác chiến, chiến lược|TÁC CHIẾN // 観戦|かんせん|xem thi đấu|QUAN CHIẾN // 挑戦|ちょうせん|Thử thách|KHIÊU CHIẾN",Cách đọc trong DOCX (chưa tách On/Kun): せん／たたか・う
 経,,,KINH,,"経済|けいざい|Kinh tế|KINH TẾ // 経験|けいけん|Kinh nghiệm|KINH NGHIỆM // 経営|けいえい|Quản lý kinh doanh|KINH DOANH // 経る|へる|Trải qua|KINH // 経つ|たつ|Thời gian trôi qua|KINH // 経由|けいゆ|đi qua, quá cảnh|KINH DO",Cách đọc trong DOCX (chưa tách On/Kun): けい／きょう／へ・る
@@ -313,8 +313,8 @@
 相,,,TƯƠNG,,"相談|そうだん|Thảo luận|TƯƠNG ĐÀM // 相手|あいて|Đối phương|TƯƠNG THỦ // 首相|しゅしょう|Thủ tướng|THỦ TƯỚNG // 相撲|すもう|sumo|TƯƠNG PHÁC // 相当|そうとう|Tương đương, khá là|TƯƠNG ĐƯƠNG",Cách đọc trong DOCX (chưa tách On/Kun): そう／あい
 化,,,HÓA,,文化|ぶんか|Văn hóa|VĂN HÓA // 化学|かがく|Hóa học|HÓA HỌC // 化粧|けしょう|Trang điểm|HÓA TRANG // 高齢化社会|こうれいかしゃかい|Xã hội già hóa|CAO LINH HÓA XÃ HỘI // 高齢化|こうれいか|Già hóa dân số|CAO LINH HÓA // 化粧品|けしょうひん|mỹ phẩm|HÓA TRANG PHẨM // ～化|～か|～ hóa|HÓA // 変化|へんか|Thay đổi|BIẾN HÓA,Cách đọc trong DOCX (chưa tách On/Kun): か／け／ば・ける
 比,,,TỶ,,比較|ひかく|So sánh|TỶ GIẢO // 比べ|くらべ|Sự so sánh|TỶ // 比べる|くらべる|So sánh|TỶ,Cách đọc trong DOCX (chưa tách On/Kun): ひ／くら・べる
-原,,,NGUYÊN,,"原料|げんりょう|Nguyên liệu|NGUYÊN LIỆU // 原因|げんいん|Nguyên nhân|NGUYÊN NHÂN // 原子|げんし|Nguyên tử|NGUYÊN TỬ // 野原|のはら|cánh đồng, bãi cỏ|DÃ NGUYÊN // 原っぱ|はらっぱ|bãi đất trống, bãi cỏ|NGUYÊN // 原宿|はらじゅく|Harajuku (địa danh)|NGUYÊN TÚC",Cách đọc trong DOCX (chưa tách On/Kun): げん／はら
-因,,,NHÂN,,原因|げんいん|Nguyên nhân|NGUYÊN NHÂN // 因果関係|いんがかんけい|quan hệ nhân quả|NHÂN QUẢ QUAN HỆ,Cách đọc trong DOCX (chưa tách On/Kun): いん／よ・る
+原,,,NGUYÊN,,"原料|げんりょう|Nguyên liệu|NGUYÊN LIỆU // 原因|げんいん|Nguyên nhân|NGUYÊN NHÂN // 原子|げんし|Nguyên tử|NGUYÊN TỬ // 野原|のはら|cánh đồng, bãi cỏ|DÃ NGUYÊN // 原っぱ|はらっぱ|bãi đất trống, bãi cỏ|NGUYÊN",Cách đọc trong DOCX (chưa tách On/Kun): げん／はら
+因,,,NHÂN,,原因|げんいん|Nguyên nhân|NGUYÊN NHÂN,Cách đọc trong DOCX (chưa tách On/Kun): いん／よ・る
 際,,,TẾ,,"国際|こくさい|Quốc tế|QUỐC TẾ // 交際|こうさい|Giao tế, mối quan hệ|GIAO TẾ // 実際|じっさい|Thực tế|THỰC TẾ",Cách đọc trong DOCX (chưa tách On/Kun): さい／きわ
 議,,,NGHỊ,,"会議|かいぎ|Cuộc họp|HỘI NGHỊ // 議員|ぎいん|Nghị viên|NGHỊ VIÊN // 議論|ぎろん|tranh luận|NGHỊ LUẬN // 不思議|ふしぎ|kỳ lạ, khó hiểu|BẤT TƯ NGHỊ",Cách đọc trong DOCX (chưa tách On/Kun): ぎ
 活,,,HOẠT,,"生活|せいかつ|Sinh hoạt, cuộc sống|SINH HOẠT // 活動|かつどう|Hoạt động|HOẠT ĐỘNG // 活発|かっぱつ|Hoạt bát, sôi nổi|HOẠT PHÁT // 就職活動|しゅうしょくかつどう|hoạt động tìm việc|TỰU CHỨC HOẠT ĐỘNG // 活用|かつよう|tận dụng, vận dụng|HOẠT DỤNG",Cách đọc trong DOCX (chưa tách On/Kun): かつ／い・きる
@@ -322,7 +322,7 @@
 政,,,CHÍNH,,政治家|せいじか|Chính trị gia|CHÍNH TRỊ GIA // 政権|せいけん|Chính quyền|CHÍNH QUYỀN // 政治|せいじ|Chính trị|CHÍNH TRỊ // 政府|せいふ|chính phủ|CHÍNH PHỦ,Cách đọc trong DOCX (chưa tách On/Kun): せい／しょう／まつりごと
 府,,,PHỦ,,"政府|せいふ|Chính phủ|CHÍNH PHỦ // ～府|～ふ|phủ ～ (Osaka, Kyoto)|PHỦ // 都道府県|とどうふけん|các tỉnh thành (Nhật Bản)|ĐÔ ĐẠO PHỦ HUYỆN",Cách đọc trong DOCX (chưa tách On/Kun): ふ
 改,,,CẢI,,"改正|かいせい|Cải chính, sửa đổi|CẢI CHÍNH // 改札|かいさつ|Soát vé|CẢI TRÁT // 改めて|あらためて|một lần nữa, lại|CẢI",Cách đọc trong DOCX (chưa tách On/Kun): かい／あらた・める
-否,,,PHỦ,,否定|ひてい|Phủ định|PHỦ ĐỊNH // 否定的|ひていてき|Mang tính phủ định|PHỦ ĐỊNH ĐÍCH // 安否|あんぴ|sự an nguy|AN PHỦ,Cách đọc trong DOCX (chưa tách On/Kun): ひ／いな
+否,,,PHỦ,,否定|ひてい|Phủ định|PHỦ ĐỊNH // 否定的|ひていてき|Mang tính phủ định|PHỦ ĐỊNH ĐÍCH,Cách đọc trong DOCX (chưa tách On/Kun): ひ／いな
 的,,,ĐÍCH,,目的|もくてき|Mục đích|MỤC ĐÍCH // 積極的|せっきょくてき|Tích cực|TÍCH CỰC ĐÍCH // 国際的|こくさいてき|Mang tính quốc tế|QUỐC TẾ ĐÍCH // 個人的|こじんてき|Mang tính cá nhân|CÁ NHÂN ĐÍCH // ～的|～てき|Mang tính …|ĐÍCH // 的確|てきかく|chính xác|ĐÍCH XÁC // 伝統的|でんとうてき|mang tính truyền thống|TRUYỀN THỐNG ĐÍCH,Cách đọc trong DOCX (chưa tách On/Kun): てき／まと
 実,,,THỰC,,実験|じっけん|Thực nghiệm|THỰC NGHIỆM // 事実|じじつ|Sự thật|SỰ THỰC // 実際|じっさい|Thực tế|THỰC TẾ // 実は|じつは|Thực ra là|THỰC // 実|み|quả|THỰC // 実現|じつげん|Thực hiện được|THỰC HIỆN,Cách đọc trong DOCX (chưa tách On/Kun): じつ／み
 欠,,,KHIẾM,,"欠点|けってん|Khuyết điểm|KHIẾM ĐIỂM // 欠席|けっせき|Vắng mặt|KHIẾM TỊCH // 欠ける|かける|Thiếu, khuyết|KHIẾM",Cách đọc trong DOCX (chưa tách On/Kun): けつ／か・ける
