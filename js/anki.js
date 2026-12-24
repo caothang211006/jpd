@@ -43,7 +43,7 @@
     return o.w && o.m ? o : null;
   }
   function extraKey(x) { return JPDDecks.normKey(x.w) + '|' + JPDDecks.normKey(x.k || x.w); }
-  var extras = (function () {
+  function loadExtras() {
     var o = readJSON(KEY_X), out = { version: 1, decks: {} };
     if (o && o.decks && typeof o.decks === 'object' && !Array.isArray(o.decks)) {
       Object.keys(o.decks).forEach(function (id) {
@@ -51,7 +51,8 @@
       });
     }
     return out;
-  })();
+  }
+  var extras = loadExtras();
   function saveExtras() { return writeJSON(KEY_X, extras); }
   function mergeExtras(inc) {
     Object.keys(inc || {}).forEach(function (id) {
@@ -73,12 +74,13 @@
   function setResult(id, res) { results[id] = res; applyExtras(id); }
 
   /* deck "Của tôi": đọc khóa riêng, sai cấu trúc thì coi như rỗng (không ghi đè) */
-  var mydecks = (function () {
+  function loadMy() {
     var o = readJSON(KEY_MY);
     if (!o) return { version: 1, decks: [] };
     var v = JPDDecks.my.validate(o);
     return v.ok ? { version: 1, decks: v.decks } : { version: 1, decks: [], broken: true };
-  })();
+  }
+  var mydecks = loadMy();
   mydecks.decks.forEach(function (d) { JPDDecks.register(JPDDecks.my.decl(d)); });
   function saveMy(list) {
     if (mydecks.broken) return 'Dữ liệu deck "Của tôi" trong trình duyệt bị hỏng, không ghi để tránh mất thêm.';
@@ -272,6 +274,25 @@
     load: function (s) { settings = normSettings(merge(DEFAULTS, s || {})); return settings; } };
   window.AnkiExtras = { clean: cleanExtra };
   window.AnkiBackup = { parse: function (t) { return parseFullBackup(t); } };   // cho tools/srs-test.js
+
+  /* -------------------------------------------------------- nhiều tab */
+  /* Mỗi tab giữ dữ liệu trong bộ nhớ và ghi lại cả khóa, nên khi tab khác vừa lưu
+     thì phải nạp lại ngay, không thì lần lưu sau sẽ ghi đè mất tiến độ của tab kia.
+     Sự kiện 'storage' chỉ bắn ở các tab KHÔNG ghi. key = null là xóa sạch. */
+  if (window.addEventListener) window.addEventListener('storage', function (e) {   // test Node không có
+    var k = e.key;
+    if (k !== null && [KEY_P, KEY_S, KEY_F, KEY_MY, KEY_X].indexOf(k) < 0) return;
+    if (k === null || k === KEY_P) progress = readJSON(KEY_P) || SRS.emptyProgress();
+    if (k === null || k === KEY_S) settings = normSettings(merge(DEFAULTS, readJSON(KEY_S) || {}));
+    if (k === null || k === KEY_F) filters = readJSON(KEY_F) || { v: 1, decks: {} };
+    if (k === null || k === KEY_X) { extras = loadExtras(); Object.keys(results).forEach(applyExtras); }
+    if (k === null || k === KEY_MY) { mydecks = loadMy(); syncMyDecks(); }
+    undo = null;                        // hoàn tác bản chụp cũ sẽ xóa mất việc tab kia vừa làm
+    // vẽ lại trang Ôn Anki đang mở, trừ khi đang gõ dở trong ô nhập
+    var typing = Array.prototype.some.call(document.querySelectorAll('textarea, input[type="text"]'),
+      function (el) { return el.value !== el.defaultValue; });
+    if (/^#\/anki/.test(location.hash) && !typing) window.dispatchEvent(new Event('hashchange'));
+  });
 
   /* ------------------------------------------------------------ router */
   window.Views.anki = function (root, parts) {
