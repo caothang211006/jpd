@@ -424,10 +424,27 @@
       (kanji ? 'Kanji | Cách đọc | Nghĩa | Âm Hán Việt' : 'Kotoba (kana) | Nghĩa | Kanji | Âm Hán Việt | Nhóm động từ | Ví dụ | Dịch ví dụ') +
       '. Cột cuối không có thì bỏ, ô trống giữa bảng ghi dấu -.</p>' +
       '<div class="toolbar"><button class="btn" id="ankiXPaste">Thêm cả bảng</button></div>' +
-      (list.length ? '<div class="anki-label">Từ đã thêm (' + list.length + ')</div><div class="anki-susp">' + list.map(function (x, i) {
-        return '<div class="anki-susp-row"><span class="jp">' + esc(x.w) + (x.k ? '（' + esc(x.k) + '）' : '') + '</span>' +
-          '<span class="anki-susp-dir">' + esc(x.m) + '</span><button class="btn btn-sm" data-xdel="' + i + '">Xóa</button></div>';
-      }).join('') + '</div>' : '') + '</div>';
+      addedList(decl, list) + '</div>';
+  }
+  /* Danh sách từ đã thêm: ẩn mặc định, bấm nút mới hiện; giữ trạng thái mở khi vẽ lại (xóa từ). */
+  var xOpen = {};                   // deck id -> đang mở
+  var EX_RE = /^([\s\S]*?)\s*\(([^()]*[\u3040-\u30ff\u3400-\u9fff][^()]*) — ([^()]*)\)$/;   // "nghĩa (ví dụ — dịch)"
+  function addedList(decl, list) {
+    if (!list.length) return '';
+    var kanji = decl.kind === 'kanji', open = !!xOpen[decl.id];
+    var hasHv = list.some(function (x) { return x.hv; }), hasVt = list.some(function (x) { return x.vt; });
+    var rows = list.map(function (x, i) {
+      var ex = EX_RE.exec(x.m);
+      return '<tr><td>' + (i + 1) + '</td><td class="jp anki-xword">' + esc(x.w) + '</td><td class="jp">' + esc(x.k) + '</td>' +
+        '<td>' + esc(ex ? ex[1] : x.m) + (ex ? '<div class="anki-xex"><span class="jp">' + esc(ex[2]) + '</span><br>' + esc(ex[3]) + '</div>' : '') + '</td>' +
+        (hasHv ? '<td>' + esc(x.hv) + '</td>' : '') + (hasVt ? '<td>' + esc(x.vt) + '</td>' : '') +
+        '<td><button class="btn btn-sm" data-xdel="' + i + '">Xóa</button></td></tr>';
+    }).join('');
+    return '<div class="toolbar"><button class="btn" id="ankiXToggle" aria-expanded="' + open + '" aria-controls="ankiXList">' +
+      (open ? 'Ẩn' : 'Xem') + ' từ đã thêm (' + list.length + ')</button></div>' +
+      '<div class="anki-tablewrap anki-xlist" id="ankiXList"' + (open ? '' : ' hidden') + '><table class="anki-table"><thead><tr><th>#</th>' +
+      '<th>' + (kanji ? 'Kanji' : 'Từ') + '</th><th>Cách đọc</th><th>Nghĩa</th>' + (hasHv ? '<th>Hán Việt</th>' : '') +
+      (hasVt ? '<th>Nhóm</th>' : '') + '<th></th></tr></thead><tbody>' + rows + '</tbody></table></div>';
   }
   function bindExtra(root, decl) {
     var btn = root.querySelector('#ankiXAdd');
@@ -493,6 +510,14 @@
     btn.addEventListener('click', add);
     each(root, '.anki-panel input[type="text"]', function (el) {
       el.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); add(); } });
+    });
+    var tg = root.querySelector('#ankiXToggle');
+    if (tg) tg.addEventListener('click', function () {
+      var open = !xOpen[decl.id];
+      xOpen[decl.id] = open;
+      tg.setAttribute('aria-expanded', open ? 'true' : 'false');
+      tg.textContent = (open ? 'Ẩn' : 'Xem') + ' từ đã thêm (' + (extras.decks[decl.id] || []).length + ')';
+      root.querySelector('#ankiXList').hidden = !open;
     });
     on(root, '[data-xdel]', 'click', function (b) {
       var list = extras.decks[decl.id] || [];

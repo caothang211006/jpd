@@ -704,3 +704,9 @@ ruby { ruby-position: over; }
 .anki-ex { margin: 22px auto 0; padding: 10px 16px; width: fit-content; max-width: 100%; box-sizing: border-box; background: var(--panel-2); border-radius: 10px; }
 .anki-ex .card-ex { margin-top: 0; }
 .anki-ex .card-ex-vi { margin-top: 2px; }
+
+/* Ôn Anki: bảng từ đã thêm */
+.anki-xlist[hidden] { display: none; }
+.anki-xlist td { vertical-align: top; }
+.anki-xlist .anki-xword { font-size: 1.15em; white-space: nowrap; }
+.anki-xex { margin-top: 4px; font-size: .85em; opacity: .7; }
