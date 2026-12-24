@@ -58,6 +58,14 @@
     n.s = 'review'; n.st = 0; n.iv = capIv(iv); n.dd = dayIndex(now) + n.iv; delete n.due;
     return n;
   }
+  /* Ôn sớm (chưa tới hạn): chỉ cộng phần giãn thêm theo tỉ lệ thời gian đã chờ, để lịch không bị
+     thổi phồng. Đúng hạn hoặc quá hạn: giữ nguyên khoảng tính được. Không bao giờ ngắn hơn khoảng cũ. */
+  function scaleEarly(c, full, now) {
+    var old = c.iv || 1;
+    if (c.dd === undefined || dayIndex(now) >= c.dd) return full;
+    var waited = Math.max(0, old - (c.dd - dayIndex(now)));
+    return Math.max(old, Math.round(old + (full - old) * waited / old));
+  }
   function toStep(n, steps, i, now) {
     n.st = i; n.due = now + steps[i] * MIN; delete n.dd;
     return n;
@@ -87,6 +95,7 @@
 
     // review
     var iv = reviewIntervals(n);
+    for (var k in iv) iv[k] = scaleEarly(n, iv[k], now);
     if (rating === AGAIN) {
       n.l = (n.l || 0) + 1;
       n.e = clampEase(n.e + C.EASE_AGAIN);
@@ -180,7 +189,7 @@
       return false;
     }
 
-    var learn = [], ahead = [], laterLearn = [], review = [], fresh = [], buriedN = 0, suspN = 0;
+    var learn = [], ahead = [], laterLearn = [], review = [], fresh = [], early = [], buriedN = 0, suspN = 0;
     cards.forEach(function (c) {
       if (susp[c.id]) { suspN++; return; }
       var p = pc[c.id];
@@ -191,13 +200,20 @@
         return;
       }
       if (buried(c)) { buriedN++; return; }
-      if (isReview(p)) { if (p.dd <= today) review.push(c); return; }
+      if (isReview(p)) {
+        if (p.dd <= today) review.push(c);
+        // ôn sớm: còn "đang học" (khoảng ôn ngắn) và đã chờ ít nhất 1 ngày (cùng ngày thì không giãn được)
+        else if ((p.iv || 0) < C.SOLID_IV && today - (p.dd - p.iv) >= 1) early.push(c);
+        return;
+      }
       if (!p) fresh.push(c);
     });
     learn.sort(function (a, b) { return pc[a.id].due - pc[b.id].due || cmp(a.id, b.id); });
     ahead.sort(function (a, b) { return pc[a.id].due - pc[b.id].due || cmp(a.id, b.id); });
     laterLearn.sort(function (a, b) { return pc[a.id].due - pc[b.id].due; });
     review.sort(function (a, b) { return pc[a.id].dd - pc[b.id].dd || cmp(a.id, b.id); });
+
+    early.sort(function (a, b) { return pc[a.id].dd - pc[b.id].dd || cmp(a.id, b.id); });
 
     // days.bn / days.br: số thẻ "học thêm" người dùng xin thêm trong ngày (nút Học thêm)
     var bn = days.bn || 0, br = days.br || 0;
@@ -207,7 +223,7 @@
     review = review.slice(0, revLeft);
     fresh = fresh.slice(0, newLeft);
     return {
-      learn: learn, ahead: ahead, review: review, fresh: fresh, laterLearn: laterLearn,
+      learn: learn, ahead: ahead, review: review, fresh: fresh, early: early, laterLearn: laterLearn,
       nextLearnDue: laterLearn.length ? pc[laterLearn[0].id].due : null,
       counts: {
         learn: learn.length + ahead.length + laterLearn.length, review: review.length, fresh: fresh.length,

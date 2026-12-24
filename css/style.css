@@ -710,3 +710,8 @@ ruby { ruby-position: over; }
 .anki-xlist td { vertical-align: top; }
 .anki-xlist .anki-xword { font-size: 1.15em; white-space: nowrap; }
 .anki-xex { margin-top: 4px; font-size: .85em; opacity: .7; }
+
+/* Ôn Anki: thẻ deck gọn (nút Học cạnh tên; bấm tên để vào bộ lọc và danh sách) */
+.anki-deck-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.anki-deck-head .btn { text-decoration: none; }
+.anki-deck .anki-deck-meta { margin-bottom: 0; }

@@ -355,7 +355,8 @@
         var row = results[d.id] ? JPDDecks.summarize(d, results[d.id], progress, limits(d.id), deckFilter(d.id), now, SRS)
                                 : { status: 'loading', text: 'Đang tải…' };
         h += '<div class="anki-deck" data-status="' + esc(row.status) + '">' +
-          '<div class="anki-deck-head"><a class="anki-deck-name" href="#/anki/' + esc(d.id) + '">' + esc(d.label) + '</a></div>';
+          '<div class="anki-deck-head"><a class="anki-deck-name" href="#/anki/' + esc(d.id) + '">' + esc(d.label) + '</a>' +
+          (row.status === 'ok' ? '<a class="btn btn-sm primary" href="#/anki/' + esc(d.id) + '/study">Học</a>' : '') + '</div>';
         if (row.status !== 'ok') {
           h += '<div class="anki-deck-status">' + esc(row.text) + '</div>';
         } else {
@@ -364,10 +365,7 @@
               count('anki-n-due', row.review, 'đến hạn') + '</div>' +
             '<div class="anki-deck-meta">' + row.total + ' thẻ' + (row.suspended ? ' · ' + row.suspended + ' đã bỏ' : '') +
               (results[d.id].warnings && results[d.id].warnings.length ? ' · ' + results[d.id].warnings.length + ' cảnh báo' : '') +
-              (filterActive(d) ? ' · đang lọc' : '') + '</div>' +
-            '<div class="anki-deck-actions"><a class="btn btn-sm primary" href="#/anki/' + esc(d.id) + '/study">Học</a>' +
-            '<a class="btn btn-sm" href="#/anki/' + esc(d.id) + '">Bộ lọc</a>' +
-            '<a class="btn btn-sm" href="#/anki/' + esc(d.id) + '/list">Xem danh sách</a></div>';
+              (filterActive(d) ? ' · đang lọc' : '') + '</div>';
         }
         h += '</div>';
       });
@@ -916,7 +914,7 @@
     if (!undo || undoDeck !== decl.id) { undo = SRS.makeUndo(20); undoDeck = decl.id; }
     var cards = deckCards(decl), byId = {};
     cards.forEach(function (c) { byId[c.id] = c; });
-    var cur = null, shown = false, forced = null, sinceNew = 0;
+    var cur = null, shown = false, forced = null, sinceNew = 0, earlyIds = [];   // earlyIds: đợt ôn sớm đang chọn
 
     function next() {
       var now = Date.now();
@@ -925,6 +923,8 @@
       if (forced && byId[forced] && !(progress.susp && progress.susp[forced])) cur = byId[forced];
       forced = null;
       if (!cur) cur = SRS.nextCard(q, { order: orderFor(decl.id), sinceNew: sinceNew });
+      // hết thẻ thường thì tới đợt ôn sớm (thẻ trả lời xong tự rời q.early)
+      if (!cur) cur = q.early.filter(function (c) { return earlyIds.indexOf(c.id) >= 0; })[0] || null;
       shown = false;
       if (!cur) { finished(q); return; }
       draw(q);
@@ -938,7 +938,8 @@
           '<span class="anki-counts">' + count('anki-n-new', q.counts.fresh, 'mới', kind === 'new') +
           count('anki-n-learn', q.counts.learn, 'đang học', kind === 'learn') + count('anki-n-due', q.counts.review, 'ôn', kind === 'review') + '</span></div>' +
         '<div class="anki-card">' +
-          '<div class="anki-dir">' + dirLabel(cur) + (lessonText(cur) ? ' · ' + esc(lessonText(cur)) : '') + '</div>' +
+          '<div class="anki-dir">' + dirLabel(cur) + (lessonText(cur) ? ' · ' + esc(lessonText(cur)) : '') +
+            (q.early.indexOf(cur) >= 0 ? ' · Ôn sớm' : '') + '</div>' +
           '<div class="anki-front anki-face">' + renderFace(face, 'front') + '</div>' +
           '<div class="anki-back anki-face" id="ankiBack"' + (shown ? '' : ' hidden') + '>' + renderFace(face, 'back') + '</div>' +
         '</div>' +
@@ -947,11 +948,22 @@
         '<div class="anki-grades" id="ankiGrades"' + (shown ? '' : ' hidden') + '>' +
           grade(1, 'Again', 'Quên', pv[1]) + grade(2, 'Hard', 'Khó', pv[2]) + grade(3, 'Good', 'Được', pv[3]) + grade(4, 'Easy', 'Dễ', pv[4]) +
         '</div>' +
+        // chỉ còn thẻ đang học: cho thêm thẻ mới ngay tại đây, khỏi phải xem mãi một thẻ
+        (kind === 'learn' && !q.review.length && !q.fresh.length && q.counts.freshAll
+          ? '<div class="toolbar toolbar-center"><button class="btn" id="ankiAddNew">Thêm 10 thẻ mới</button></div>' : '') +
         '<div class="toolbar toolbar-center">' +
           '<button class="btn btn-sm" id="ankiUndo"' + (undo.size() ? '' : ' disabled') + '>Hoàn tác</button>' +
           '<button class="btn btn-sm" id="ankiSusp">Bỏ thẻ</button></div>' +
         '<p class="anki-keys">Space/Enter: hiện đáp án · 1–4: chấm điểm<br>Z: hoàn tác · B: bỏ thẻ</p>' +
       '</div>';
+      var add = root.querySelector('#ankiAddNew');
+      if (add) add.addEventListener('click', function () {
+        SRS.extend(progress, 'new', 10, Date.now()); saveProgress();
+        // nhảy luôn sang thẻ mới; thẻ đang kẹt sẽ quay lại khi đến hạn
+        var f = SRS.buildQueue(cards, progress, limits(decl.id), decl.id, Date.now()).fresh[0];
+        if (f) forced = f.id;
+        next();
+      });
       root.querySelector('#ankiShow').addEventListener('click', reveal);
       on(root, '[data-grade]', 'click', function (b) { rate(+b.getAttribute('data-grade')); });
       root.querySelector('#ankiUndo').addEventListener('click', doUndo);
@@ -1006,6 +1018,7 @@
         '<div class="toolbar toolbar-center">' +
           (q.counts.freshAll > q.counts.fresh ? '<button class="btn" id="ankiMoreNew">Học thêm 10 thẻ mới</button>' : '') +
           (q.counts.reviewDue > q.counts.review ? '<button class="btn" id="ankiMoreRev">Ôn thêm 50 thẻ</button>' : '') +
+          (q.early.length ? '<button class="btn" id="ankiEarly">Ôn sớm ' + Math.min(10, q.early.length) + ' thẻ đang học</button>' : '') +
         '</div>' +
         '<div class="toolbar toolbar-center">' +
           (later ? '<button class="btn primary" id="ankiAgain">Kiểm tra lại</button>' : '') +
@@ -1020,6 +1033,11 @@
       }
       more('#ankiMoreNew', 'new', 10);
       more('#ankiMoreRev', 'review', 50);
+      var early = root.querySelector('#ankiEarly');
+      if (early) early.addEventListener('click', function () {
+        earlyIds = q.early.slice(0, 10).map(function (c) { return c.id; });
+        next();
+      });
       var again = root.querySelector('#ankiAgain');
       if (again) again.addEventListener('click', next);
       var back = root.querySelector('#ankiUndo');
