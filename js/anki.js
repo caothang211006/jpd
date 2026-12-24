@@ -355,8 +355,7 @@
         var row = results[d.id] ? JPDDecks.summarize(d, results[d.id], progress, limits(d.id), deckFilter(d.id), now, SRS)
                                 : { status: 'loading', text: 'Đang tải…' };
         h += '<div class="anki-deck" data-status="' + esc(row.status) + '">' +
-          '<div class="anki-deck-head"><a class="anki-deck-name" href="#/anki/' + esc(d.id) + '">' + esc(d.label) + '</a>' +
-          (row.status === 'ok' ? '<a class="btn btn-sm primary" href="#/anki/' + esc(d.id) + '/study">Học</a>' : '') + '</div>';
+          '<div class="anki-deck-head"><a class="anki-deck-name" href="#/anki/' + esc(d.id) + (row.status === 'ok' ? '/study' : '') + '">' + esc(d.label) + '</a></div>';
         if (row.status !== 'ok') {
           h += '<div class="anki-deck-status">' + esc(row.text) + '</div>';
         } else {
