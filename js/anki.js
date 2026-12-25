@@ -568,12 +568,15 @@
     var susp = res.cards.filter(function (c) { return progress.susp && progress.susp[c.id]; });
     h += '<div class="anki-panel"><h2>Thẻ đã bỏ (' + susp.length + ')</h2>';
     if (susp.length) {
-      h += '<div class="toolbar"><button class="btn btn-sm" id="ankiUnsuspAll">Khôi phục tất cả</button></div><div class="anki-susp">' +
+      h += '<div class="toolbar"><button class="btn btn-sm" id="ankiUnsuspAll">Khôi phục tất cả</button></div>' +
+        '<div class="anki-tablewrap"><table class="anki-table anki-susp"><thead><tr><th>Từ</th><th>Cách đọc</th><th>Hán Việt</th><th>Nghĩa</th><th>Loại thẻ</th><th></th></tr></thead><tbody>' +
         susp.map(function (c) {
-          return '<div class="anki-susp-row"><span class="jp">' + esc(c.w) + '</span>' +
-            '<span class="anki-susp-dir">' + dirLabel(c) + '</span>' +
-            '<button class="btn btn-sm" data-unsusp="' + esc(c.id) + '">Khôi phục</button></div>';
-        }).join('') + '</div>';
+          // thẻ kanji đơn: cách đọc là On/Kun
+          var read = c.type === 'H' ? [c.on, c.kun].filter(Boolean).join(' ・ ') || c.raw : c.k || c.w;
+          return '<tr><td class="jp">' + esc(c.w) + '</td><td class="jp">' + esc(read || '—') +
+            '</td><td>' + esc(c.hv || '—') + '</td><td>' + esc(c.m || '—') + '</td><td>' + dirLabel(c) + '</td>' +
+            '<td><button class="btn btn-sm" data-unsusp="' + esc(c.id) + '">Khôi phục</button></td></tr>';
+        }).join('') + '</tbody></table></div>';
     } else h += '<p class="note">Chưa bỏ thẻ nào.</p>';
     h += '</div>';
     h += warningsPanel(res.warnings || [], decl.id);

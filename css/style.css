@@ -602,10 +602,8 @@ ruby { ruby-position: over; }
 .anki-fc-bar > i { display: block; width: 100%; background: var(--ok); }
 .anki-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
 .anki-label { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-faint); margin: 10px 0 2px; }
-.anki-susp { display: grid; gap: 6px; }
-.anki-susp-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 6px; }
-.anki-susp-row .jp { font-size: 17px; }
-.anki-susp-dir { color: var(--ink-faint); font-size: 13px; flex: 1; }
+.anki-susp td { vertical-align: middle; }
+.anki-susp td:last-child { text-align: right; white-space: nowrap; }
 
 .anki-study { max-width: 680px; margin: 0 auto; }
 .anki-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
@@ -683,6 +681,9 @@ ruby { ruby-position: over; }
 /* Ôn Anki (Lần 4): trang danh sách thẻ */
 .anki-listbar select { padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; }
 .anki-listbar input[type=search] { width: 100%; }
+/* bảng trộn Nhật–Việt: font Nhật làm lệch dấu tiếng Việt, nên để font Latin đứng trước,
+   chữ Nhật (font Latin không có) mới rơi xuống font Nhật */
+.anki-table td.jp { font-family: "Segoe UI", -apple-system, Roboto, var(--jp); }
 .anki-cards .anki-row { cursor: pointer; }
 .anki-cards .anki-row:hover, .anki-cards .anki-row:focus { background: var(--panel-2); outline: none; }
 .anki-cards .anki-row[aria-expanded="true"] { background: var(--gold-soft); }
