@@ -36,7 +36,7 @@ JPD.lesson({
     { g: '私の国・町の行事', w: '先祖', k: 'せんぞ', hv: 'TIÊN TỔ', m: 'Tổ tiên' },
     { g: '私の国・町の行事', w: '山車', k: 'だし', hv: 'SƠN XA', m: 'Xe kiệu (lễ hội)' },
     { g: '私の国・町の行事', w: 'チェス', k: '', m: 'Cờ vua (chess)' },
-    { g: '私の国・町の行事', w: 'テコンドー', k: '', m: 'Taekwondo' },
+    { g: '私の国・町の行事', w: 'テコンドー', k: '', m: 'Taekwondo (taekwondo)' },
     { g: '私の国・町の行事', w: '年', k: 'とし', hv: 'NIÊN', m: 'Năm; tuổi (新しい年 — năm mới; パクさんの年 — tuổi của anh Park)' },
     { g: '私の国・町の行事', w: '布', k: 'ぬの', hv: 'BỐ', m: 'Vải' },
     { g: '私の国・町の行事', w: '年賀状', k: 'ねんがじょう', hv: 'NIÊN HẠ TRẠNG', m: 'Thiệp chúc Tết' },

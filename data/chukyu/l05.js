@@ -12,7 +12,7 @@ JPD.lesson({
   vocab: [
     { g: '①', w: '緊急', k: 'きんきゅう', hv: 'KHẨN CẤP', m: 'Khẩn cấp', aiCheck: true },
     { g: '①', w: '事態', k: 'じたい', hv: 'SỰ THÁI', m: 'Tình trạng, sự việc', aiCheck: true },
-    { g: '①', w: 'ラジオ', k: '', m: 'Radio', aiCheck: true },
+    { g: '①', w: 'ラジオ', k: '', m: 'Radio (radio)', aiCheck: true },
     { g: '①', w: '速報', k: 'そくほう', hv: 'TỐC BÁO', m: 'Tin nhanh, tin khẩn', aiCheck: true },
     { g: '①', w: 'ただ今', k: 'ただいま', hv: 'KIM', m: 'Ngay bây giờ, vừa xong', kCheck: true, aiCheck: true },
     { g: '①', w: '震度', k: 'しんど', hv: 'CHẤN ĐỘ', m: 'Cấp độ rung chấn (động đất)', aiCheck: true },

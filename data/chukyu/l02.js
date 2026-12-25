@@ -17,7 +17,7 @@ JPD.lesson({
     { g: '①', w: 'グラタン', k: '', m: 'Món gratin (nướng phủ phô mai)', aiCheck: true },
     { g: '①', w: 'お待たせいたしました', k: 'おまたせいたしました', hv: 'ĐÃI', m: 'Xin lỗi đã để quý khách chờ', kCheck: true, aiCheck: true },
     { g: '①', w: 'シェフ', k: '', m: 'Đầu bếp (chef)', aiCheck: true },
-    { g: '①', w: 'アナウンサー', k: '', m: 'Phát thanh viên', aiCheck: true },
+    { g: '①', w: 'アナウンサー', k: '', m: 'Phát thanh viên (announcer)', aiCheck: true },
     { g: '①', w: '好み', k: 'このみ', hv: 'HẢO', m: 'Sở thích, khẩu vị', aiCheck: true },
     { g: '①', w: 'さまざま（な）', k: '', m: 'Đa dạng, nhiều loại', aiCheck: true },
     { g: '①', w: 'マナー', k: '', m: 'Phép lịch sự, cách cư xử (manner)', aiCheck: true },

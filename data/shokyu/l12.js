@@ -25,8 +25,8 @@ JPD.lesson({
     { g: '体の調子', w: 'お大事に', k: 'おだいじに', hv: 'ĐẠI SỰ', m: 'Chúc chóng khỏe nhé! (nói với người ốm)' },
     { g: '体の調子', w: 'それはいけませんね', k: '', m: 'Thế thì gay go quá nhỉ! (chia sẻ)' },
 
-    { g: 'アドバイス', w: 'アドバイス', k: '', m: 'Advice (Lời khuyên)' },
-    { g: 'アドバイス', w: 'シャワー', k: '', m: 'Shower (Vòi hoa sen)' },
+    { g: 'アドバイス', w: 'アドバイス', k: '', m: 'Lời khuyên (advice)' },
+    { g: 'アドバイス', w: 'シャワー', k: '', m: 'Vòi hoa sen (shower)' },
     { g: 'アドバイス', w: '睡眠', k: 'すいみん', hv: 'THỤY MIÊN', m: 'Giấc ngủ, việc ngủ' },
     { g: 'アドバイス', w: '歯医者', k: 'はいしゃ', hv: 'XỈ Y GIẢ', m: 'Nha sĩ' },
     { g: 'アドバイス', w: 'やけど', k: '', m: 'Bỏng, vết bỏng' },
@@ -47,7 +47,7 @@ JPD.lesson({
 
     { g: '病院で', w: '薬剤師', k: 'やくざいし', hv: 'DƯỢC TỄ SƯ', m: 'Dược sĩ' },
     { g: '病院で', w: '上着', k: 'うわぎ', hv: 'THƯỢNG TRƯỚC', m: 'Áo khoác' },
-    { g: '病院で', w: 'コンタクトレンズ', k: '', m: 'Contact lens (Kính áp tròng)' },
+    { g: '病院で', w: 'コンタクトレンズ', k: '', m: 'Kính áp tròng (contact lens)' },
     { g: '病院で', w: '説明書', k: 'せつめいしょ', hv: 'THUYẾT MINH THƯ', m: 'Sách hướng dẫn' },
     { g: '病院で', w: '（お）風呂', k: '（お）ふろ', hv: 'PHONG LỮ', m: 'Bồn tắm' },
     { g: '病院で', w: '保険証', k: 'ほけんしょう', hv: 'BẢO HIỂM CHỨNG', m: 'Thẻ bảo hiểm' },

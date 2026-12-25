@@ -6,7 +6,7 @@ JPD.lesson({
     { g: '今の生活', w: '頭', k: 'あたま', hv: 'ĐẦU', m: 'Đầu' },
     { g: '今の生活', w: '会話', k: 'かいわ', hv: 'HỘI THOẠI', m: 'Hội thoại' },
     { g: '今の生活', w: '作文', k: 'さくぶん', hv: 'TÁC VĂN', m: 'Tập làm văn, viết văn' },
-    { g: '今の生活', w: 'クラスメイト', k: '', m: 'Classmate (Bạn cùng lớp)' },
+    { g: '今の生活', w: 'クラスメイト', k: '', m: 'Bạn cùng lớp (classmate)' },
     { g: '今の生活', w: '雑誌', k: 'ざっし', hv: 'TẠP CHÍ', m: 'Tạp chí' },
     { g: '今の生活', w: 'ジョギング', k: '', m: 'Jogging (Chạy bộ (tập thể dục))' },
     { g: '今の生活', w: '生活', k: 'せいかつ', hv: 'SINH HOẠT', m: 'Cuộc sống, sinh hoạt' },
@@ -30,7 +30,7 @@ JPD.lesson({
     { g: '今の生活', w: 'なかなか', k: '', m: 'Mãi mà (không) ～' },
     { g: '今の生活', w: 'ええ', k: '', m: 'Ừ / Vâng' },
 
-    { g: '今の私・前の私', w: 'オリンピック', k: '', m: 'Olympic (Đại hội thể thao Olympic)' },
+    { g: '今の私・前の私', w: 'オリンピック', k: '', m: 'Đại hội thể thao Olympic (olympic)' },
     { g: '今の私・前の私', w: '外国', k: 'がいこく', hv: 'NGOẠI QUỐC', m: 'Nước ngoài' },
     { g: '今の私・前の私', w: '小学生', k: 'しょうがくせい', hv: 'TIỂU HỌC SINH', m: 'Học sinh tiểu học, cấp 1' },
     { g: '今の私・前の私', w: '中学生', k: 'ちゅうがくせい', hv: 'TRUNG HỌC SINH', m: 'Học sinh trung học, cấp 2' },
@@ -44,8 +44,8 @@ JPD.lesson({
     { g: '今の私・前の私', w: '初めて', k: 'はじめて', hv: 'SƠ', m: 'Lần đầu tiên' },
     { g: '今の私・前の私', w: 'それで', k: '', m: 'Vì thế, vì vậy' },
 
-    { g: '友達と', w: 'エアコン', k: '', m: 'Air conditioner (Điều hòa)' },
-    { g: '友達と', w: 'ニュース', k: '', m: 'News (Tin tức)' },
+    { g: '友達と', w: 'エアコン', k: '', m: 'Điều hòa (air conditioner)' },
+    { g: '友達と', w: 'ニュース', k: '', m: 'Tin tức (news)' },
     { g: '友達と', w: '消します［消す］', k: 'けします', hv: 'TIÊU', m: 'Tắt', vt: 'I' },
     { g: '友達と', w: 'つけます［つける］', k: '', m: 'Bật', vt: 'II' },
     { g: '友達と', w: '引越しします［引越しする］', k: 'ひっこしします', hv: 'DẪN VIỆT', m: 'Chuyển nhà', vt: 'III' },

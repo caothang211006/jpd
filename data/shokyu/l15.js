@@ -3,15 +3,15 @@ JPD.lesson({
   id: 'shokyu-15', n: 15, jp: 'テレビ・雑誌から', vi: 'Từ TV & tạp chí',
 
   vocab: [
-    { g: 'これ、知ってる？', w: 'ガラス', k: '', m: 'Glas (Kính / Cốc thủy tinh)' },
+    { g: 'これ、知ってる？', w: 'ガラス', k: '', m: 'Kính / Cốc thủy tinh (tiếng Hà Lan: glas)' },
     { g: 'これ、知ってる？', w: '曇り', k: 'くもり', hv: 'ĐÀM', m: 'Trời nhiều mây' },
     { g: 'これ、知ってる？', w: '台風', k: 'たいふう', hv: 'ĐÀI PHONG', m: 'Bão' },
     { g: 'これ、知ってる？', w: '地震', k: 'じしん', hv: 'ĐỊA CHẤN', m: 'Động đất' },
     { g: 'これ、知ってる？', w: '事故', k: 'じこ', hv: 'SỰ CỐ', m: 'Sự cố, tai nạn' },
     { g: 'これ、知ってる？', w: '～大会', k: '～たいかい', hv: 'ĐẠI HỘI', m: 'Đại hội, lễ hội (VD: 花火大会 lễ hội pháo hoa)' },
-    { g: 'これ、知ってる？', w: 'チーム', k: '', m: 'Team (Đội)' },
+    { g: 'これ、知ってる？', w: 'チーム', k: '', m: 'Đội (team)' },
     { g: 'これ、知ってる？', w: '中止', k: 'ちゅうし', hv: 'TRUNG CHỈ', m: 'Hoãn, dừng lại' },
-    { g: 'これ、知ってる？', w: 'フリーマーケット', k: '', m: 'Flea market (Chợ trời)' },
+    { g: 'これ、知ってる？', w: 'フリーマーケット', k: '', m: 'Chợ trời (flea market)' },
     { g: 'これ、知ってる？', w: '本当', k: 'ほんとう', hv: 'BẢN ĐƯƠNG', m: 'Sự thật' },
     { g: 'これ、知ってる？', w: '昔', k: 'むかし', hv: 'TÍCH', m: 'Ngày xưa' },
     { g: 'これ、知ってる？', w: '無料', k: 'むりょう', hv: 'VÔ LIỆU', m: 'Miễn phí' },

@@ -42,7 +42,7 @@ JPD.lesson({
     { g: '②', w: '見当たらない', k: 'みあたらない', hv: 'KIẾN ĐƯƠNG', m: 'Không tìm thấy', aiCheck: true },
     { g: '②', w: '～切り（12枚切り）', k: '～ぎり', hv: 'THIẾT', m: 'Cắt thành ～ (12枚切り。— Cắt thành 12 lát.)', aiCheck: true },
     { g: '②', w: '焼きたて', k: 'やきたて', hv: 'THIÊU', m: 'Vừa mới nướng', aiCheck: true },
-    { g: '②', w: 'アレルギー', k: '', m: 'Dị ứng', aiCheck: true },
+    { g: '②', w: 'アレルギー', k: '', m: 'Dị ứng (tiếng Đức: Allergie)', aiCheck: true },
     { g: '②', w: '対応（する）', k: 'たいおう', hv: 'ĐỐI ỨNG', m: 'Ứng phó, đáp ứng', vt: 'III', aiCheck: true },
     { g: '②', w: '代案', k: 'だいあん', hv: 'ĐẠI ÁN', m: 'Phương án thay thế', aiCheck: true },
     { g: '②', w: '定食', k: 'ていしょく', hv: 'ĐỊNH THỰC', m: 'Suất cơm phần', kCheck: true, aiCheck: true },
@@ -75,7 +75,7 @@ JPD.lesson({
     { g: '④', w: 'どこか（どこか寂しげ）', k: '', m: 'Đâu đó, có vẻ (どこか寂しげ。— Có vẻ cô đơn.)', aiCheck: true },
     { g: '④', w: '懐かしい', k: 'なつかしい', hv: 'HOÀI', m: 'Hoài niệm, nhớ', aiCheck: true },
     { g: '④', w: '散る', k: 'ちる', hv: 'TẢN', m: 'Rụng, tan', vt: 'I', aiCheck: true },
-    { g: '④', w: 'ドーナツ', k: '', m: 'Bánh donut', aiCheck: true },
+    { g: '④', w: 'ドーナツ', k: '', m: 'Bánh donut (doughnut)', aiCheck: true },
     { g: '④', w: '開店（する）', k: 'かいてん', hv: 'KHAI ĐIẾM', m: 'Mở cửa hàng', vt: 'III', aiCheck: true },
     { g: '④', w: '驚き', k: 'おどろき', hv: 'KINH', m: 'Sự ngạc nhiên', aiCheck: true },
     { g: '④', w: '見聞き（する）', k: 'みきき', hv: 'KIẾN VĂN', m: 'Thấy và nghe', vt: 'III', aiCheck: true }

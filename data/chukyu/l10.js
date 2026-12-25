@@ -70,7 +70,7 @@ JPD.lesson({
     { g: '②', w: '上り', k: 'のぼり', hv: 'THƯỢNG', m: 'Chiều lên (về Tokyo); lên dốc', aiCheck: true },
     { g: '②', w: '列車', k: 'れっしゃ', hv: 'LIỆT XA', m: 'Đoàn tàu', aiCheck: true },
     { g: '②', w: '発車（する）', k: 'はっしゃ', hv: 'PHÁT XA', m: 'Tàu xuất phát', vt: 'III', aiCheck: true },
-    { g: '③', w: 'カーディガン', k: '', m: 'Áo len cardigan', aiCheck: true },
+    { g: '③', w: 'カーディガン', k: '', m: 'Áo len cardigan (cardigan)', aiCheck: true },
     { g: '③', w: '奥', k: 'おく', hv: 'ÁO', m: 'Bên trong, sâu bên trong', aiCheck: true },
     { g: '③', w: 'もしかしたら', k: '', m: 'Biết đâu, có lẽ', aiCheck: true },
     { g: '③', w: 'ございます', k: '', m: 'Có, là (kính ngữ)', aiCheck: true },

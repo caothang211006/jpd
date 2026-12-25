@@ -58,7 +58,7 @@ JPD.lesson({
     { g: '駅で', w: 'コインロッカー', k: '', m: 'Tủ gửi đồ bỏ xu (coin locker)' },
     { g: '駅で', w: '終点', k: 'しゅうてん', hv: 'CHUNG ĐIỂM', m: 'Ga cuối, bến cuối' },
     { g: '駅で', w: '終電', k: 'しゅうでん', hv: 'CHUNG ĐIỆN', m: 'Chuyến tàu cuối cùng trong ngày' },
-    { g: '駅で', w: 'タクシー', k: '', m: 'Taxi' },
+    { g: '駅で', w: 'タクシー', k: '', m: 'Taxi (taxi)' },
     { g: '駅で', w: '定期券', k: 'ていきけん', hv: 'ĐỊNH KỲ KHOÁN', m: 'Vé định kỳ, vé tháng' },
     { g: '駅で', w: '箱', k: 'はこ', hv: 'TƯƠNG', m: 'Hộp, thùng' },
     { g: '駅で', w: '文字', k: 'もじ', hv: 'VĂN TỰ', m: 'Chữ, ký tự' },

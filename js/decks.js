@@ -363,6 +363,8 @@
       else { f.front = ['word']; opt(f.back, 'reading', f.reading); f.back.push(f.meaning || f.hv ? 'hvMean' : 'noMean'); }
       opt(f.back, 'tag', f.tag);
     } else if (c.dir === 'vi2jp') {
+      // từ katakana: ẩn "(từ gốc)" ở mặt hỏi Việt → Nhật để không lộ đáp án
+      if (/[ァ-ヺ]/.test(c.w)) f.meaning = f.meaning.replace(/\s*\((?!toa xanh\))(?:tiếng [^:()]+: [^()]+|[a-zé][a-zé .'-]*|(?:America|Australia|Brazil|Canada|Christmas|Europe|France|Germany|Golden Week|India|Italy|Thailand|U-turn))\)/g, '');
       f.front = ['vi'];
       f.back = ['jp']; opt(f.back, 'exJp', f.exJp); opt(f.back, 'exVi', f.exVi);
     } else {

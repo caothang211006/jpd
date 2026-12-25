@@ -25,7 +25,7 @@ JPD.lesson({
     { g: '①', w: '当然（な）', k: 'とうぜん', hv: 'ĐƯƠNG NHIÊN', m: 'Đương nhiên', aiCheck: true },
     { g: '①', w: '無駄遣い（する）', k: 'むだづかい', hv: 'VÔ ĐÀ KHIỂN', m: 'Tiêu xài lãng phí', vt: 'III', aiCheck: true },
     { g: '①', w: '貯まる', k: 'たまる', hv: 'TRỮ', m: 'Tích lũy được (tiền)', vt: 'I', aiCheck: true },
-    { g: '①', w: 'ブログ', k: '', m: 'Blog', aiCheck: true },
+    { g: '①', w: 'ブログ', k: '', m: 'Blog (blog)', aiCheck: true },
     { g: '①', w: 'フットサル', k: '', m: 'Bóng đá trong nhà (futsal)', aiCheck: true },
     { g: '①', w: 'メンバー', k: '', m: 'Thành viên (member)', aiCheck: true },
     { g: '①', w: '数', k: 'かず', hv: 'SỐ', m: 'Số lượng', aiCheck: true },

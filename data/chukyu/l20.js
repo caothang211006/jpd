@@ -89,7 +89,7 @@ JPD.lesson({
     { g: '④', w: '出合い', k: 'であい', hv: 'XUẤT HỢP', m: 'Cuộc gặp gỡ', aiCheck: true },
     { g: '④', w: '背後', k: 'はいご', hv: 'BỐI HẬU', m: 'Phía sau', aiCheck: true },
     { g: '④', w: '決心（する）', k: 'けっしん', hv: 'QUYẾT TÂM', m: 'Quyết tâm', vt: 'III', aiCheck: true },
-    { g: '④', w: 'ゴルフ', k: '', m: 'Golf', aiCheck: true },
+    { g: '④', w: 'ゴルフ', k: '', m: 'Golf (golf)', aiCheck: true },
     { g: '④', w: '借金（する）', k: 'しゃっきん', hv: 'TÁ KIM', m: 'Vay nợ', vt: 'III', aiCheck: true },
     { g: '④', w: '復興（する）', k: 'ふっこう', hv: 'PHỤC HƯNG', m: 'Phục hưng, tái thiết', vt: 'III', aiCheck: true },
     { g: '⑤', w: '打ち上げ', k: 'うちあげ', hv: 'ĐẢ THƯỢNG', m: 'Tiệc liên hoan kết thúc', aiCheck: true },
