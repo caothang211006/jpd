@@ -717,3 +717,9 @@ ruby { ruby-position: over; }
 .anki-deck[data-status="ok"] .anki-deck-name::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .anki-deck[data-status="ok"]:hover, .anki-deck[data-status="ok"]:focus-within { border-color: var(--accent); }
 .anki-deck .anki-deck-meta { margin-bottom: 0; }
+
+/* trang chủ: sách thu gọn */
+.home-grid { padding: 12px; border-top: 1px solid var(--line); }
+/* ví dụ trên thẻ Anki: to và đậm hơn */
+.anki-ex .card-ex { font-size: 20px; line-height: 1.8; color: var(--ink); }
+.anki-ex .card-ex-vi { font-size: 16px; line-height: 1.6; color: var(--ink); }

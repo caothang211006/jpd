@@ -107,6 +107,7 @@
   }
 
   /* ---------------------------------------------------------------- home */
+  var homeOpen = {};   // book id -> đang mở trên trang chủ
   function renderHome() {
     leaveLesson(null);
     if (!JPD.books.length) {
@@ -128,12 +129,28 @@
 
     JPD.books.forEach(function (book) {
       var ready = book.lessons.filter(function (l) { return l.file; }).length;
-      h += '<div class="book-head"><span class="book-dot ' + book.tone + '"></span>' +
-             '<h2>' + esc(book.name) + '</h2>' +
-             '<span class="note">' + ready + '/' + book.lessons.length + ' bài đã có nội dung</span></div>' +
-           '<div class="grid">' + book.lessons.map(function (l) { return homeCard(book, l); }).join('') + '</div>';
+      var open = !!homeOpen[book.id];
+      h += '<section class="book-block">' +
+             '<button class="book-toggle" data-homebook="' + esc(book.id) + '" aria-expanded="' + open + '">' +
+               '<span class="book-dot ' + book.tone + '"></span>' +
+               '<span class="bt-name">' + esc(book.name) + '</span>' +
+               '<span class="bt-count">' + ready + '/' + book.lessons.length + ' bài có nội dung</span>' +
+               '<span class="bt-caret" aria-hidden="true">' + (open ? '▾' : '▸') + '</span>' +
+             '</button>' +
+             (open ? '<div class="grid home-grid">' + book.lessons.map(function (l) { return homeCard(book, l); }).join('') + '</div>' : '') +
+           '</section>';
     });
     view.innerHTML = h;
+
+    Array.prototype.forEach.call(view.querySelectorAll('[data-homebook]'), function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-homebook'), y = window.scrollY;
+        homeOpen[id] = !homeOpen[id];
+        renderHome();
+        window.scrollTo(0, y);
+        view.querySelector('[data-homebook="' + id + '"]').focus({ preventScroll: true });
+      });
+    });
 
     Array.prototype.forEach.call(view.querySelectorAll('[data-lesson]'), function (btn) {
       if (btn.getAttribute('data-empty') === '1') return;

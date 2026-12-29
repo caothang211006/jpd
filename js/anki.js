@@ -36,6 +36,7 @@
   /* Từ tự thêm vào deck có sẵn: {version:1, decks:{<deckId>:[{w,k,m,hv,vt}]}}. Thẻ dựng lại mỗi lần tải deck
      (JPDDecks.buildExtras) và đứng ĐẦU hàng thẻ mới; ID theo nội dung nên đổi/xóa từ không mất tiến độ. */
   var EXTRA_MAX = 500, KANJI_RE = /[㐀-鿿]/, xMsg = '', pasteLeft = '';
+  var KEY_LAST_EXPORT = 'jpd.anki.lastExport';
   function cleanExtra(x) {
     if (!x || typeof x !== 'object') return null;
     function t(v, n) { return typeof v === 'string' ? v.trim().slice(0, n) : ''; }
@@ -341,7 +342,7 @@
     groups.splice(at >= 0 ? at + 1 : groups.length, 0, MY);
     byGroup[MY] = byGroup[MY] || [];
     var h = head('Ôn Anki', 'Ôn lặp ngắt quãng hai chiều (Nhật → Việt, Việt → Nhật). Tiến độ dùng chung giữa các deck cùng loại.') +
-      '<div class="toolbar"><a class="btn" href="#/anki/settings">Cài đặt và sao lưu</a></div>';
+      '<div class="toolbar"><a class="btn" href="#/anki/settings">Cài đặt và sao lưu</a><span class="note">' + esc(lastExportText()) + '</span></div>';
     groups.forEach(function (g) {
       h += '<h2 class="anki-group">' + esc(g) + '</h2>';
       if (g === MY) {
@@ -414,14 +415,46 @@
         '<option value="I">I</option><option value="II">II</option><option value="III">III</option></select></label>') +
       '</div><div class="toolbar"><button class="btn primary" id="ankiXAdd">Thêm</button>' +
       '<span class="note" id="ankiXMsg" role="status">' + esc(msg) + '</span></div>' +
-      '<p class="note">' + (kanji ? 'Một chữ đơn: thêm 2 thẻ (chữ → nghĩa, nghĩa → chữ); cách đọc viết On bằng katakana, Kun bằng hiragana, ngăn bằng 、. Từ ghép: thêm 1 thẻ (Nhật → Việt)' : 'Thêm thành 2 thẻ (Nhật → Việt, Việt → Nhật)') +
-      ', hiện ở đầu hàng thẻ mới. Lưu trong trình duyệt này và có trong file sao lưu.</p>' +
+      '<p class="note">' + (kanji
+        ? 'Một chữ đơn: thêm 2 thẻ (chữ → nghĩa, nghĩa → chữ).<br>' +
+          'Cách đọc của chữ đơn: On viết katakana, Kun viết hiragana, ngăn bằng dấu 、<br>' +
+          'Từ ghép: thêm 1 thẻ (Nhật → Việt).'
+        : 'Mỗi từ thêm thành 2 thẻ (Nhật → Việt, Việt → Nhật).') +
+      '<br>Thẻ vừa thêm hiện ở đầu hàng thẻ mới.<br>Lưu trong trình duyệt này và có trong file sao lưu.</p>' +
       '<label class="anki-field anki-field-wide"><span>Thêm nhiều từ: dán bảng vào đây</span><textarea id="xpaste" class="anki-textarea" rows="6">' +
       esc(left) + '</textarea></label><p class="note">Thứ tự cột: ' +
       (kanji ? 'Kanji | Cách đọc | Nghĩa | Âm Hán Việt' : 'Kotoba (kana) | Nghĩa | Kanji | Âm Hán Việt | Nhóm động từ | Ví dụ | Dịch ví dụ') +
       '. Cột cuối không có thì bỏ, ô trống giữa bảng ghi dấu -.</p>' +
-      '<div class="toolbar"><button class="btn" id="ankiXPaste">Thêm cả bảng</button></div>' +
+      '<div class="toolbar"><button class="btn" id="ankiXPaste">Thêm cả bảng</button>' +
+      '<button class="btn" id="ankiXGuide">Sao chép hướng dẫn cho AI</button>' +
+      '<span class="note" id="ankiXCopied" role="status"></span></div>' +
       addedList(decl, list) + '</div>';
+  }
+  /* Hướng dẫn để dán cho AI: tên cột phải khớp JPDDecks.parseTable. */
+  function aiGuide(kanji) {
+    return ['Hãy lập bảng từ tiếng Nhật để tôi dán vào app học của tôi.',
+      'Trả lời bằng một bảng Markdown đặt trong khối mã, mỗi từ một dòng, đúng thứ tự cột sau:',
+      kanji ? '| Kanji | Cách đọc | Nghĩa | Âm Hán Việt |'
+            : '| Kotoba (kana) | Nghĩa | Kanji | Âm Hán Việt | Nhóm động từ | Ví dụ | Dịch ví dụ |',
+      'Quy tắc:',
+      '- Nghĩa viết bằng tiếng Việt. Ô trống ghi dấu -. Không dùng ký tự | bên trong ô.',
+      kanji ? '- Cột Kanji phải có chữ kanji. Cột Cách đọc chỉ viết kana.\n' +
+              '- Một chữ đơn: âm On viết katakana, âm Kun viết hiragana, ngăn nhau bằng dấu 、\n' +
+              '- Từ ghép: viết cách đọc bằng hiragana.'
+            : '- Cột Kotoba chỉ viết kana, kanji để ở cột Kanji.\n' +
+              '- Nhóm động từ chỉ ghi I, II hoặc III; không phải động từ thì ghi -.\n' +
+              '- Âm Hán Việt chỉ ghi cho từ có kanji. Ví dụ ngắn, kèm bản dịch.',
+      '', 'Danh sách từ của tôi:', ''].join('\n');
+  }
+  function copyText(text, done) {
+    function old() {
+      var t = document.createElement('textarea'), ok = false;
+      t.value = text; document.body.appendChild(t); t.select();
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      t.remove(); done(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, old);
+    else old();
   }
   /* Danh sách từ đã thêm: ẩn mặc định, bấm nút mới hiện; giữ trạng thái mở khi vẽ lại (xóa từ). */
   var xOpen = {};                   // deck id -> đang mở
@@ -504,6 +537,12 @@
       renderDeck(root, decl);
     }
     on(root, '#ankiXPaste', 'click', addTable);
+    on(root, '#ankiXGuide', 'click', function () {
+      copyText(aiGuide(decl.kind === 'kanji'), function (ok) {
+        var el = root.querySelector('#ankiXCopied');
+        if (el) el.textContent = ok ? 'Đã chép. Dán cho AI rồi ghi danh sách từ ở cuối.' : 'Trình duyệt không cho chép.';
+      });
+    });
     btn.addEventListener('click', add);
     each(root, '.anki-panel input[type="text"]', function (el) {
       el.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); add(); } });
@@ -1082,6 +1121,7 @@
         ' / ' + QUOTA.toLocaleString('vi-VN') + ' ký tự (' + (Math.round(used / QUOTA * 1000) / 10).toLocaleString('vi-VN') + '%)</p></div>' +
       '<div class="anki-panel"><h2>Sao lưu</h2>' +
         '<p class="note">Chỉ sao lưu tiến độ Ôn Anki (cùng cài đặt và bộ lọc), không gồm điểm bài kiểm tra và từ cần lưu ý của flashcard.</p>' +
+        '<p class="note" id="ankiLast">' + esc(lastExportText()) + '</p>' +
         '<div class="toolbar"><button class="btn" id="ankiExport">Xuất sao lưu</button>' +
         '<label class="btn" for="ankiFile">Nhập sao lưu</label>' +
         '<input type="file" id="ankiFile" accept=".json,application/json" class="anki-file"></div>' +
@@ -1120,6 +1160,16 @@
     a.href = URL.createObjectURL(blob); a.download = name;
     document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    try { localStorage.setItem(KEY_LAST_EXPORT, String(now.getTime())); } catch (e) { /* bộ nhớ đầy: bỏ qua */ }
+    var el = document.getElementById('ankiLast');
+    if (el) el.textContent = lastExportText();
+  }
+  function lastExportText() {
+    var t = 0;
+    try { t = Number(localStorage.getItem(KEY_LAST_EXPORT)) || 0; } catch (e) { t = 0; }
+    if (!t) return 'Chưa ghi nhận lần xuất sao lưu nào.';
+    var d = new Date(t);
+    return 'Sao lưu lần cuối: ' + pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
   }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
 
