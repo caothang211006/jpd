@@ -35,7 +35,7 @@
 
   /* Từ tự thêm vào deck có sẵn: {version:1, decks:{<deckId>:[{w,k,m,hv,vt}]}}. Thẻ dựng lại mỗi lần tải deck
      (JPDDecks.buildExtras) và đứng ĐẦU hàng thẻ mới; ID theo nội dung nên đổi/xóa từ không mất tiến độ. */
-  var EXTRA_MAX = 500, KANJI_RE = /[㐀-鿿]/, xMsg = '', pasteLeft = '';
+  var EXTRA_MAX = 500, KANJI_RE = /[㐀-鿿]/, xMsg = '', pasteLeft = '', pasteErr = null;
   var KEY_LAST_EXPORT = 'jpd.anki.lastExport';
   function cleanExtra(x) {
     if (!x || typeof x !== 'object') return null;
@@ -403,7 +403,7 @@
   }
   /* ------------------------------------------------ thêm từ vào deck có sẵn */
   function extraPanel(decl) {
-    var kanji = decl.kind === 'kanji', list = extras.decks[decl.id] || [], msg = xMsg, left = pasteLeft; xMsg = ''; pasteLeft = '';
+    var kanji = decl.kind === 'kanji', list = extras.decks[decl.id] || [], msg = xMsg, left = pasteLeft, perr = pasteErr; xMsg = ''; pasteLeft = ''; pasteErr = null;
     function field(id, label, cls) {
       return '<label class="anki-field"><span>' + label + '</span><input type="text" id="' + id + '" autocomplete="off"' + (cls ? ' class="' + cls + '"' : '') + '></label>';
     }
@@ -428,7 +428,24 @@
       '<div class="toolbar"><button class="btn" id="ankiXPaste">Thêm cả bảng</button>' +
       '<button class="btn" id="ankiXGuide">Sao chép hướng dẫn cho AI</button>' +
       '<span class="note" id="ankiXCopied" role="status"></span></div>' +
+      (perr ? pasteErrorBox(kanji, perr) : '') +
       addedList(decl, list) + '</div>';
+  }
+  /* Khung báo lỗi khi thêm cả bảng: gộp các dòng cùng lỗi, kèm cách sửa và một dòng mẫu. */
+  function pasteErrorBox(kanji, e) {
+    var groups = [], by = {};
+    e.errors.forEach(function (x) {
+      if (!by[x.msg]) groups.push(by[x.msg] = { msg: x.msg, lines: [] });
+      by[x.msg].lines.push(x.line);
+    });
+    return '<div class="anki-paste-error" role="alert"><p class="anki-error">Đã thêm ' + e.ok + '/' + e.total + ' từ, còn ' +
+      e.errors.length + ' dòng lỗi</p><ul>' + groups.map(function (g) {
+        return '<li>Dòng ' + g.lines.join(', ') + ': ' + esc(g.msg) + '</li>';
+      }).join('') + '</ul>' +
+      (e.wrongDeck ? '<p><b>Cột đầu toàn kana, có vẻ đây là bảng Kotoba.</b> Hãy dán ở deck Kotoba, hoặc đổi sang đúng cột của Kanji.</p>' : '') +
+      '<p>Mỗi dòng viết theo mẫu:</p><pre class="jp">' +
+      (kanji ? '学生 | がくせい | học sinh | HỌC SINH' : 'がくせい | học sinh | 学生 | HỌC SINH') +
+      '</pre><p>Các dòng lỗi vẫn nằm trong ô dán. Sửa xong bấm "Thêm cả bảng" lần nữa.</p></div>';
   }
   /* Hướng dẫn để dán cho AI: tên cột phải khớp JPDDecks.parseTable. */
   function aiGuide(kanji) {
@@ -480,7 +497,10 @@
     var btn = root.querySelector('#ankiXAdd');
     if (!btn) return;
     function val(id) { var el = root.querySelector('#' + id); return el ? el.value : ''; }
-    function say(t) { var el = root.querySelector('#ankiXMsg'); if (el) el.textContent = t; }
+    function say(t, bad) {
+      var el = root.querySelector('#ankiXMsg');
+      if (el) { el.textContent = t; el.className = bad ? 'anki-error' : 'note'; }
+    }
     /* Kiểm tra và lưu một từ. in = {w, k, m, hv, vt} đúng như các ô nhập.
        Trả về {x, other} khi thêm được, {error} khi không. */
     function addOne(raw) {
@@ -511,7 +531,7 @@
     }
     function add() {
       var r = addOne({ w: val('xw'), k: val('xk'), m: val('xm'), hv: val('xhv'), vt: val('xvt') });
-      if (r.error) { say(r.error); return; }
+      if (r.error) { say(r.error, true); return; }
       applyExtras(decl.id);
       xMsg = 'Đã thêm ' + r.x.w + (r.other ? '. Từ này cũng có ở ' + r.other + ', tiến độ dùng chung.' : '.');
       pasteLeft = val('xpaste');
@@ -521,20 +541,25 @@
     /* Thêm cả bảng: dòng lỗi được giữ lại trong ô để sửa rồi bấm lại. */
     function addTable() {
       var text = val('xpaste'), lines = text.split(/\r?\n/), rows = JPDDecks.parseTable(text, decl.kind);
-      if (!rows.length) { say('Chưa có dòng dữ liệu nào.'); return; }
+      if (!rows.length) { say('Chưa có dòng dữ liệu nào. Dán bảng vào ô bên dưới rồi bấm lại.', true); return; }
       var ok = 0, errors = [], bad = [];
       rows.forEach(function (row) {
         if (row.ex) row.m += ' (' + row.ex.replace(/[()（）]/g, ' ') + ' — ' + (row.exVi || '').replace(/[()（）]/g, ' ') + ')';
         var r = addOne(row);
-        if (r.error) { errors.push('dòng ' + row.line + ': ' + r.error); bad.push(lines[row.line - 1]); }
+        if (r.error) { errors.push({ line: row.line, msg: r.error }); bad.push(lines[row.line - 1]); }
         else ok++;
       });
       applyExtras(decl.id);
-      xMsg = 'Đã thêm ' + ok + '/' + rows.length + ' từ.' + (errors.length ? ' Lỗi ' + errors.join(' ') : '');
+      if (errors.length) {
+        pasteErr = { ok: ok, total: rows.length, errors: errors,
+          wrongDeck: decl.kind === 'kanji' && rows.every(function (row) { return !KANJI_RE.test(row.w); }) };
+      } else xMsg = 'Đã thêm ' + ok + '/' + rows.length + ' từ.';
       // giữ dòng tiêu đề (nếu có) để các dòng lỗi vẫn được đọc đúng cột
       var head = rows[0].line > 1 ? lines.slice(0, rows[0].line - 1) : [];
       pasteLeft = bad.length ? head.concat(bad).join('\n') : '';
       renderDeck(root, decl);
+      var box = root.querySelector('.anki-paste-error');
+      if (box) box.scrollIntoView({ block: 'nearest' });
     }
     on(root, '#ankiXPaste', 'click', addTable);
     on(root, '#ankiXGuide', 'click', function () {
