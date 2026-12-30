@@ -23,6 +23,13 @@
     }
   }
 
+  /* Mỗi tab giữ dữ liệu trong bộ nhớ và ghi lại cả khóa, nên khi tab khác vừa lưu
+     thì nạp lại ngay, không thì lần lưu sau sẽ ghi đè mất dấu của tab kia (giống
+     js/anki.js). Trang đang mở không tự vẽ lại. key = null là xóa sạch. */
+  if (window.addEventListener) window.addEventListener('storage', function (e) {   // test Node không có
+    if (e.key === null || e.key === KEY) data = load();
+  });
+
   function bucket(lessonId) {
     if (!data[lessonId]) data[lessonId] = { known: {}, scores: [] };
     if (!data[lessonId].known) data[lessonId].known = {};
